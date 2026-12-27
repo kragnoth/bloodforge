@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "hephaestus:entity_melting",
+  "entity": "thaumaturge:brainy_drowned",
+  "result_id": "neovitae:essentia_vitae_source",
+  "result_amount": 120,
+  "damage": 2
+}

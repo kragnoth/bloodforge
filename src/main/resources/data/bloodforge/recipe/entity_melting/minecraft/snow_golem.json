@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "hephaestus:entity_melting",
+  "entity": "minecraft:snow_golem",
+  "result_id": "neovitae:essentia_vitae_source",
+  "result_amount": 100,
+  "damage": 2
+}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "hephaestus:entity_melting",
+  "entity": "minecraft:vex",
+  "result_id": "neovitae:essentia_vitae_source",
+  "result_amount": 80,
+  "damage": 2
+}

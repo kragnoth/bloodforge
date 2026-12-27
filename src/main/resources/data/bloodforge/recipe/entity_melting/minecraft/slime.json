@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "hephaestus:entity_melting",
+  "entity": "minecraft:slime",
+  "result_id": "neovitae:essentia_vitae_source",
+  "result_amount": 40,
+  "damage": 2
+}
