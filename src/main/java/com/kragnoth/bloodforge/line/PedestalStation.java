@@ -1,72 +1,63 @@
 package com.kragnoth.bloodforge.line;
 
-import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
-import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityPedestal;
-import com.leclowndu93150.thaumaturge.content.infusion.EssentiaSources;
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
-/** Pulls essentia from jars around the pedestal, a point at a time, into the item beside it. */
+/** Pulls essentia from jars around the pedestal into the item beside it. */
 final class PedestalStation extends Station {
-    private final BlockEntityPedestal pedestal;
-    private final EssentiaSources jars;
-    private final Map<Identifier, Integer> poured = new HashMap<>();
-    private @Nullable StepRecipe pouring;
+    private static final Set<Identifier> UNKNOWN = new HashSet<>();
 
-    private PedestalStation(Level level, BlockPos line, BlockEntityPedestal pedestal) {
-        super(StepKind.PEDESTAL, level, line, pedestal.getBlockPos());
-        this.pedestal = pedestal;
-        this.jars = new EssentiaSources(pos).drainEffectTarget(Vec3.atCenterOf(line).add(0, 0.5, 0));
+    private final Essentia jars;
+
+    PedestalStation(Level level, BlockPos line, BlockEntity pedestal) {
+        super(StepKind.PEDESTAL, level, line, pedestal);
+        this.jars = new Essentia(pos);
     }
 
-    static @Nullable Station find(Level level, BlockPos line) {
+    static @Nullable BlockEntity find(Level level, BlockPos line) {
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (level.getBlockEntity(line.relative(side)) instanceof BlockEntityPedestal pedestal) return new PedestalStation(level, line, pedestal);
+            if (level.getBlockEntity(line.relative(side)) instanceof BlockEntityPedestal pedestal) return pedestal;
         }
         return null;
     }
 
     @Override
-    boolean stands() {
-        return !pedestal.isRemoved();
-    }
-
-    @Override
-    protected boolean canPay(ServerLevel level, StepRecipe recipe) {
-        return true;
-    }
-
-    /** What's been poured stays with the pedestal when the jars run dry or the item is taken away. */
-    @Override
-    protected boolean advance(ServerLevel level, StepRecipe recipe) {
-        if (pouring != recipe) {
-            pouring = recipe;
-            poured.clear();
-        }
-        for (var price : recipe.price().entrySet()) {
-            if (poured.getOrDefault(price.getKey(), 0) >= price.getValue()) continue;
-            var aspect = Aspects.resolve(level, ResourceKey.create(IAspect.REGISTRY_KEY, price.getKey()));
-            if (aspect != null && jars.drain(level, aspect, 0)) poured.merge(price.getKey(), 1, Integer::sum);
+    protected boolean canWork(ServerLevel level, StepRecipe recipe) {
+        for (Identifier id : recipe.price().keySet()) {
+            if (Essentia.aspect(level, id) != null) continue;
+            if (UNKNOWN.add(id)) LogUtils.getLogger().error("A bloodforge:pedestal recipe asks for {}, which isn't an aspect", id);
             return false;
         }
         return true;
     }
 
     @Override
+    protected boolean canPay(ServerLevel level, StepRecipe recipe) {
+        return jars.has(level, recipe.price());
+    }
+
+    @Override
+    protected void working(ServerLevel level) {
+        if (progress % 4 == 0) level.sendParticles(ParticleTypes.ENCHANT, line.getX() + 0.5, line.getY() + 1.4, line.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.3);
+    }
+
+    @Override
     protected void pay(ServerLevel level, StepRecipe recipe) {
-        poured.clear();
+        jars.take(level, recipe.price(), Vec3.atCenterOf(line).add(0, 0.5, 0));
         level.playSound(null, line, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.6f, 1.2f);
     }
 }

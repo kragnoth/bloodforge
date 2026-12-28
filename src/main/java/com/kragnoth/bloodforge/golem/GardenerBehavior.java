@@ -10,7 +10,6 @@ import com.kragnoth.cultivar.content.crop.plant.PlantCore;
 import com.kragnoth.cultivar.content.field.FieldCropBlockEntity;
 import com.kragnoth.cultivar.content.field.FieldPlanting;
 import com.leclowndu93150.thaumaturge.api.golems.seals.ISealEntity;
-import com.leclowndu93150.thaumaturge.api.golems.seals.SealSetting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -24,18 +23,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
-public final class GardenerBehavior extends ErrandBehavior {
-    static final SealSetting WEED = new SealSetting("weed", "gui.bloodforge.seal.weed", true);
-    static final SealSetting FERTILIZE = new SealSetting("fertilize", "gui.bloodforge.seal.fertilize", true);
-    static final SealSetting PLANT = new SealSetting("plant", "gui.bloodforge.seal.plant", true);
+import static com.kragnoth.bloodforge.golem.FarmSettings.FERTILIZE;
+import static com.kragnoth.bloodforge.golem.FarmSettings.PLANT;
+import static com.kragnoth.bloodforge.golem.FarmSettings.WEED;
 
+public final class GardenerBehavior extends ErrandBehavior {
     private static final int CARRY = 8;
     private static final int PLANT_JOBS = 8;
     private static final int RETRY_TICKS = 1200;
     private static final int NO_SEED_TICKS = 200;
     private static final String FERTILIZER = "fertilizer";
 
+    /** Plots nothing suits, and plants that won't take fertilizer, until when. */
     private final Map<BlockPos, Long> refused = new HashMap<>();
+    private final Map<BlockPos, Long> unfed = new HashMap<>();
+    /** The first plot the last plan had no time for. */
+    private @Nullable BlockPos next;
     private List<BlockPos> plots = List.of();
     private int planted;
     private int searches;
@@ -48,6 +51,7 @@ public final class GardenerBehavior extends ErrandBehavior {
     protected void survey(ServerLevel level, ISealEntity seal, List<BlockPos> cells) {
         plots = cells.stream().filter(pos -> Plants.isPlant(level, pos) || level.getBlockState(pos).getBlock() instanceof FarmlandBlock).toList();
         refused.values().removeIf(until -> until < level.getGameTime());
+        unfed.values().removeIf(until -> until < level.getGameTime());
     }
 
     @Override
@@ -56,9 +60,12 @@ public final class GardenerBehavior extends ErrandBehavior {
         boolean hungry = false;
         planted = 0;
         searches = 0;
-        for (BlockPos pos : plots) {
+        int start = Math.max(0, plots.indexOf(next));
+        next = null;
+        for (int i = 0; i < plots.size(); i++) {
+            BlockPos pos = plots.get((start + i) % plots.size());
             if (level.getBlockState(pos).getBlock() instanceof FarmlandBlock) {
-                if (seal.setting(PLANT) && level.getBlockState(pos.above()).isAir()) plant(level, seal, pos.above(), chosen);
+                if (seal.setting(PLANT) && level.getBlockState(pos.above()).isAir()) plant(level, seal, pos, pos.above(), chosen);
                 continue;
             }
             var plant = plantAt(level, pos);
@@ -71,7 +78,7 @@ public final class GardenerBehavior extends ErrandBehavior {
                 }
                 if (crop.isCross()) continue;
                 if (!crop.hasPlant()) {
-                    if (seal.setting(PLANT)) plant(level, seal, pos, chosen);
+                    if (seal.setting(PLANT)) plant(level, seal, pos, pos, chosen);
                     continue;
                 }
             }
@@ -95,7 +102,7 @@ public final class GardenerBehavior extends ErrandBehavior {
 
     private boolean canGrow(ServerLevel level, BlockPos pos) {
         var plant = plantAt(level, pos);
-        return plant != null && plant.hasPlant() && !plant.isMature() && refused.getOrDefault(pos, 0L) <= level.getGameTime();
+        return plant != null && plant.hasPlant() && !plant.isMature() && unfed.getOrDefault(pos, 0L) <= level.getGameTime();
     }
 
     private void weed(ISealEntity seal, BlockPos at) {
@@ -109,7 +116,7 @@ public final class GardenerBehavior extends ErrandBehavior {
             var plant = plantAt(level, at);
             var fertilizer = FertilizerLookup.forItem(level, stack);
             if (plant == null || fertilizer.isEmpty() || !plant.fertilize(fertilizer.get(), false)) {
-                refused.put(at, level.getGameTime() + RETRY_TICKS);
+                unfed.put(at, level.getGameTime() + RETRY_TICKS);
                 return stack;
             }
             level.levelEvent(1505, at, 0);
@@ -118,11 +125,16 @@ public final class GardenerBehavior extends ErrandBehavior {
     }
 
     /** The best seed that suits the soil, and never the last of its kind. */
-    private void plant(ServerLevel level, ISealEntity seal, BlockPos at, Predicate<ResourceKey<Plant>> chosen) {
+    private void plant(ServerLevel level, ISealEntity seal, BlockPos plot, BlockPos at, Predicate<ResourceKey<Plant>> chosen) {
         String purpose = "plant/" + at.asLong();
         Supplies.Find find = null;
         if (!isUnderWay(purpose)) {
-            if (planted >= PLANT_JOBS || refused.getOrDefault(at, 0L) > level.getGameTime() || searches++ >= PLANT_JOBS) return;
+            if (refused.getOrDefault(at, 0L) > level.getGameTime()) return;
+            if (planted >= PLANT_JOBS || searches >= PLANT_JOBS) {
+                if (next == null) next = plot;
+                return;
+            }
+            searches++;
             boolean trellis = level.getBlockEntity(at) instanceof CropBlockEntity;
             find = supplies.best(seed -> seed.species() != null && chosen.test(seed.species())
                     && supplies.count(seed.species()) > 1

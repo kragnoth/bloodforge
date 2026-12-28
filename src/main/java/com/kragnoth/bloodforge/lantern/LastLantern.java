@@ -4,12 +4,8 @@ import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.breakinblocks.neovitae.common.entity.mob.IDaemonium;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
-import com.leclowndu93150.thaumaturge.api.aspect.AspectCapabilities;
-import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
-import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import com.leclowndu93150.thaumaturge.api.aspect.IAspectSource;
+import com.kragnoth.bloodforge.line.Essentia;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityPedestal;
-import com.leclowndu93150.thaumaturge.content.infusion.EssentiaSources;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import net.minecraft.core.BlockPos;
@@ -19,7 +15,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -65,6 +60,8 @@ import org.jspecify.annotations.Nullable;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 
+import java.util.Map;
+
 /** Burns blood, vis or fuel while carried, does something different with each, and stops one fatal blow per filling. */
 public final class LastLantern {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Bloodforge.MOD_ID);
@@ -94,8 +91,7 @@ public final class LastLantern {
     private static final int TAINT_RANGE = 24;
     private static final int SPAWN_RANGE = 48;
     private static final int RELIGHT_BLOOD = 1000;
-    private static final int RELIGHT_ESSENTIA = 8;
-    private static final int JAR_RANGE = 12;
+    private static final Map<Identifier, Integer> RELIGHT_ESSENTIA = Map.of(Identifier.fromNamespaceAndPath("thaumaturge", "lux"), 8);
 
     static {
         COMPONENTS.register("lantern_fluid", () -> FLUID);
@@ -265,19 +261,6 @@ public final class LastLantern {
     }
 
     private static boolean takeEssentia(ServerLevel level, BlockPos pos) {
-        var light = Aspects.resolve(level, ResourceKey.create(IAspect.REGISTRY_KEY, Identifier.fromNamespaceAndPath("thaumaturge", "lux")));
-        if (light == null) return false;
-        int stored = 0;
-        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-JAR_RANGE, -JAR_RANGE, -JAR_RANGE), pos.offset(JAR_RANGE, JAR_RANGE, JAR_RANGE))) {
-            if (level.getBlockEntity(near) != null && level.getCapability(AspectCapabilities.CONTAINER, near, null) instanceof IAspectSource jar && !jar.isBlocked()) {
-                stored += jar.amountOf(light);
-            }
-        }
-        if (stored < RELIGHT_ESSENTIA) return false;
-        EssentiaSources jars = new EssentiaSources(pos, JAR_RANGE);
-        for (int i = 0; i < RELIGHT_ESSENTIA; i++) {
-            if (!jars.drain(level, light, 0)) return false;
-        }
-        return true;
+        return new Essentia(pos).take(level, RELIGHT_ESSENTIA, Vec3.atCenterOf(pos).add(0, 1, 0));
     }
 }

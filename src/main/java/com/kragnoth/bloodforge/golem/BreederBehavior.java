@@ -16,7 +16,6 @@ import com.kragnoth.cultivar.content.ledger.LedgerItem;
 import com.kragnoth.cultivar.content.ledger.LedgerModule;
 import com.kragnoth.cultivar.content.trial.TrialBedBlockEntity;
 import com.leclowndu93150.thaumaturge.api.golems.seals.ISealEntity;
-import com.leclowndu93150.thaumaturge.api.golems.seals.SealSetting;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -37,11 +36,11 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-public final class BreederBehavior extends ErrandBehavior {
-    static final SealSetting ASSAY = new SealSetting("assay", "gui.bloodforge.seal.assay", true);
-    static final SealSetting TRIALS = new SealSetting("trials", "gui.bloodforge.seal.trials", true);
-    static final SealSetting BREED = new SealSetting("breed", "gui.bloodforge.seal.breed", true);
+import static com.kragnoth.bloodforge.golem.FarmSettings.ASSAY;
+import static com.kragnoth.bloodforge.golem.FarmSettings.BREED;
+import static com.kragnoth.bloodforge.golem.FarmSettings.TRIALS;
 
+public final class BreederBehavior extends ErrandBehavior {
     static final MapCodec<BreederBehavior> CODEC = BlockPos.CODEC.listOf().optionalFieldOf("frames", List.of())
             .xmap(BreederBehavior::new, behavior -> List.copyOf(behavior.frames));
 
@@ -53,6 +52,8 @@ public final class BreederBehavior extends ErrandBehavior {
     /** Grafting frames without a bed, so a child born on one can be told from a plant someone put there. */
     private final Set<BlockPos> frames;
     private final Map<BlockPos, Mutation> goals = new HashMap<>();
+    /** Trellises with the wrong plant, over a bed that has been emptied for them once. */
+    private final Set<BlockPos> emptied = new HashSet<>();
     private List<BlockPos> assayers = List.of();
     private List<BlockPos> trials = List.of();
     private List<BlockPos> beds = List.of();
@@ -164,6 +165,7 @@ public final class BreederBehavior extends ErrandBehavior {
             if (!isUnderWay(purpose)) {
                 var find = supplies.worst(seed -> species.equals(seed.species()) && isReady(seed.stack()));
                 if (find == null) continue;
+                if (!claim(level, first(plot))) return;
                 if (plot.stream().noneMatch(member -> fitsTrial(member, find.stack()))) {
                     clearTrial(level, seal, plot, wanted);
                     continue;
@@ -270,15 +272,11 @@ public final class BreederBehavior extends ErrandBehavior {
             return;
         }
         var plot = first.cachedNetwork();
-        if (!claim(level, plot.stream().map(BlockEntity::getBlockPos).min(Comparator.comparingLong(BlockPos::asLong)).orElse(at))) return;
         for (var bed : plot) {
             for (int slot = PlanterBedBlockEntity.OUT_START; slot < PlanterBedBlockEntity.SLOTS; slot++) {
                 if (Plants.species(bed.inventory.getStackInSlot(slot), level) != null) collect(seal, bed.getBlockPos(), slot);
             }
         }
-        stockUp(seal, at, plot, PlanterBedBlockEntity.TRELLIS, stack -> stack.getItem() instanceof BlockItem item && item.getBlock() instanceof TrellisBlock);
-        stockUp(seal, at, plot, PlanterBedBlockEntity.FERTILIZER, stack -> FertilizerLookup.forItem(level, stack).isPresent());
-
         Mutation goal = goals.get(at);
         if (goal == null || !worthBreeding(level, seal, plot, goal, known)) {
             goal = level.registryAccess().lookupOrThrow(CultivarRegistries.MUTATION).stream()
@@ -288,8 +286,12 @@ public final class BreederBehavior extends ErrandBehavior {
                 goals.remove(at);
                 return;
             }
-            goals.put(at, goal);
         }
+        // Only a seal that can breed here keeps others off.
+        if (!claim(level, first(plot))) return;
+        goals.put(at, goal);
+        stockUp(seal, at, plot, PlanterBedBlockEntity.TRELLIS, stack -> stack.getItem() instanceof BlockItem item && item.getBlock() instanceof TrellisBlock);
+        stockUp(seal, at, plot, PlanterBedBlockEntity.FERTILIZER, stack -> FertilizerLookup.forItem(level, stack).isPresent());
         // The bed plants from its own stock too, so only the parents may stay in it.
         for (var bed : plot) {
             for (int slot = PlanterBedBlockEntity.SEEDS; slot < PlanterBedBlockEntity.SEED_SLOTS; slot++) {
@@ -303,6 +305,10 @@ public final class BreederBehavior extends ErrandBehavior {
             // Diagonals take turns, so every frame has both parents beside it.
             place(level, seal, plot, bed, (ground.getX() & 1) == 0 ? key(goal.parentA()) : key(goal.parentB()));
         }
+    }
+
+    private static BlockPos first(List<? extends BlockEntity> plot) {
+        return plot.stream().map(BlockEntity::getBlockPos).min(Comparator.comparingLong(BlockPos::asLong)).orElseThrow();
     }
 
     private static boolean isFrameSquare(BlockPos pos) {
@@ -329,7 +335,11 @@ public final class BreederBehavior extends ErrandBehavior {
 
     private void place(ServerLevel level, ISealEntity seal, List<PlanterBedBlockEntity> plot, PlanterBedBlockEntity bed, ResourceKey<Plant> parent) {
         BlockPos at = bed.getBlockPos().above();
-        if (!(level.getBlockEntity(at) instanceof CropBlockEntity crop) || crop.isSegment() || crop.isCross() || parent.equals(growing(level, at))) return;
+        if (!(level.getBlockEntity(at) instanceof CropBlockEntity crop) || crop.isSegment() || crop.isCross()) return;
+        if (parent.equals(growing(level, at))) {
+            emptied.remove(at);
+            return;
+        }
         String purpose = "breed/" + parent.identifier() + "/" + at.asLong();
         if (crop.hasPlant()) {
             if (supplies.count(parent) == 0) return;
@@ -338,10 +348,12 @@ public final class BreederBehavior extends ErrandBehavior {
                 for (int slot = PlanterBedBlockEntity.SEEDS; slot < PlanterBedBlockEntity.SEED_SLOTS; slot++) {
                     if (member.inventory.getStackInSlot(slot).isEmpty()) continue;
                     stocked = true;
-                    collect(seal, member.getBlockPos(), slot);
+                    if (!emptied.contains(at)) collect(seal, member.getBlockPos(), slot);
                 }
             }
-            if (!stocked) lift(seal, at, false);
+            if (!stocked) emptied.add(at);
+            // A funnel may keep filling the bed, so empty it once and then lift anyway.
+            if (emptied.contains(at)) lift(seal, at, false);
             return;
         }
         fetch(seal, purpose, () -> supplies.best(find -> parent.equals(find.species())), 1, 0);

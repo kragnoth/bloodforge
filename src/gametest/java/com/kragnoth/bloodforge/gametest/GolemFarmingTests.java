@@ -59,6 +59,8 @@ final class GolemFarmingTests {
         tests.put("golem_harvests_in_place", GolemFarmingTests::harvestsInPlace);
         tests.put("golem_gardener", GolemFarmingTests::gardener);
         tests.put("golem_seals_share_a_double_chest", GolemFarmingTests::sharesDoubleChest);
+        tests.put("golem_store_seal_leaves_errands", GolemFarmingTests::storeSeal);
+        tests.put("golem_returns_load_on_redstone", GolemFarmingTests::redstone);
         tests.put("golem_leaves_what_has_no_room", GolemFarmingTests::leavesWithoutRoom);
         tests.put("golem_breeder_assays", GolemFarmingTests::assays);
         tests.put("golem_breeder_stocks_trials", GolemFarmingTests::stocksTrials);
@@ -170,6 +172,35 @@ final class GolemFarmingTests {
             check(h, count(chest, seeds(h, "wheat", true, 1)) == 1, "the last seed should stay");
             h.succeed();
         });
+    }
+
+    /** The golem stands at the chest's Store seal with a seed in hand, and still goes to plant it. */
+    private static void storeSeal(GameTestHelper h) {
+        chest(h, seeds(h, "wheat", true, 2));
+        var level = h.getLevel();
+        Identifier store = Identifier.fromNamespaceAndPath("thaumaturge", "fill");
+        var empty = trellis(h, new BlockPos(8, 1, 7));
+        work(h, Bloodforge.id("gardener"));
+        SealPos lid = new SealPos(h.absolutePos(CHEST), Direction.UP);
+        SealHandler.place(level, lid, store, GolemHelper.sealType(store).orElseThrow(),
+                FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("farmer".getBytes()), "farmer")));
+        check(h, SealHandler.lookup(level, lid) != null, "no Store seal");
+        h.succeedWhen(() -> check(h, empty.hasPlant(), "still empty"));
+    }
+
+    private static void redstone(GameTestHelper h) {
+        var chest = chest(h, seeds(h, "wheat", true, 2));
+        trellis(h, new BlockPos(9, 1, 9));
+        work(h, Bloodforge.id("gardener"));
+        SealPos pos = new SealPos(h.absolutePos(new BlockPos(5, 0, 5)), Direction.UP);
+        SealHandler.lookup(h.getLevel(), pos).setRedstoneControlled(true);
+        boolean[] stopped = {false};
+        h.onEachTick(() -> {
+            if (stopped[0] || count(chest, seeds(h, "wheat", true, 1)) != 1) return;
+            h.setBlock(new BlockPos(6, 0, 5), Blocks.REDSTONE_BLOCK);
+            stopped[0] = true;
+        });
+        h.succeedWhen(() -> check(h, stopped[0] && count(chest, seeds(h, "wheat", true, 1)) == 2, "seed not brought back"));
     }
 
     private static void leavesWithoutRoom(GameTestHelper h) {

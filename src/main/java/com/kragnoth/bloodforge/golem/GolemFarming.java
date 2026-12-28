@@ -22,11 +22,11 @@ public final class GolemFarming {
 
     static {
         SEALS.register("gardener", () -> SealType.builder(GardenerBehavior::new).filter(9, SealFilterMode.PLAIN).area()
-                .settings(GardenerBehavior.WEED, GardenerBehavior.FERTILIZE, GardenerBehavior.PLANT).showSettings()
+                .settings(FarmSettings.GARDENER).showSettings()
                 .requires(TTGolemTraits.DEFT, TTGolemTraits.SMART).placer(GARDENER).build());
         SEALS.register("breeder", () -> SealType.builder(BreederBehavior::new).persistent(BreederBehavior.CODEC, BreederBehavior.class)
                 .filter(9, SealFilterMode.PLAIN).area()
-                .settings(BreederBehavior.ASSAY, BreederBehavior.TRIALS, BreederBehavior.BREED).showSettings()
+                .settings(FarmSettings.BREEDER).showSettings()
                 .requires(TTGolemTraits.DEFT, TTGolemTraits.SMART).placer(BREEDER).build());
     }
 
@@ -37,6 +37,7 @@ public final class GolemFarming {
     }
 
     public static void register(IEventBus modBus) {
+        ErrandBehavior.register();
         ITEMS.register(modBus);
         SEALS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {

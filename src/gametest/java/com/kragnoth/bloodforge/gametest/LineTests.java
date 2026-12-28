@@ -7,9 +7,12 @@ import com.breakinblocks.neovitae.common.datacomponent.Binding;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.spiritus.SpiritusHelper;
 import com.breakinblocks.neovitae.util.helper.AnimaHelper;
+import com.google.gson.JsonParser;
+import com.kragnoth.bloodforge.line.Essentia;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectCapabilities;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.mojang.serialization.JsonOps;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,6 +23,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 
 import java.util.Map;
@@ -34,6 +38,8 @@ final class LineTests {
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("line_runs_every_step", LineTests::everyStep);
         tests.put("line_waits_for_blood", LineTests::waitsForBlood);
+        tests.put("line_takes_all_or_nothing", LineTests::allOrNothing);
+        tests.put("line_refuses_bad_prices", LineTests::badPrices);
     }
 
     private static Block block(String id) {
@@ -100,6 +106,38 @@ final class LineTests {
             }
             check(h, last.getHeldItem().is(Items.DIAMOND), "pedestal: " + last.getHeldItem());
         });
+    }
+
+    /** Too little essentia: nothing is taken. The idle circle above the depot doesn't get in the pedestal's way. */
+    private static void allOrNothing(GameTestHelper h) {
+        var depot = depot(h, DEPOT, Items.COPPER_INGOT);
+        circle(h, DEPOT, 1000);
+        h.setBlock(DEPOT.north(), block("thaumaturge:pedestal_arcane"));
+        BlockPos at = DEPOT.offset(2, 0, 2);
+        h.setBlock(at, block("thaumaturge:jar_normal"));
+        var lux = Essentia.aspect(h.getLevel(), Identifier.fromNamespaceAndPath("thaumaturge", "lux"));
+        var jar = h.getLevel().getCapability(AspectCapabilities.CONTAINER, h.absolutePos(at), null);
+        jar.fill(lux, 3);
+        h.runAfterDelay(90, () -> {
+            check(h, depot.getHeldItem().is(Items.COPPER_INGOT), "worked without enough essentia");
+            check(h, jar.amountOf(lux) == 3, "took essentia for nothing");
+            jar.fill(lux, 2);
+        });
+        h.runAfterDelay(91, () -> h.succeedWhen(() -> {
+            check(h, depot.getHeldItem().is(Items.APPLE), "still waiting");
+            check(h, jar.amountOf(lux) == 1, "wrong price, left: " + jar.amountOf(lux));
+        }));
+    }
+
+    private static void badPrices(GameTestHelper h) {
+        var ops = h.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        String[] bad = {"chalk_circle:neovitae:raw", "hellfire_gate:neovitae:rwa"};
+        for (String entry : bad) {
+            String[] part = entry.split(":", 2);
+            var json = JsonParser.parseString("{\"type\":\"bloodforge:" + part[0] + "\",\"ingredients\":[\"minecraft:stick\"],\"results\":[{\"id\":\"minecraft:stick\"}],\"price\":{\"" + part[1] + "\":5}}");
+            check(h, Recipe.CODEC.parse(ops, json).error().isPresent(), entry + " was accepted");
+        }
+        h.succeed();
     }
 
     private static void waitsForBlood(GameTestHelper h) {

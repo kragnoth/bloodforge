@@ -40,12 +40,14 @@ final class Supplies {
 
     private record Shelf(int version, List<Find> finds) {}
 
-    Supplies(ServerLevel level, List<BlockPos> cells) {
+    Supplies(ServerLevel level, List<BlockPos> cells, @Nullable Supplies before) {
         this.level = level;
         this.stores = new ArrayList<>();
         for (BlockPos pos : cells) {
             if (isStore(level, pos) && !stores.contains(otherHalf(level.getBlockState(pos), pos))) stores.add(pos);
         }
+        if (before != null) vaults.putAll(before.vaults);
+        vaults.keySet().retainAll(stores);
     }
 
     /** Both halves of a double chest open the same inventory. */

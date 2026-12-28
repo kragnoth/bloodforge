@@ -15,6 +15,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -37,9 +40,13 @@ abstract class ErrandBehavior implements ISealBehavior {
     private static final String CARRYING = "bloodforge_errand";
     private static final String TO_STORE = "";
 
-    private record Errand(String key, Predicate<IGolemAPI> can, BiConsumer<ServerLevel, IGolemAPI> run) {}
+    private record Errand(Task task, String key, Predicate<IGolemAPI> can, BiConsumer<ServerLevel, IGolemAPI> run) {}
 
     private record Load(ErrandBehavior owner, String purpose, ItemStack kind) {
+        boolean matches(ItemStack stack) {
+            return ItemStack.isSameItemSameComponents(stack, kind);
+        }
+
         boolean isWanted(long now) {
             return now - owner.lastPlan <= FORGOTTEN_AFTER && owner.served.contains(purpose);
         }
@@ -58,10 +65,30 @@ abstract class ErrandBehavior implements ISealBehavior {
     private final Set<String> served = new HashSet<>();
     private int ticks;
     private long lastPlan;
+    private @Nullable ISealEntity seal;
+    /** Where each purpose is served, so a golem can be sent straight on once it has the goods. */
+    private final Map<String, List<Runnable>> deliveries = new HashMap<>();
     protected Supplies supplies;
 
     ErrandBehavior(Feature feature) {
         this.feature = feature;
+    }
+
+    static void register() {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+            LOADS.clear();
+            CLAIMS.clear();
+        });
+        // Redstone stops a seal from ticking, but its golems still have to put down what they hold.
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
+            if (LOADS.isEmpty() || event.getServer().getTickCount() % PLAN_PERIOD != 0) return;
+            for (ErrandBehavior owner : LOADS.values().stream().map(Load::owner).distinct().toList()) {
+                if (owner.seal == null || owner.supplies == null) continue;
+                ServerLevel level = owner.supplies.level();
+                BlockPos pos = owner.seal.pos().pos();
+                if (level.isLoaded(pos) && owner.seal.isStoppedByRedstone(level)) owner.run(level, owner.seal, false);
+            }
+        });
     }
 
     /** Looks over the area again: which machines, plants and containers there are. */
@@ -74,16 +101,27 @@ abstract class ErrandBehavior implements ISealBehavior {
         // Seals placed together shouldn't all plan on the same tick.
         if (ticks == 0) ticks = 1 + Math.floorMod(seal.pos().hashCode(), PLAN_PERIOD);
         int step = ticks++;
-        if (step % PLAN_PERIOD != 0) return;
-        LOADS.entrySet().removeIf(load -> load.getValue().owner == this
-                && !(level.getEntity(load.getKey()) instanceof IGolemAPI golem && golem.asEntity().isAlive() && !isFree(golem)));
+        if (step % PLAN_PERIOD == 0) run(level, seal, step % SURVEY_PERIOD == 0);
+    }
+
+    private void run(ServerLevel level, ISealEntity seal, boolean look) {
+        this.seal = seal;
+        LOADS.entrySet().removeIf(load -> {
+            if (load.getValue().owner != this) return false;
+            if (!(level.getEntity(load.getKey()) instanceof IGolemAPI golem) || !golem.asEntity().isAlive()) return true;
+            if (!held(golem, load.getValue()::matches).isEmpty()) return false;
+            golem.asEntity().getPersistentData().remove(CARRYING);
+            return true;
+        });
+        open.values().removeIf(errand -> errand.task.isEnded() && keys.remove(errand.key));
         boolean working = feature.on() && !seal.isStoppedByRedstone(level);
         served.clear();
         posted.clear();
+        deliveries.clear();
         if (working || LOADS.values().stream().anyMatch(load -> load.owner == this)) {
-            if (supplies == null || step % SURVEY_PERIOD == 0) {
+            if (supplies == null || look) {
                 List<BlockPos> cells = cells(level, seal);
-                supplies = new Supplies(level, cells);
+                supplies = new Supplies(level, cells, supplies);
                 survey(level, seal, cells);
             }
             supplies.refresh();
@@ -108,11 +146,11 @@ abstract class ErrandBehavior implements ISealBehavior {
     private void returnLeftovers(ISealEntity seal) {
         for (BlockPos store : supplies.stores()) {
             errand(seal, "return/" + store.asLong(), store,
-                    golem -> isLeftover(golem) && !held(golem, stack -> Supplies.hasRoom(supplies.level(), store, stack)).isEmpty(),
+                    golem -> isLeftover(golem) && !held(golem, stack -> isOurs(golem, stack) && Supplies.hasRoom(supplies.level(), store, stack)).isEmpty(),
                     (level, golem) -> {
-                        ItemStack stack = golem.hands().release(held(golem, held -> Supplies.hasRoom(level, store, held)));
+                        ItemStack stack = golem.hands().release(held(golem, held -> isOurs(golem, held) && Supplies.hasRoom(level, store, held)));
                         give(level, golem, Supplies.put(level, store, stack));
-                        if (isFree(golem)) LOADS.remove(golem.asEntity().getUUID());
+                        if (held(golem, held -> isOurs(golem, held)).isEmpty()) unload(golem);
                     });
         }
     }
@@ -128,9 +166,20 @@ abstract class ErrandBehavior implements ISealBehavior {
         golem.asEntity().getPersistentData().putBoolean(CARRYING, true);
     }
 
+    private static void unload(IGolemAPI golem) {
+        LOADS.remove(golem.asEntity().getUUID());
+        golem.asEntity().getPersistentData().remove(CARRYING);
+    }
+
+    /** After a reload only the mark is left, so anything held counts. */
+    private static boolean isOurs(IGolemAPI golem, ItemStack stack) {
+        Load load = LOADS.get(golem.asEntity().getUUID());
+        return load == null || load.matches(stack);
+    }
+
     private boolean isCarrying(IGolemAPI golem, String purpose) {
         Load load = LOADS.get(golem.asEntity().getUUID());
-        return load != null && load.owner == this && load.purpose.equals(purpose);
+        return load != null && load.owner == this && load.purpose.equals(purpose) && !held(golem, load::matches).isEmpty();
     }
 
     protected boolean isCarried(String purpose) {
@@ -155,12 +204,16 @@ abstract class ErrandBehavior implements ISealBehavior {
     }
 
     protected void errand(ISealEntity seal, String key, BlockPos pos, Predicate<IGolemAPI> can, BiConsumer<ServerLevel, IGolemAPI> run) {
+        errand(seal, key, pos, seal.priority(), can, run);
+    }
+
+    private void errand(ISealEntity seal, String key, BlockPos pos, int priority, Predicate<IGolemAPI> can, BiConsumer<ServerLevel, IGolemAPI> run) {
         posted.add(key);
         if (!keys.add(key)) return;
         Task task = Task.atBlock(seal.pos(), pos);
-        task.setPriority(seal.priority());
+        task.setPriority((byte) Math.min(priority, Byte.MAX_VALUE));
         GolemHelper.addGolemTask(supplies.level(), task);
-        open.put(task.id(), new Errand(key, can, run));
+        open.put(task.id(), new Errand(task, key, can, run));
     }
 
     /** Someone with empty hands gets {@code amount} of {@code find} for {@code purpose}, leaving {@code keep} of a species in store. */
@@ -180,20 +233,27 @@ abstract class ErrandBehavior implements ISealBehavior {
             if (stack.isEmpty()) return;
             load(golem, purpose, stack);
             give(level, golem, stack);
+            deliveries.getOrDefault(purpose, List.of()).forEach(Runnable::run);
         });
     }
 
     /** Whoever carries something for {@code purpose} uses it here; {@code use} gets the stack and returns what's left. */
     protected void deliver(ISealEntity seal, String purpose, BlockPos pos, Delivery use) {
         served.add(purpose);
-        if (!isCarried(purpose)) return;
-        errand(seal, "deliver/" + purpose + "/" + pos.asLong(), pos,
-                golem -> isCarrying(golem, purpose) && !isFree(golem),
+        Runnable post = () -> post(seal, purpose, pos, use);
+        if (isCarried(purpose)) post.run();
+        else deliveries.computeIfAbsent(purpose, key -> new ArrayList<>()).add(post);
+    }
+
+    /** Ranked above other seals' work, or a Store seal by the chest would take the goods straight back. */
+    private void post(ISealEntity seal, String purpose, BlockPos pos, Delivery use) {
+        errand(seal, "deliver/" + purpose + "/" + pos.asLong(), pos, seal.priority() + 1,
+                golem -> isCarrying(golem, purpose),
                 (level, golem) -> {
-                    ItemStack stack = golem.hands().release(held(golem, held -> true));
+                    ItemStack stack = golem.hands().release(held(golem, held -> isOurs(golem, held)));
                     int before = stack.getCount();
                     ItemStack rest = use.use(level, stack);
-                    if (rest.isEmpty()) LOADS.remove(golem.asEntity().getUUID());
+                    if (rest.isEmpty()) unload(golem);
                     else if (rest.getCount() == before) load(golem, TO_STORE, rest);
                     give(level, golem, rest);
                 });
