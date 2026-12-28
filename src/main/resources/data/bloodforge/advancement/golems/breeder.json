@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "breeder_seal"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "bloodforge:seal_breeder"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.golems.breeder"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.golems.breeder.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bloodforge:seal_breeder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

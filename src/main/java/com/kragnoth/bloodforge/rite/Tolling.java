@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.rite;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.common.blockentity.MasterRitualStoneBlockEntity;
 import com.breakinblocks.neovitae.util.helper.AnimaHelper;
@@ -42,6 +43,7 @@ public final class Tolling {
             if (since < 0) continue;
             boolean onBeat = Math.min(since, ((Stone) stone).bloodforge$beat() - since) <= LEEWAY;
             ((Stone) stone).bloodforge$toll(onBeat, level.getGameTime() + LASTS);
+            if (onBeat) Deeds.near(level, bell, "rang_on_beat");
             BlockPos pos = stone.getBlockPos();
             level.sendParticles(onBeat ? ParticleTypes.NOTE : ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.3, pos.getZ() + 0.5, 8, 0.4, 0.2, 0.4, 0.05);
             level.playSound(null, pos, onBeat ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 0.8f, onBeat ? 1.2f : 0.6f);

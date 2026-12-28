@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.mixin.neovitae;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.kragnoth.bloodforge.links.RitualGears;
 import com.breakinblocks.neovitae.common.blockentity.MasterRitualStoneBlockEntity;
 import com.breakinblocks.neovitae.ritual.IMasterRitualStone;
@@ -52,6 +53,7 @@ abstract class MasterRitualStoneMixin implements Tolling.Stone {
         if (bloodforge$sinceBeat() == 0) Tolling.tick(level, self.getBlockPos());
         boolean tolled = level.getGameTime() < bloodforge$until;
         boolean geared = ModList.get().isLoaded("lineshaft") && RitualGears.aligned(level, self.getBlockPos());
+        if (geared) Deeds.near(level, self.getBlockPos(), "geared_ritual");
         int before = tolled || geared ? AnimaHelper.getAnima(self.getOwner()).getCurrentEV() : 0;
         perform.call(ritual, stone);
         if (tolled || geared) Tolling.settle(self, before, tolled, bloodforge$onBeat, geared);

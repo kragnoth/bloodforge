@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.2
+- 31 advancements in their own tab. Each follows the switch and the mods of its feature.
+- An advancement trigger for datapacks, `bloodforge:deed`, for rites and machine work that leave no item behind.
+
 ## 1.0.0-beta.1
 - Mobs melted in the smeltery give Essentia Vitae.
 - Sacrifice values for 18 Thaumaturge mobs.

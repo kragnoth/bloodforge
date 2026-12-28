@@ -39,6 +39,7 @@ public class Bloodforge {
         container.registerConfig(ModConfig.Type.COMMON, Feature.SPEC);
         modBus.addListener((RegisterEvent event) ->
                 event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, id("feature"), () -> FeatureCondition.CODEC));
+        Deeds.register(modBus);
         if (ModList.get().isLoaded("thaumaturge")) {
             Seals.register(modBus);
         }

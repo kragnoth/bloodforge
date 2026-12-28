@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "ichor"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "bloodforge:ichor_bucket"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.machines.ichor"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.machines.ichor.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bloodforge:ichor_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

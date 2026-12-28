@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.lantern;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.breakinblocks.neovitae.common.entity.mob.IDaemonium;
 import com.kragnoth.bloodforge.Bloodforge;
@@ -190,6 +191,7 @@ public final class LastLantern {
         LanternItem.show(stack);
         Flame flame = LanternItem.flame(stack);
         if (!flame.isLit()) return;
+        if (player.tickCount % 20 == 0) Deeds.done(player, "lit_lantern");
         ServerLevel level = player.level();
         BlockPos at = glowPos(player);
         BlockState air = level.getBlockState(at);
@@ -230,6 +232,7 @@ public final class LastLantern {
         Flame flame = LanternItem.flame(stack);
         if (!flame.isLit()) return;
         event.setCanceled(true);
+        Deeds.done(player, "saved_by_lantern");
         stack.remove(VIS);
         stack.remove(FLUID);
         stack.set(BURNT_OUT, flame);

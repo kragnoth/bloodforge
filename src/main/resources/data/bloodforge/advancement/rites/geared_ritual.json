@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "ritual_gears"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "neovitae:master_ritual_stone"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.rites.geared_ritual"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.rites.geared_ritual.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "bloodforge:deed",
+      "conditions": {
+        "deed": "geared_ritual"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

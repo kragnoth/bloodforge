@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "last_lantern"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    }
+  ],
+  "parent": "bloodforge:lantern/lit",
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.lantern.saved"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.lantern.saved.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "bloodforge:deed",
+      "conditions": {
+        "deed": "saved_by_lantern"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

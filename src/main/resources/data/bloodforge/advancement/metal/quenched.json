@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "blood_quenching"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "neovitae:essentia_vitae_bucket"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.metal.quenched"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.metal.quenched.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "bloodforge:deed",
+      "conditions": {
+        "deed": "quenched"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

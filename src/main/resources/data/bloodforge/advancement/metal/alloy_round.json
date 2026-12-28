@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloy_rounds"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "bloodforge:blood_steel_pistol_round"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.metal.alloy_round"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.metal.alloy_round.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bloodforge:blood_steel_pistol_round",
+              "bloodforge:blood_steel_magnum_round",
+              "bloodforge:blood_steel_rifle_round",
+              "bloodforge:blood_steel_heavy_round",
+              "bloodforge:sanguine_thaumium_pistol_round",
+              "bloodforge:sanguine_thaumium_magnum_round",
+              "bloodforge:sanguine_thaumium_rifle_round",
+              "bloodforge:sanguine_thaumium_heavy_round",
+              "bloodforge:auric_thaumium_pistol_round",
+              "bloodforge:auric_thaumium_magnum_round",
+              "bloodforge:auric_thaumium_rifle_round",
+              "bloodforge:auric_thaumium_heavy_round",
+              "bloodforge:voidforged_pistol_round",
+              "bloodforge:voidforged_magnum_round",
+              "bloodforge:voidforged_rifle_round",
+              "bloodforge:voidforged_heavy_round"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

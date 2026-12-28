@@ -1,0 +1,96 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "suit_plating"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "bloodforge:blood_steel_plate"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.metal.plated_suit"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.metal.plated_suit.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "bloodforge:suit_plating": "blood_steel"
+            }
+          }
+        ]
+      }
+    },
+    "has_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "bloodforge:suit_plating": "sanguine_thaumium"
+            }
+          }
+        ]
+      }
+    },
+    "has_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "bloodforge:suit_plating": "auric_thaumium"
+            }
+          }
+        ]
+      }
+    },
+    "has_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "bloodforge:suit_plating": "voidforged"
+            }
+          }
+        ]
+      }
+    },
+    "has_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "bloodforge:suit_plating": "primordial"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0",
+      "has_1",
+      "has_2",
+      "has_3",
+      "has_4"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "confession_circle"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "neovitae:spiritus_gem_petty"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.rites.beat_shadow"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.rites.beat_shadow.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "bloodforge:deed",
+      "conditions": {
+        "deed": "beat_shadow"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.rite;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.spiritus.SpiritusHelper;
 import com.kragnoth.bloodforge.config.Feature;
@@ -112,6 +113,7 @@ public final class Confession extends Duel {
         WarpLedger.change(player, -temporary, WarpType.TEMPORARY);
         WarpLedger.change(player, temporary - remove, WarpType.NORMAL);
         boolean more = removable(player) > 0;
+        Deeds.done(player, "beat_shadow");
         say(player, more ? "stage" : "done");
         return more;
     }

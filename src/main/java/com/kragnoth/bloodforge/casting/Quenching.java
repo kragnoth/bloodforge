@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.casting;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.mojang.serialization.Codec;
@@ -77,6 +78,7 @@ public final class Quenching {
                 return 0;
             }
         }
+        Deeds.near(level, pos, "quenched");
         level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
         return COST;
     }

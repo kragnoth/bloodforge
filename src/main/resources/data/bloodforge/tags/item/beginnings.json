@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "hephaestus:smeltery_controller",
+      "required": false
+    },
+    {
+      "id": "neovitae:ara_vitae",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:thaumonomicon",
+      "required": false
+    },
+    {
+      "id": "create:andesite_alloy",
+      "required": false
+    },
+    {
+      "id": "cultivar:timber_trellis",
+      "required": false
+    }
+  ]
+}

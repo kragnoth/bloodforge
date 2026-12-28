@@ -15,6 +15,7 @@
     "cultivar.HarvestBehaviorMixin",
     "hallmarked.DataStoreMixin",
     "hephaestus.ArsenalTableMenuMixin",
+    "hephaestus.EntityMeltingModuleMixin",
     "hephaestus.ToolAssemblyMixin",
     "neovitae.AraVitaeTileMixin",
     "neovitae.MasterRitualStoneMixin",

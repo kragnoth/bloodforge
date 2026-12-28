@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.wing;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.breakinblocks.neovitae.common.blockentity.DungeonSealBlockEntity;
 import com.breakinblocks.neovitae.structures.DungeonRoom;
 import com.breakinblocks.neovitae.structures.DungeonRoomRegistry;
@@ -73,6 +74,7 @@ public final class EldritchWing {
             player.sendOverlayMessage(Component.translatable("message.bloodforge.eldritch_wing.shut"));
             return;
         }
+        Deeds.done(player, "opened_wing");
         event.getItemStack().consume(1, player);
         for (ServerPlayer near : player.level().getEntitiesOfClass(ServerPlayer.class, new AABB(event.getPos()).inflate(WARP_RANGE))) WarpLedger.change(near, WARP, WarpType.TEMPORARY);
     }
