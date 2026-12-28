@@ -17,3 +17,4 @@
 - Trial of the empty suit and the eldritch wing.
 - Molten blaze in Blaze Burners, purifying pipes, Ichor for the diesel engine and alloy plating for Arsenal suits.
 - Aspects and Thaumonomicon pages for the alloys, and JEI pages for everything that happens in the world.
+- Alloy rounds for Arsenal guns.

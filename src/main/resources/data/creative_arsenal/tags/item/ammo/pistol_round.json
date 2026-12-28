@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_pistol_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_pistol_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_pistol_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_pistol_round",
+      "required": false
+    }
+  ]
+}

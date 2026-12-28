@@ -1,5 +1,17 @@
 package com.kragnoth.bloodforge.gametest;
 
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.common.NeoForge;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.tags.TagKey;
+import com.kragnoth.creativearsenal.registry.ModArsenal;
+import com.kragnoth.creativearsenal.content.arsenal.GunItem;
+import com.kragnoth.creativearsenal.content.arsenal.BulletEntity;
+import com.kragnoth.bloodforge.metal.AlloyRounds;
+import com.breakinblocks.neovitae.util.helper.AnimaHelper;
 import com.kragnoth.bloodforge.metal.Alloy;
 import com.kragnoth.bloodforge.metal.Alloys;
 import com.kragnoth.bloodforge.metal.SuitPlating;
@@ -47,6 +59,7 @@ final class ExtraTests {
         tests.put("extra_blaze_superheats", ExtraTests::burner);
         tests.put("extra_pipe_purifies", ExtraTests::pipe);
         tests.put("extra_plating_keeps_the_suit", ExtraTests::plating);
+        tests.put("extra_rounds_keep_their_alloy", ExtraTests::rounds);
         tests.put("extra_data_loads", ExtraTests::data);
     }
 
@@ -123,5 +136,50 @@ final class ExtraTests {
         }
         check(h, pages.isPresent(), "no research registry");
         h.succeed();
+    }
+
+    private static void rounds(GameTestHelper h) {
+        var level = h.getLevel();
+        ServerPlayer player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "gunner"));
+        player.snapTo(h.absoluteVec(Vec3.atBottomCenterOf(MIDDLE)));
+        level.addNewPlayer(player);
+        player.setHealth(player.getMaxHealth() / 2);
+        check(h, Math.abs(hurt(h, player, "creative_arsenal:rifle_round", "minecraft:iron_golem") - 10) < 0.01, "a plain round changed");
+        check(h, Math.abs(hurt(h, player, "bloodforge:blood_steel_rifle_round", "minecraft:iron_golem") - 11.75F) < 0.01, "blood steel");
+        check(h, Math.abs(hurt(h, player, "bloodforge:auric_thaumium_rifle_round", "minecraft:iron_golem") - 10) < 0.01, "auric on a golem");
+        check(h, Math.abs(hurt(h, player, "bloodforge:auric_thaumium_rifle_round", "thaumaturge:eldritch_guardian") - 13) < 0.01, "auric on a guardian");
+        int before = AnimaHelper.getAnima(player).getCurrentEV();
+        hurt(h, player, "bloodforge:sanguine_thaumium_rifle_round", "minecraft:iron_golem");
+        int paid = AnimaHelper.getAnima(player).getCurrentEV() - before;
+        check(h, paid == 150, "blood paid: " + paid);
+        hurt(h, player, "bloodforge:voidforged_rifle_round", "minecraft:chicken");
+        check(h, level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(6)).stream().anyMatch(drop -> drop.getItem().is(item("neovitae:raw_spiritus"))), "no Spiritus");
+        for (String caliber : AlloyRounds.CALIBERS) {
+            var ammo = TagKey.create(Registries.ITEM, Identifier.parse("creative_arsenal:ammo/" + caliber));
+            check(h, new ItemStack(item("bloodforge:voidforged_" + caliber)).is(ammo) && new ItemStack(item("creative_arsenal:" + caliber)).is(ammo), caliber + " tag");
+            check(h, level.recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("bloodforge:alloy_rounds/voidforged_" + caliber))).isPresent(), caliber + " recipe");
+        }
+        player.discard();
+        h.succeed();
+    }
+
+    /** Fires a real gun with that round, then lands its bullet for 10 and says what reached the target before armour. */
+    private static float hurt(GameTestHelper h, ServerPlayer player, String round, String target) {
+        var level = h.getLevel();
+        ItemStack gun = BuiltInRegistries.ITEM.stream().filter(GunItem.class::isInstance).map(ItemStack::new)
+                .filter(stack -> GunItem.stats(stack).ammo().get() == item("creative_arsenal:rifle_round")).findFirst().orElseThrow();
+        gun.set(ModArsenal.AMMO_TYPE.get(), item(round));
+        GunItem.setLoaded(gun, 1);
+        check(h, GunItem.fire(level, player, gun), "the gun didn't fire");
+        var bullet = level.getEntitiesOfClass(BulletEntity.class, player.getBoundingBox().inflate(4)).getFirst();
+        var victim = (LivingEntity) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(target)).create(level, EntitySpawnReason.COMMAND);
+        victim.snapTo(player.position().add(1, 0, 0));
+        level.addFreshEntity(victim);
+        var event = new LivingIncomingDamageEvent(victim, new DamageContainer(bullet.source(victim), 10));
+        NeoForge.EVENT_BUS.post(event);
+        victim.hurtServer(level, bullet.source(victim), 10);
+        bullet.discard();
+        victim.discard();
+        return event.getAmount();
     }
 }

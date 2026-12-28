@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_heavy_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_heavy_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_heavy_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_heavy_round",
+      "required": false
+    }
+  ]
+}

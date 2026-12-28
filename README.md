@@ -94,3 +94,6 @@ The eldritch key opens any standard door in NeoVitae's Endless Dungeon onto a ro
 At a smithing table, a plate cast and an alloy plate strengthen a piece of any Creative Arsenal suit. The look, set bonus, wear and enchantments stay. Per piece: Blood Steel gives 0.25 attack damage, Sanguine Thaumium cheaper sigils, Auric Thaumium cheaper vis, Voidforged 0.5 toughness and Primordial half a heart.
 
 The alloys also have aspects and a Thaumonomicon page each, under Alchemy.
+
+## Alloy rounds
+Pistol, magnum, rifle and heavy rounds for Creative Arsenal, made on the Arsenal's own assembly lines with an alloy nugget as the bullet. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.

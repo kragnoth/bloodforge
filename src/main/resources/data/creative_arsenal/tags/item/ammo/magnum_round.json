@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_magnum_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_magnum_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_magnum_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_magnum_round",
+      "required": false
+    }
+  ]
+}

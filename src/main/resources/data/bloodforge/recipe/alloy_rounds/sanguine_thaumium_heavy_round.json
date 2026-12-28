@@ -1,0 +1,73 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloy_rounds"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": "creative_arsenal:heavy_casing",
+  "loops": 1,
+  "results": [
+    {
+      "id": "bloodforge:sanguine_thaumium_heavy_round",
+      "count": 2
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        "creative_arsenal:incomplete_cartridge",
+        "#c:nuggets/sanguine_thaumium"
+      ],
+      "results": [
+        {
+          "id": "creative_arsenal:incomplete_cartridge"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        "creative_arsenal:incomplete_cartridge",
+        "minecraft:gunpowder"
+      ],
+      "results": [
+        {
+          "id": "creative_arsenal:incomplete_cartridge"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        "creative_arsenal:incomplete_cartridge"
+      ],
+      "results": [
+        {
+          "id": "creative_arsenal:incomplete_cartridge"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "creative_arsenal:incomplete_cartridge"
+  }
+}

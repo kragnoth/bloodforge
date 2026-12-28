@@ -30,6 +30,7 @@ public enum Feature implements StringRepresentable {
     PURIFYING_PIPE("Purifying fluid from an open pipe eases temporary warp.", "create", "thaumaturge"),
     ICHOR("Blood distills into Ichor, a fuel for the diesel engine.", "creativeengineering", "neovitae"),
     SUIT_PLATING("Alloy plates strengthen Arsenal suits at a smithing table.", "creative_arsenal", "hephaestus"),
+    ALLOY_ROUNDS("Alloy-tipped rounds for Arsenal guns.", "creative_arsenal", "hephaestus", "neovitae"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);

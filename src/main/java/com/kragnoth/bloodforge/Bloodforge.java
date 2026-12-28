@@ -13,6 +13,7 @@ import com.kragnoth.bloodforge.golem.GolemFarming;
 import com.kragnoth.bloodforge.golem.RestingSeals;
 import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
+import com.kragnoth.bloodforge.metal.AlloyRounds;
 import com.kragnoth.bloodforge.metal.Alloys;
 import com.kragnoth.bloodforge.metal.SuitPlating;
 import com.kragnoth.bloodforge.metal.Traits;
@@ -71,6 +72,9 @@ public class Bloodforge {
         }
         if (Feature.SUIT_PLATING.available()) {
             SuitPlating.register(modBus);
+        }
+        if (Feature.ALLOY_ROUNDS.available()) {
+            AlloyRounds.register(modBus);
         }
         if (Feature.LAST_LANTERN.available()) {
             LastLantern.register(modBus);

@@ -4,6 +4,7 @@
   "plugin": "com.kragnoth.bloodforge.mixin.BloodforgeMixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "arsenal.GunItemMixin",
     "create.AbstractBellBlockMixin",
     "create.BlazeBurnerBlockEntityMixin",
     "create.BlockEntityBehaviourMixin",
