@@ -112,11 +112,23 @@ final class ClientShots {
         if (wanted("world")) world(mc);
         if (wanted("hand")) hand(mc);
         if (wanted("screens")) screens(mc);
+        if (wanted("advancements")) advancements(mc);
+        if (ONLY.contains("scenes")) Scenes.plan(mc, ClientShots::step, name -> shot(mc, "scene-" + name));
         step(20, () -> mc.setScreen(null));
         step(Integer.MAX_VALUE, () -> {
             LOG.info("[shots] done");
             Runtime.getRuntime().halt(0);
         });
+    }
+
+    private static void advancements(Minecraft mc) {
+        step(40, () -> commands(mc, "advancement grant @p from bloodforge:root", "advancement grant @p only bloodforge:metal/blood_steel"));
+        step(20, () -> {
+            var tree = mc.player.connection.getAdvancements();
+            tree.setSelectedTab(tree.get(Identifier.fromNamespaceAndPath(Bloodforge.MOD_ID, "root")), true);
+            mc.setScreen(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(tree));
+        });
+        step(5, () -> shot(mc, "advancements"));
     }
 
     private static void items(Minecraft mc, List<Item> items) {

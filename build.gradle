@@ -45,7 +45,7 @@ neoForge {
             systemProperty 'bloodforge.shots', 'true'
             systemProperty 'bloodforge.shots.only', project.findProperty('shots') ?: ''
             jvmArgument "-Xmx${project.findProperty('memory') ?: '3G'}"
-            programArguments.addAll '--width', '1280', '--height', '720'
+            programArguments.addAll '--width', '1920', '--height', '1080'
         }
     }
 }
