@@ -1,9 +1,15 @@
-"""Writes the seals' recipes, research, models and icons. Usage: python3 tools/gen_seals.py <Thaumaturge jar> (needs Pillow)"""
-import io, json, pathlib, sys, zipfile
+"""Writes the seals' recipes, research, models and icons. Usage: python3 tools/gen_seals.py [--mc 1.21.1] <Thaumaturge jar> (needs Pillow)"""
+import argparse, io, json, pathlib, zipfile
 from PIL import Image
 
+cli = argparse.ArgumentParser()
+cli.add_argument("jar")
+cli.add_argument("--mc", choices=("26.1.2", "1.21.1"), default="26.1.2")
+args = cli.parse_args()
+OLD = args.mc == "1.21.1"
+
 RES = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources"
-BLANK = Image.open(io.BytesIO(zipfile.ZipFile(sys.argv[1]).read("assets/thaumaturge/textures/item/seal_blank.png")))
+BLANK = Image.open(io.BytesIO(zipfile.ZipFile(args.jar).read("assets/thaumaturge/textures/item/seal_blank.png")))
 SEALS = {
     "gardener": {
         "column": -5,
@@ -42,6 +48,11 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def ingredient(id):
+    """1.21.1 has no plain strings for ingredients."""
+    return {"item": id} if OLD else id
+
+
 GOLD = {"1": (255, 240, 110), "2": (240, 196, 62), "3": (205, 140, 38), "4": (138, 86, 26)}
 LEAF = {"a": (124, 214, 92), "b": (66, 160, 64), "c": (36, 104, 48)}
 BLOOD = {"d": (232, 84, 76), "e": (184, 28, 36), "f": (112, 10, 24)}
@@ -63,7 +74,8 @@ for name, seal in SEALS.items():
     conditions = [{"type": "bloodforge:feature", "feature": f"{name}_seal"}]
     parent = f"thaumaturge:{seal.get('from', 'seal_harvest')}"
     text = f"research.bloodforge.seal_{name}"
-    write(f"assets/bloodforge/items/seal_{name}.json", {"model": {"type": "minecraft:model", "model": f"bloodforge:item/seal_{name}"}})
+    if not OLD:
+        write(f"assets/bloodforge/items/seal_{name}.json", {"model": {"type": "minecraft:model", "model": f"bloodforge:item/seal_{name}"}})
     write(f"assets/bloodforge/models/item/seal_{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"bloodforge:item/seal_{name}"}})
     texture = RES / f"assets/bloodforge/textures/item/seal_{name}.png"
     texture.parent.mkdir(parents=True, exist_ok=True)
@@ -72,8 +84,8 @@ for name, seal in SEALS.items():
         "neoforge:conditions": conditions,
         "type": "thaumaturge:infusion",
         "aspects": [{"aspect": f"thaumaturge:{a}", "amount": n} for a, n in seal["aspects"].items()],
-        "catalyst": parent,
-        "components": seal["components"],
+        "catalyst": ingredient(parent),
+        "components": [ingredient(id) for id in seal["components"]],
         "instability": 1,
         "research": {"entry": item},
         "result": {"id": item},

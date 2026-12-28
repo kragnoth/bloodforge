@@ -1,9 +1,8 @@
-"""Casts alloy tips onto Creative Arsenal's cartridges and writes their assembly recipes.
+"""Casts alloy tips onto Creative Arsenal's cartridges and writes their pressing recipes.
 
-Usage: python3 tools/gen_rounds.py [libs folder]"""
-import glob, json, sys, zipfile
-sys.argv = sys.argv[:2]
-from gen_alloy_assets import ASSETS, BLOOD, DATA, EDGE, GOLD, LIBS, ROSE, VOID, art, light, picture, ramp, save
+Usage: python3 tools/gen_rounds.py [--mc 1.21.1] [libs folder]"""
+import glob, json, zipfile
+from gen_alloy_assets import ARSENAL, ASSETS, BLOOD, DATA, EDGE, GOLD, LIBS, ROSE, VOID, art, light, picture, ramp, save
 from PIL import Image
 
 TIPS = {"blood_steel": (BLOOD, ["neovitae"]), "sanguine_thaumium": (ROSE, ["neovitae", "thaumaturge"]),
@@ -12,7 +11,7 @@ NAMES = {"pistol_round": "Pistol Round", "magnum_round": "Magnum Round", "rifle_
 lang_path = ASSETS / "lang/en_us.json"
 lang = json.loads(lang_path.read_text())
 with zipfile.ZipFile(glob.glob(str(LIBS / "creativearsenal*.jar"))[0]) as jar:
-    recipes = {c: json.loads(jar.read(f"data/creative_arsenal/recipe/sequenced_assembly/{c}.json")) for c in NAMES}
+    recipes = {c: json.loads(jar.read(f"data/creative_arsenal/recipe/sequenced_assembly/{c}.json").replace(b"creative_arsenal:", f"{ARSENAL}:".encode())) for c in NAMES}
 
 for caliber, title in NAMES.items():
     plain = art("creativearsenal", f"item/ammo/{caliber}")
@@ -30,14 +29,12 @@ for caliber, title in NAMES.items():
         save(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"bloodforge:item/{name}"}})
         save(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"bloodforge:item/{name}"}})
         lang[f"item.bloodforge.{name}"] = f"{alloy.replace('_', ' ').title()} {title}"
-        recipe = json.loads(json.dumps(recipes[caliber]))
-        first = recipe["sequence"][0]
-        assert first["type"] == "create:deploying" and first["ingredients"][1].startswith("#c:nuggets/")
-        first["ingredients"][1] = f"#c:nuggets/{alloy}"
-        recipe["results"][0]["id"] = f"bloodforge:{name}"
+        made = recipes[caliber]["results"][0]
+        recipe = {"type": "create:compacting", "ingredients": [made["id"]] * made["count"] + [f"#c:nuggets/{alloy}"],
+                  "results": [{"id": f"bloodforge:{name}", "count": made["count"]}]}
         save(DATA / f"bloodforge/recipe/alloy_rounds/{name}.json", {"neoforge:conditions": [{"type": "bloodforge:feature", "feature": "alloy_rounds"},
              {"type": "bloodforge:feature", "feature": "alloys"}, *({"type": "neoforge:mod_loaded", "modid": m} for m in ["create", *mods])], **recipe})
-    save(DATA / f"creative_arsenal/tags/item/ammo/{caliber}.json", {"values": [{"id": f"bloodforge:{alloy}_{caliber}", "required": False} for alloy in TIPS]})
+    save(DATA / f"{ARSENAL}/tags/item/ammo/{caliber}.json", {"values": [{"id": f"bloodforge:{alloy}_{caliber}", "required": False} for alloy in TIPS]})
 lang |= {"bloodforge.configuration.alloy_rounds": "Alloy rounds",
          "tooltip.bloodforge.round.blood_steel": "Hits harder the more you're hurt",
          "tooltip.bloodforge.round.sanguine_thaumium": "Pays blood into your Anima",

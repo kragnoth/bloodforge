@@ -1,5 +1,10 @@
-"""Writes the mob melting recipes. Usage: python3 tools/gen_melting.py <NeoVitae's entity_sacrifice_value.json>"""
-import json, pathlib, shutil, sys
+"""Writes the mob melting recipes. Usage: python3 tools/gen_melting.py [--mc 1.21.1] <NeoVitae's entity_sacrifice_value.json>"""
+import argparse, json, pathlib, shutil
+
+cli = argparse.ArgumentParser()
+cli.add_argument("values")
+cli.add_argument("--mc", choices=("26.1.2", "1.21.1"), default="26.1.2")
+args = cli.parse_args()
 
 DAMAGE = 2
 SKIP = {"minecraft:blaze", "minecraft:magma_cube", "minecraft:ender_dragon", "minecraft:wither", "minecraft:warden"}
@@ -25,23 +30,23 @@ def write(path, value):
 
 def melt(entity, ev, *mods):
     ns, name = entity.split(":")
+    id, amount = "neovitae:essentia_vitae_source", ev * DAMAGE
+    result = {"result": {"id": id, "amount": amount}} if args.mc == "1.21.1" else {"result_id": id, "result_amount": amount}
     write(OUT / ns / f"{name}.json", {
         "neoforge:conditions": [FEATURE] + loaded("hephaestus", "neovitae", *mods),
         "type": "hephaestus:entity_melting",
         "entity": entity,
-        "result_id": "neovitae:essentia_vitae_source",
-        "result_amount": ev * DAMAGE,
+        **result,
         "damage": DAMAGE,
     })
 
 
 shutil.rmtree(OUT, ignore_errors=True)
-for entity, value in json.load(open(sys.argv[1]))["values"].items():
+for entity, value in json.load(open(args.values))["values"].items():
     if entity not in SKIP:
         melt(entity, value["ev_per_damage"])
 for name, ev in THAUMATURGE.items():
     melt("thaumaturge:" + name, ev, "thaumaturge")
 write(DATA / "neovitae/data_maps/entity_type/entity_sacrifice_value.json", {
-    "neoforge:conditions": [FEATURE] + loaded("neovitae", "thaumaturge"),
-    "values": {"thaumaturge:" + n: {"ev_per_damage": ev} for n, ev in THAUMATURGE.items()},
+    "values": {"thaumaturge:" + n: {"neoforge:conditions": [FEATURE] + loaded("neovitae", "thaumaturge"), "value": {"ev_per_damage": ev}} for n, ev in THAUMATURGE.items()},
 })

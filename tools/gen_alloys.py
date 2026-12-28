@@ -1,8 +1,15 @@
 """Writes the alloy recipes, materials and tags.
 
-Usage: python3 tools/gen_alloys.py [<folder with the hephaestusforge, hephaestustools and hephaestusarmory checkouts>]
+Usage: python3 tools/gen_alloys.py [--mc 1.21.1] [<folder with the hephaestusforge, hephaestustools and hephaestusarmory checkouts>]
 With the folder it also compares part amounts, alloys, traits and temperatures with Hephaestus."""
-import json, pathlib, shutil, sys
+import argparse, json, pathlib, shutil, sys
+import port
+
+cli = argparse.ArgumentParser()
+cli.add_argument("upstream", nargs="?", type=pathlib.Path)
+cli.add_argument("--mc", choices=("26.1.2", "1.21.1"), default="26.1.2")
+args = cli.parse_args()
+OLD = args.mc == "1.21.1"
 
 INGOT, NUGGET, BLOCK = 90, 10, 810
 LAVA, BLAZE = 1000, 2000
@@ -75,6 +82,7 @@ TRAITS = {
                                                 {"type": "bloodforge:attribute", "attribute": "thaumaturge:vis_discount", "amount": 0.03}]),
     "serenity": (["thaumaturge"], [{"type": "bloodforge:ease_warp", "ticks": 1200}]),
 }
+MAX_LEVEL = {}
 # a basin holds 1000 mB, so only the first three can be mixed
 MIXING = {"blood_steel": ["#c:ingots/steel"] * 2, "sanguine_thaumium": ["#c:ingots/thaumium"] * 2,
           "auric_thaumium": ["#c:ingots/thaumium", "#c:ingots/gold"]}
@@ -85,6 +93,15 @@ FEATURE = {"type": "bloodforge:feature", "feature": "alloys"}
 OUT = DATA / "bloodforge/recipe/alloys"
 written = {}
 
+if OLD:
+    for part in ("mace_head", "spear_head", "bow_limb", "bowstring", "staff_focus"):
+        del PARTS[TOOLS][part]
+    for alloy in ALLOYS.values():
+        alloy["traits"] = {slot: ["bloodforge:tithing" if id == "siphoning" else id for id in ids]
+                           for slot, ids in alloy["traits"].items()}
+    TRAITS["tithing"] = (["neovitae", "thaumaturge"], [{"type": "bloodforge:tithe", "per_damage": [4.0, 6.0, 8.0]}])
+    MAX_LEVEL["tithing"] = 3
+
 
 def loaded(*mods):
     return [{"type": "neoforge:mod_loaded", "modid": m} for m in dict.fromkeys(mods)]
@@ -92,7 +109,7 @@ def loaded(*mods):
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2) + "\n")
+    path.write_text(json.dumps(port.recipe(value) if OLD else value, indent=2) + "\n")
     written[path] = value
 
 
@@ -169,7 +186,9 @@ def materials(name, alloy):
 
 def extras():
     for name, (mods, effects) in TRAITS.items():
-        write(DATA / f"bloodforge/hephaestus_tools/traits/{name}.json", {"neoforge:conditions": loaded(TOOLS, *mods), "effects": effects})
+        level = {"max_level": MAX_LEVEL[name]} if name in MAX_LEVEL else {}
+        write(DATA / f"bloodforge/hephaestus_tools/traits/{name}.json", {
+            "neoforge:conditions": loaded(TOOLS, *mods), **level, "effects": effects})
     for name, metal in MIXING.items():
         alloy = ALLOYS[name]
         fluids = [{"ingredient": id, "amount": amount} for id, amount in alloy["other"].items()]
@@ -257,14 +276,17 @@ def check_upstream(root):
         check(found, f"nothing at {root / pattern}")
         return found
 
+    generated = "src/generated/resources/data" if OLD else "src/generated/server/data"
+    alloying = "hephaestus:alloying" if OLD else "hephaestus:alloy"
     for mod, repo in ((TOOLS, "hephaestustools"), (ARMORY, "hephaestusarmory")):
-        base = f"{repo}/src/generated/server/data/{mod}/recipe"
+        base = f"{repo}/{generated}/{mod}/recipe"
         for kind in ("casting", "melting"):
             theirs = {p.stem: v for p, v in load(f"{base}/{kind}/compat/steel/*.json").items()}
             check(theirs.keys() == PARTS[mod].keys(), f"{mod} parts differ: {theirs.keys() ^ PARTS[mod].keys()}")
             for part, value in theirs.items():
                 for name in ALLOYS:
                     ours = written[OUT / f"{kind}/{name}/part/{part}.json"]
+                    ours = port.recipe(ours) if OLD else ours
                     if kind == "casting":
                         same = {**value, "neoforge:conditions": 0, "fluid": value["fluid"]["amount"]} == \
                                {**ours, "neoforge:conditions": 0, "fluid": ours["fluid"]["amount"]}
@@ -277,15 +299,15 @@ def check_upstream(root):
             used = set(alloy["armor_traits"]) if mod == ARMORY else {t for ids in alloy["traits"].values() for t in ids}
             used -= {t for t in used if t.split(":")[-1] in TRAITS}
             check(used <= known, f"{name} uses unknown traits {used - known}")
-    smeltery = load("hephaestusforge/src/generated/server/data/hephaestus/recipe/smeltery/**/*.json").values()
-    check_clash({v["output"]["id"]: {i["id"] for i in v["inputs"]} for v in smeltery if v["type"] == "hephaestus:alloy"})
+    smeltery = load(f"hephaestusforge/{generated}/hephaestus/recipe/smeltery/**/*.json").values()
+    check_clash({v["output"]["id"]: {i["id"] for i in v["inputs"]} for v in smeltery if v["type"] == alloying})
     heat = {}
     for v in smeltery:
         if v["type"] == "hephaestus:melting" and not v.get("neoforge:conditions"):
             heat[v["fuel"]["id"]] = max(heat.get(v["fuel"]["id"], 0), v["temperature"])
     check(heat["minecraft:lava"] == LAVA and heat[molten("blaze")] == BLAZE, f"fuel temperatures changed: {heat}")
     known = {v["result"]["id"] for v in smeltery if v["type"] == "hephaestus:melting"} | \
-            {v["output"]["id"] for v in smeltery if v["type"] == "hephaestus:alloy"}
+            {v["output"]["id"] for v in smeltery if v["type"] == alloying}
     for name, alloy in ALLOYS.items():
         for id in {**alloy["metal"], **alloy["other"]}:
             check(not id.startswith("hephaestus:") or id in known, f"{name} uses unknown fluid {id}")
@@ -301,6 +323,6 @@ items, alloys = check_metal()
 check_heat()
 check_clash()
 check_traits()
-if len(sys.argv) > 1:
-    check_upstream(pathlib.Path(sys.argv[1]))
+if args.upstream:
+    check_upstream(args.upstream)
 print(f"{len(written)} files; {items} items and {alloys} alloys give back no more metal than they cost")

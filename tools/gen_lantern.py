@@ -1,9 +1,8 @@
 """Draws the Last Lantern after NeoVitae's blood lantern, with Creative Engineering's steel and Create's blaze flame, and writes its data.
 
-Usage: python3 tools/gen_lantern.py [libs folder]"""
-import json, sys
-sys.argv = sys.argv[:2]
-from gen_alloy_assets import ASSETS, DATA, C, E, EDGE, GOLD, VOID, art, light, picture, ramp, save
+Usage: python3 tools/gen_lantern.py [--mc 1.21.1] [libs folder]"""
+import json
+from gen_alloy_assets import ARSENAL, ASSETS, C, DATA, E, EDGE, GOLD, VOID, art, light, picture, ramp, save
 from PIL import Image
 
 rod, fire = art(E, "item/steel_rod"), art(C, "block/blaze_burner_flame")
@@ -91,7 +90,7 @@ save(DATA / "bloodforge/recipe/last_lantern/assembly.json", {
     "results": [{"id": "bloodforge:last_lantern"}],
     "sequence": [
         step("create:deploying", "creativeengineering:steel_rod"),
-        step("create:deploying", "creative_arsenal:rivet"),
+        step("create:deploying", f"{ARSENAL}:rivet"),
         step("create:deploying", "#c:glass_panes"),
         step("bloodforge:chalk_circle", price={"neovitae:blood": 2500}),
         step("bloodforge:hellfire_gate", price={"neovitae:raw": 50}),

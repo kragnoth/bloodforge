@@ -1,12 +1,11 @@
 """Builds the Eldritch Wing: two dungeon rooms of Outer Lands stone, their loot, and a key of NeoVitae's with Thaumaturge's eldritch eye in it.
 
-Usage: python3 tools/gen_wing.py [libs folder]"""
-import gzip, struct, sys
-sys.argv = sys.argv[:2]
-from gen_alloy_assets import ASSETS, DATA, N, T, art, light, picture, ramp, save
+Usage: python3 tools/gen_wing.py [--mc 1.21.1] [libs folder]"""
+import gzip, struct
+from gen_alloy_assets import ASSETS, DATA, N, OLD, T, art, light, picture, ramp, save
 from PIL import Image
 
-DATA_VERSION = 4790
+DATA_VERSION = 3955 if OLD else 4790
 W, H = 17, 13
 FLOOR, TOP, MID = 2, 12, 8
 ON = [{"type": "bloodforge:feature", "feature": "eldritch_wing"}]

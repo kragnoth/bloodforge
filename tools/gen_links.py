@@ -1,10 +1,10 @@
 """Links to Blightworks, Tarbound, Lineshaft, Hallmarked and Cog & Cultivar: loams, crops, inlays, vat metals and their art.
 
-Usage: python3 tools/gen_links.py [libs folder]"""
-import glob, io, json, sys, zipfile
-sys.argv = sys.argv[:2]
-from gen_alloy_assets import ASSETS, BLOOD, DATA, FROST, LIBS, MODS, VIOLET, light, picture, ramp, save
+Usage: python3 tools/gen_links.py [--mc 1.21.1] [libs folder]"""
+import glob, io, json, zipfile
+from gen_alloy_assets import ASSETS, BLOOD, DATA, FROST, LIBS, MODS, OLD, VIOLET, data_map, light, picture, ramp, save
 from PIL import Image
+from port import ingredient
 
 LANG = ASSETS / "lang/en_us.json"
 lang = json.loads(LANG.read_text())
@@ -61,9 +61,10 @@ LOAMS = {"values": [{"id": f"bloodforge:{n}", "required": False} for n in ("tain
 save(DATA / "blightworks/tags/block/loam.json", LOAMS)
 save(DATA / "minecraft/tags/block/mineable/shovel.json", LOAMS)
 
-item("blood_arbor", recolor(art("blightworks", "assets/blightworks/textures/item/wide_arbor.png"), BLOOD, lambda p: p[0] <= p[2] + 12, 0.15), "Blood Arbor")
-save(DATA / "bloodforge/recipe/links/blood_arbor.json", {"neoforge:conditions": on("blood_arbor", "blightworks", "neovitae"), "type": "minecraft:crafting_shaped", "category": "misc",
-     "pattern": ["B B", "SCS", "B B"], "key": {"B": "neovitae:tabula_robur", "S": "create:shaft", "C": "create:brass_casing"}, "result": {"id": "bloodforge:blood_arbor"}})
+if not OLD:
+    item("blood_arbor", recolor(art("blightworks", "assets/blightworks/textures/item/wide_arbor.png"), BLOOD, lambda p: p[0] <= p[2] + 12, 0.15), "Blood Arbor")
+    save(DATA / "bloodforge/recipe/links/blood_arbor.json", {"neoforge:conditions": on("blood_arbor", "blightworks", "neovitae"), "type": "minecraft:crafting_shaped", "category": "misc",
+         "pattern": ["B B", "SCS", "B B"], "key": {"B": "neovitae:tabula_robur", "S": "create:shaft", "C": "create:brass_casing"}, "result": {"id": "bloodforge:blood_arbor"}})
 
 item("blood_meal", recolor(art("cultivar", "assets/cultivar/textures/item/seed_meal.png"), BLOOD, low=0.1, high=0.8), "Blood Meal")
 garden = on("blood_crops", "cultivar", "neovitae")
@@ -116,9 +117,11 @@ VAT = {"blood_steel": ("#a31a26", "heated"), "sanguine_thaumium": ("#c24480", "h
        "voidforged": ("#55378a", "superheated"), "primordial": ("#a8ebe4", "superheated")}
 for alloy, mods in MODS.items():
     title, group, section, attribute, operation, value = INLAYS[alloy]
-    save(DATA / f"bloodforge/inlays/{alloy}.json", {"requires_mods": ["hephaestus", *mods], "name": f"bloodforge.inlay.{alloy}", "group": group, "material": f"#c:plates/{alloy}",
-         section: {"modifiers": [{"name": f"{alloy}_{attribute}", "attribute": f"minecraft:{attribute}", "operation": operation, "value": value}]}})
+    save(DATA / f"bloodforge/inlays/{alloy}.json", {"requires_mods": ["hephaestus", *mods], "name": f"bloodforge.inlay.{alloy}", "group": group, "material": ingredient(f"#c:plates/{alloy}") if OLD else f"#c:plates/{alloy}",
+         section: {"modifiers": [{"name": f"{alloy}_{attribute}", "attribute": f"minecraft:{'generic.' if OLD else ''}{attribute}", "operation": operation, "value": value}]}})
     lang[f"bloodforge.inlay.{alloy}"] = title
+    if OLD:
+        continue
     works = on("alloy_forging", "lineshaft") + on("alloys", "hephaestus", *mods)
     color, heat = VAT[alloy]
     save(DATA / f"bloodforge/casting_vat/metal/{alloy}.json", {"neoforge:conditions": works, "metal": alloy, "colour": color, "heat": heat})
@@ -126,13 +129,13 @@ for alloy, mods in MODS.items():
          "results": [{"id": f"bloodforge:{alloy}_plate", "count": 9}], "processing_time": 9})
 
 SEEP = {"create:limestone": 3, "create:scoria": 3, "create:scorchia": 3, "create:wheat_flour": 4, "create:cinder_flour": 4, "hephaestus:seared_cobble": 5, "cultivar:seed_meal": 6}
-save(DATA / "tarbound/data_maps/item/seep_yields.json", {"neoforge:conditions": on("seep_filler", "tarbound"), "values": {
-    name: {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": name.split(":")[0]}], "value": cost} for name, cost in SEEP.items()}})
+data_map("tarbound/data_maps/item/seep_yields.json", on("seep_filler", "tarbound"), {
+    name: {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": name.split(":")[0]}], "value": cost} for name, cost in SEEP.items()})
 save(DATA / "bloodforge/tags/block/votive.json", {"values": [{"id": f"tarbound:{n}", "required": False} for n in ("votive_skull", "votive_wall_skull", "votive_rack")]})
 
 ours = [f"{a}_{form}" for a in MODS for form in ("ingot", "nugget", "plate", "block")] + [f"molten_{a}_bucket" for a in MODS] + ["last_lantern", "ichor_bucket"] + \
        [f"{a}_{c}_round" for a in list(MODS)[:4] for c in ("pistol", "magnum", "rifle", "heavy")]
-save(DATA / "demiurges_cradle/tags/item/archetype_blacklist.json", {"values": [{"id": f"bloodforge:{name}", "required": False} for name in ours]})
+save(DATA / ("thaumaturge_solver" if OLD else "demiurges_cradle") / "tags/item/archetype_blacklist.json", {"values": [{"id": f"bloodforge:{name}", "required": False} for name in ours]})
 
 aspects = json.loads((DATA / "thaumaturge/data_maps/item/base_aspects.json").read_text())
 aspects["values"]["bloodforge:aura_petal"] = {"neoforge:conditions": on("aura_crops", "cultivar"), "value": [{"aspect": f"thaumaturge:{a}", "amount": n} for a, n in (("praecantatio", 3), ("auram", 3), ("herba", 1))]}
@@ -145,6 +148,7 @@ lang |= {
     "jei.bloodforge.tainted_loam": "Use Tainted Goo on Blightworks loam to turn a patch of it. In the dark it raises tainted creatures. Witherbile turns it back.",
     "jei.bloodforge.demon_loam": "Use a raw Spiritus crystal on Blightworks loam to turn a patch of it. In the dark it raises Daemonia. Witherbile turns it back.",
     "jei.bloodforge.blood_arbor": "Fits a Grinder Head in the module's place. Kills pay a quarter of their sacrifice into a blood altar within 8 blocks, and leave no loot. With no altar to fill, the loot stays.",
+    "jei.bloodforge.aura_petal": "Grows on the Aura Bloom, a plant bred from Glowcap and Lazuli Bell.",
     "jei.bloodforge.ritual_gears": "Set four glyph rings around a master ritual stone, north, east, south and west, all equally far out. Turn north and south one way, east and west the other way at twice or half the speed. The ritual then costs a fifth less blood.",
     "jei.bloodforge.votive_infusion": "Votive Skulls and racks steady an infusion, in matching pairs across the matrix.",
 }

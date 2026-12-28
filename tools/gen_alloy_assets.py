@@ -1,13 +1,22 @@
 """Draws the alloys from the metals they're made of, and writes their models, loot, crafting recipes and tags.
 
-Usage: python3 tools/gen_alloy_assets.py [libs folder]"""
-import glob, io, json, pathlib, sys, zipfile
+Usage: python3 tools/gen_alloy_assets.py [--mc 1.21.1] [libs folder]
+The art always comes from the 26.1.2 jars."""
+import argparse, glob, io, json, pathlib, zipfile
 from PIL import Image
+import port
+
+cli = argparse.ArgumentParser()
+cli.add_argument("libs", nargs="?", type=pathlib.Path)
+cli.add_argument("--mc", choices=("26.1.2", "1.21.1"), default="26.1.2")
+args = cli.parse_args()
+OLD = args.mc == "1.21.1"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LIBS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "libs"
+LIBS = args.libs or ROOT / "libs"
 RES = ROOT / "src/main/resources"
 ASSETS, DATA = RES / "assets/bloodforge", RES / "data"
+ARSENAL = "creativeengineering" if OLD else "creative_arsenal"
 
 
 def art(jar, path):
@@ -83,8 +92,21 @@ MODS = {"blood_steel": ["neovitae"], "sanguine_thaumium": ["neovitae", "thaumatu
 
 
 def save(path, value):
+    if OLD and path.parent == ASSETS / "items":
+        path, value = ASSETS / f"models/item/{path.name}", port.item_model(path.stem, value["model"])
+        if not value:
+            return
+    elif OLD and path.is_relative_to(DATA / "bloodforge/recipe"):
+        value = port.recipe(value)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def data_map(path, conditions, values):
+    """NeoForge reads a data map's conditions on each entry, not on the file."""
+    save(DATA / path, {"values": {key: {"neoforge:conditions": conditions + value["neoforge:conditions"], "value": value["value"]}
+                                  if isinstance(value, dict) and "neoforge:conditions" in value else
+                                  {"neoforge:conditions": conditions, "value": value} for key, value in values.items()}})
 
 
 def picture(path, image):

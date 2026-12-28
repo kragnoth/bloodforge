@@ -1,9 +1,8 @@
 """Writes what the alloys and fluids do in the other mods: burner and engine fuel, suit plating, aspects and Thaumonomicon pages.
 
-Usage: python3 tools/gen_extras.py [libs folder]"""
-import glob, io, json, sys, zipfile
-sys.argv = sys.argv[:2]
-from gen_alloy_assets import ASSETS, DATA, LIBS, light, picture, ramp, save
+Usage: python3 tools/gen_extras.py [--mc 1.21.1] [libs folder]"""
+import glob, io, json, zipfile
+from gen_alloy_assets import ARSENAL, ASSETS, DATA, LIBS, OLD, data_map, light, picture, ramp, save
 from PIL import Image
 
 
@@ -14,11 +13,11 @@ def on(feature, *mods):
 MODS = {"blood_steel": ["neovitae"], "sanguine_thaumium": ["neovitae", "thaumaturge"], "auric_thaumium": ["thaumaturge"],
         "voidforged": ["neovitae", "thaumaturge"], "primordial": ["neovitae", "thaumaturge"]}
 
-save(DATA / "create/data_maps/fluid/blaze_burner_fuel.json", {"neoforge:conditions": on("burner_blaze"),
-     "values": {"hephaestus:molten_blaze": {"burn_time": 2000, "superheat_time": 6400}}})
+if not OLD:
+    data_map("create/data_maps/fluid/blaze_burner_fuel.json", on("burner_blaze", "hephaestus"),
+             {"hephaestus:molten_blaze": {"burn_time": 2000, "superheat_time": 6400}})
 
-save(DATA / "creativeengineering/data_maps/fluid/engine_fuel.json", {"neoforge:conditions": on("ichor"),
-     "values": {"bloodforge:ichor": {"stress": 21504, "burn": 1.5}}})
+data_map("creativeengineering/data_maps/fluid/engine_fuel.json", on("ichor"), {"bloodforge:ichor": {"stress": 21504, "burn": 1.5}})
 save(DATA / "bloodforge/recipe/ichor/distilling.json", {"neoforge:conditions": on("ichor"), "type": "creativeengineering:distilling",
      "input": {"fluid": "neovitae:essentia_vitae_source", "amount": 250},
      "fractions": [{"id": "minecraft:water", "amount": 170}, {"id": "bloodforge:ichor", "amount": 80}], "heat": 2, "time": 100})
@@ -41,7 +40,7 @@ save(ASSETS / "items/ichor_bucket.json", {"model": {"type": "neoforge:fluid_cont
 SUITS = ["scrapwright_rig", "prospectors_kit", "millwright_harness", "foundry_plate", "refinery_hazard_suit", "salvage_diver", "trench_kit", "fogwalker",
          "penitents_cage", "night_choir"]
 save(DATA / "bloodforge/tags/item/platable_suits.json", {"values": [
-    {"id": f"creative_arsenal:{suit}_{piece}", "required": False} for suit in SUITS for piece in ("helmet", "chestplate", "leggings", "boots")]})
+    {"id": f"{ARSENAL}:{suit}_{piece}", "required": False} for suit in SUITS for piece in ("helmet", "chestplate", "leggings", "boots")]})
 for name, mods in MODS.items():
     save(DATA / f"bloodforge/recipe/suit_plating/{name}.json", {"neoforge:conditions": on("suit_plating") + on("alloys", "hephaestus", *mods), "type": "bloodforge:suit_plating",
          "template": "hephaestus:plate_cast", "base": "#bloodforge:platable_suits", "addition": f"#c:plates/{name}", "alloy": name})
@@ -57,7 +56,7 @@ values = {}
 for name, aspects in ASPECTS.items():
     for folder, share in (("ingots", 1), ("plates", 1), ("nuggets", 1 / 9), ("storage_blocks", 6)):
         values[f"#c:{folder}/{name}"] = [{"aspect": f"thaumaturge:{aspect}", "amount": int(amount * share)} for aspect, amount in aspects.items() if int(amount * share)]
-save(DATA / "thaumaturge/data_maps/item/base_aspects.json", {"neoforge:conditions": on("alloys", "hephaestus", "thaumaturge"), "values": values})
+data_map("thaumaturge/data_maps/item/base_aspects.json", on("alloys", "hephaestus", "thaumaturge"), values)
 
 PAGES = {
     "blood_steel": ("thaumaturge:metallurgy", 0, 5, "Blood Steel",

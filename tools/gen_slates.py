@@ -1,6 +1,6 @@
 """Writes the slate line's recipes, item art and text.
 
-Usage: python3 tools/gen_slates.py [libs folder]"""
+Usage: python3 tools/gen_slates.py [--mc 1.21.1] [libs folder]"""
 from gen_alloy_assets import ASSETS, DATA, N, art, json, light, picture, ramp, save
 from PIL import Image
 
