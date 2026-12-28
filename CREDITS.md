@@ -7,3 +7,4 @@ Bloodforge's own code and data are MIT. Some art is built from the mods it links
 - **The Last Lantern**: modelled after NeoVitae's blood lantern, with colours from Creative Engineering's steel rod and the flame from Create's Blaze Burner, by `tools/gen_lantern.py`.
 - **Seared and unfinished tabulae**: NeoVitae's Tabula Rasa, recoloured by `tools/gen_slates.py`.
 - **Eldritch key**: NeoVitae's standard key with Thaumaturge's eldritch eye, by `tools/gen_wing.py`. The rooms are built from Thaumaturge's blocks.
+- **Ichor**: NeoVitae's Essentia Vitae, recoloured by `tools/gen_extras.py`.

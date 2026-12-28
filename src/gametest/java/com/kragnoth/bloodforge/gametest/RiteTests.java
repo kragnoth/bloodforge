@@ -27,12 +27,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
@@ -199,6 +204,13 @@ final class RiteTests {
         }
         check(h, chests > 0 && seals == 3, "chests " + chests + ", onward seals " + seals);
         player.discard();
+        // Left standing, the room shades the crops of the tests below it.
+        AABB room = AABB.encapsulatingFullBlocks(seal.offset(-10, -5, -19), controller.offset(10, 10, 10));
+        level.getEntitiesOfClass(Entity.class, room).forEach(Entity::discard);
+        for (BlockPos pos : BlockPos.betweenClosed(room)) {
+            if (level.getBlockEntity(pos) instanceof Container container) container.clearContent();
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
         h.succeed();
     }
 

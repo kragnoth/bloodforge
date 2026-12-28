@@ -5,12 +5,16 @@ import com.kragnoth.bloodforge.casting.Slates;
 import com.kragnoth.bloodforge.casting.SpoutCasting;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
+import com.kragnoth.bloodforge.fuel.BurnerBlaze;
+import com.kragnoth.bloodforge.fuel.Ichor;
+import com.kragnoth.bloodforge.fuel.PurifyingPipe;
 import com.kragnoth.bloodforge.gauge.AltarDisplaySource;
 import com.kragnoth.bloodforge.golem.GolemFarming;
 import com.kragnoth.bloodforge.golem.RestingSeals;
 import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
 import com.kragnoth.bloodforge.metal.Alloys;
+import com.kragnoth.bloodforge.metal.SuitPlating;
 import com.kragnoth.bloodforge.metal.Traits;
 import com.kragnoth.bloodforge.rite.Confession;
 import com.kragnoth.bloodforge.rite.EmptySuit;
@@ -55,6 +59,18 @@ public class Bloodforge {
         }
         if (Feature.ELDRITCH_WING.available()) {
             EldritchWing.register(modBus);
+        }
+        if (Feature.BURNER_BLAZE.available()) {
+            BurnerBlaze.register(modBus);
+        }
+        if (Feature.PURIFYING_PIPE.available()) {
+            PurifyingPipe.register(modBus);
+        }
+        if (Feature.ICHOR.available()) {
+            Ichor.register(modBus);
+        }
+        if (Feature.SUIT_PLATING.available()) {
+            SuitPlating.register(modBus);
         }
         if (Feature.LAST_LANTERN.available()) {
             LastLantern.register(modBus);

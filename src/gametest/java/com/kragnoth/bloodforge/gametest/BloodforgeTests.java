@@ -32,6 +32,7 @@ public final class BloodforgeTests {
         if (Feature.CHALK_CIRCLES.available() && Feature.PEDESTAL_STATION.available()) LineTests.add(TESTS);
         if (Feature.CONFESSION_CIRCLE.available() && Feature.TOLLING_HOUR.available()) RiteTests.add(TESTS);
         if (Feature.SLATE_LINE.available()) CastingTests.add(TESTS);
+        if (Feature.EMPTY_SUIT.available() && Feature.ICHOR.available() && Feature.BURNER_BLAZE.available()) ExtraTests.add(TESTS);
         if (Feature.ALTAR_GAUGE.available()) AltarGaugeTests.add(TESTS);
         if (Feature.LAST_LANTERN.available()) LanternTests.add(TESTS);
         if (Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("hephaestus_armory")) AlloyTests.add(TESTS);

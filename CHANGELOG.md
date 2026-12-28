@@ -15,3 +15,5 @@
 - Spouts cast into moulds on depots, blood quenches cooling casts, and tabulae can be made on an assembly line.
 - Three rites: sanguine infusion, the confession circle and the tolling hour.
 - Trial of the empty suit and the eldritch wing.
+- Molten blaze in Blaze Burners, purifying pipes, Ichor for the diesel engine and alloy plating for Arsenal suits.
+- Aspects and Thaumonomicon pages for the alloys, and JEI pages for everything that happens in the world.

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "suit_plating"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "bloodforge:suit_plating",
+  "template": "hephaestus:plate_cast",
+  "base": "#bloodforge:platable_suits",
+  "addition": "#c:plates/auric_thaumium",
+  "alloy": "auric_thaumium"
+}

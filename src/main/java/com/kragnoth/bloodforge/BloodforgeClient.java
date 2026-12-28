@@ -1,6 +1,8 @@
 package com.kragnoth.bloodforge;
 
 import com.kragnoth.bloodforge.client.AlloyClient;
+import com.kragnoth.bloodforge.client.IchorClient;
+import com.kragnoth.bloodforge.config.Feature;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -13,6 +15,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public class BloodforgeClient {
     public BloodforgeClient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        if (Feature.ICHOR.available()) IchorClient.register(modBus);
         if (ModList.get().isLoaded("hephaestus")) AlloyClient.register(modBus);
     }
 }

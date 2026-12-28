@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "ichor"
+    }
+  ],
+  "type": "creativeengineering:distilling",
+  "input": {
+    "fluid": "neovitae:essentia_vitae_source",
+    "amount": 250
+  },
+  "fractions": [
+    {
+      "id": "minecraft:water",
+      "amount": 170
+    },
+    {
+      "id": "bloodforge:ichor",
+      "amount": 80
+    }
+  ],
+  "heat": 2,
+  "time": 100
+}

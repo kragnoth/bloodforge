@@ -84,3 +84,13 @@ A lit lantern stops one fatal blow. It loses its filling and goes out until lit 
 
 ## Eldritch wing
 The eldritch key opens any standard door in NeoVitae's Endless Dungeon onto a room of Outer Lands stone: a crab nest or a guardian hall. Opening it gives everyone nearby 3 temporary warp, and the chests hold loot from both mods. One eldritch eye makes four keys at the Hellfire Forge.
+
+## Fluids and fuel
+- **Molten blaze** pumped into a Blaze Burner superheats it, 500 mB for as long as one Blaze Cake.
+- **Purifying fluid** pouring from an open pipe takes 1 temporary warp every ten seconds from anyone standing in it.
+- **Ichor** is distilled from blood in Creative Engineering's column and runs the diesel engine. It's stronger than ethanol and weaker than diesel.
+
+## Suit plating
+At a smithing table, a plate cast and an alloy plate strengthen a piece of any Creative Arsenal suit. The look, set bonus, wear and enchantments stay. Per piece: Blood Steel gives 0.25 attack damage, Sanguine Thaumium cheaper sigils, Auric Thaumium cheaper vis, Voidforged 0.5 toughness and Primordial half a heart.
+
+The alloys also have aspects and a Thaumonomicon page each, under Alchemy.

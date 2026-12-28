@@ -1,0 +1,67 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "category": "thaumaturge:alchemy",
+  "name": "research.bloodforge.primordial.title",
+  "parents": [
+    "bloodforge:voidforged"
+  ],
+  "column": 3,
+  "row": 7,
+  "icons": [
+    "bloodforge:primordial_ingot"
+  ],
+  "stages": [
+    {
+      "text": "research.bloodforge.primordial.stage_0",
+      "craft": [
+        {
+          "items": "#c:ingots/primordial",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.bloodforge.primordial.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

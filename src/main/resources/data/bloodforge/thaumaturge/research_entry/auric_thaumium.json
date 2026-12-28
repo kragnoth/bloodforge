@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "category": "thaumaturge:alchemy",
+  "name": "research.bloodforge.auric_thaumium.title",
+  "parents": [
+    "thaumaturge:metallurgy"
+  ],
+  "column": 4,
+  "row": 5,
+  "icons": [
+    "bloodforge:auric_thaumium_ingot"
+  ],
+  "stages": [
+    {
+      "text": "research.bloodforge.auric_thaumium.stage_0",
+      "craft": [
+        {
+          "items": "#c:ingots/auric_thaumium",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.bloodforge.auric_thaumium.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

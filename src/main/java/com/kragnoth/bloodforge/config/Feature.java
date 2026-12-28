@@ -26,6 +26,10 @@ public enum Feature implements StringRepresentable {
     EMPTY_SUIT("Fight an Arsenal suit at a chalk circle to seat a Spiritus aspect in it.", "neovitae", "creative_arsenal"),
     ELDRITCH_WING("A key that opens Outer Lands rooms in the Endless Dungeon.", "neovitae", "thaumaturge"),
     ALTAR_GAUGE("Create's goggles read a blood altar, and Display Links show its blood and crafting progress.", "create", "neovitae"),
+    BURNER_BLAZE("Molten blaze superheats Blaze Burners.", "create", "hephaestus"),
+    PURIFYING_PIPE("Purifying fluid from an open pipe eases temporary warp.", "create", "thaumaturge"),
+    ICHOR("Blood distills into Ichor, a fuel for the diesel engine.", "creativeengineering", "neovitae"),
+    SUIT_PLATING("Alloy plates strengthen Arsenal suits at a smithing table.", "creative_arsenal", "hephaestus"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
