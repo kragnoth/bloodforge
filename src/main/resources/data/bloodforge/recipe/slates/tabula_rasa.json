@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "slate_line"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": "bloodforge:seared_tabula",
+  "loops": 2,
+  "transitional_item": {
+    "id": "bloodforge:unfinished_tabula"
+  },
+  "results": [
+    {
+      "id": "neovitae:tabula_rasa"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        "bloodforge:unfinished_tabula",
+        {
+          "ingredient": "neovitae:essentia_vitae_source",
+          "amount": 375
+        }
+      ],
+      "results": [
+        {
+          "id": "bloodforge:unfinished_tabula"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        "bloodforge:unfinished_tabula"
+      ],
+      "results": [
+        {
+          "id": "bloodforge:unfinished_tabula"
+        }
+      ]
+    }
+  ]
+}

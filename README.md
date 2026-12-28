@@ -65,3 +65,8 @@ Cast a frame from molten Voidforged, then run it four times through steel rod, r
 - **Fuel** (diesel, biodiesel, kerosene, gasoline): the brightest light, and no monsters spawn naturally within 48 blocks.
 
 A lit lantern stops one fatal blow. It loses its filling and goes out until lit again at its own source: a blood altar with 1,000 blood, an arcane pedestal with 8 Lux in jars nearby, or a lit Blaze Burner.
+
+## Metalwork
+- **Spout casting:** lay a reusable mould on a depot under a spout of molten metal and it casts once each time the last piece is taken away. Set a filter on the funnel, or it will take the mould too. A spout also fills a casting table or basin below it.
+- **Blood quenching:** 100 mB of blood from a spout sets a cooling cast at once. Tool parts come out Blood-Quenched: each one adds 0.25 attack damage and 3% mining speed to the tool built from it.
+- **Slate line:** melt cobblestone or stone into seared stone, cast it into a Seared Tabula, then fill it with blood and press it. It takes a quarter less blood than the altar for the first three tabulae; the second and third also need raw Spiritus from a Hellfire Forge step.

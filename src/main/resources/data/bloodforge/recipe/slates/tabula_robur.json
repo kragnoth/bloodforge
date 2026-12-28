@@ -1,0 +1,65 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "slate_line"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "hellfire_gate"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": "neovitae:tabula_rasa",
+  "loops": 3,
+  "transitional_item": {
+    "id": "bloodforge:unfinished_tabula"
+  },
+  "results": [
+    {
+      "id": "neovitae:tabula_robur"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        "bloodforge:unfinished_tabula",
+        {
+          "ingredient": "neovitae:essentia_vitae_source",
+          "amount": 500
+        }
+      ],
+      "results": [
+        {
+          "id": "bloodforge:unfinished_tabula"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        "bloodforge:unfinished_tabula"
+      ],
+      "results": [
+        {
+          "id": "bloodforge:unfinished_tabula"
+        }
+      ]
+    },
+    {
+      "type": "bloodforge:hellfire_gate",
+      "ingredients": [
+        "bloodforge:unfinished_tabula"
+      ],
+      "results": [
+        {
+          "id": "bloodforge:unfinished_tabula"
+        }
+      ],
+      "price": {
+        "neovitae:raw": 1
+      }
+    }
+  ]
+}

@@ -11,3 +11,4 @@
 - The Last Lantern, built in one assembly line through all six mods.
 - Assembly steps check their prices when the pack loads, take a price whole or not at all, and several stations can share one spot on a line.
 - Golems aren't sent back by a Store seal on the same chest, put down what they hold when redstone stops their seal, and look at every plot in large fields.
+- Spouts cast into moulds on depots, blood quenches cooling casts, and tabulae can be made on an assembly line.

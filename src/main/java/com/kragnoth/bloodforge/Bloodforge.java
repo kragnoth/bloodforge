@@ -1,5 +1,8 @@
 package com.kragnoth.bloodforge;
 
+import com.kragnoth.bloodforge.casting.Quenching;
+import com.kragnoth.bloodforge.casting.Slates;
+import com.kragnoth.bloodforge.casting.SpoutCasting;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
 import com.kragnoth.bloodforge.golem.GolemFarming;
@@ -32,6 +35,13 @@ public class Bloodforge {
         }
         if (ModList.get().isLoaded("hephaestus")) {
             Alloys.register(modBus);
+        }
+        if (Feature.SPOUT_CASTING.available()) {
+            SpoutCasting.register(modBus);
+            Quenching.register(modBus);
+        }
+        if (Feature.SLATE_LINE.available()) {
+            Slates.register(modBus);
         }
         if (Feature.LAST_LANTERN.available()) {
             LastLantern.register(modBus);

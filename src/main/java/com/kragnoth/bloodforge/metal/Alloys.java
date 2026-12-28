@@ -1,6 +1,7 @@
 package com.kragnoth.bloodforge.metal;
 
 import com.kragnoth.bloodforge.Bloodforge;
+import com.kragnoth.bloodforge.casting.Slates;
 import com.kragnoth.bloodforge.config.Feature;
 import com.titammods.titamlib.fluid.FluidSet;
 import com.titammods.titamlib.fluid.HotFluidType;
@@ -40,6 +41,7 @@ public final class Alloys {
         TABS.register("bloodforge", () -> CreativeModeTab.builder().title(Component.translatable("bloodforge.configuration.title"))
                 .icon(() -> ALL.values().iterator().next().ingot().toStack())
                 .displayItems((parameters, output) -> {
+                    if (Feature.SLATE_LINE.on()) output.accept(Slates.SEARED.get());
                     if (!Feature.ALLOYS.on()) return;
                     for (Forms forms : ALL.values()) {
                         output.accept(forms.ingot());

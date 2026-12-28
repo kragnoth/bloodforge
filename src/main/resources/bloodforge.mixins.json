@@ -5,8 +5,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "create.BlockEntityBehaviourMixin",
+    "create.SpoutBlockEntityMixin",
     "cultivar.CropUtilsMixin",
     "cultivar.HarvestBehaviorMixin",
+    "hephaestus.ArsenalTableMenuMixin",
+    "hephaestus.ToolAssemblyMixin",
     "thaumaturge.GogglesAccessMixin",
     "thaumaturge.TaintBiomeManagerMixin",
     "thaumaturge.TaintHelperMixin"

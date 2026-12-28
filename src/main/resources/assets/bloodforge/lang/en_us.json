@@ -110,5 +110,12 @@
   "message.bloodforge.lantern.saved": "The lantern dies in your place",
   "message.bloodforge.lantern.relit": "The lantern will burn again",
   "message.bloodforge.lantern.needs.blood": "The altar needs 1,000 blood",
-  "message.bloodforge.lantern.needs.vis": "Jars nearby need 8 Lux"
+  "message.bloodforge.lantern.needs.vis": "Jars nearby need 8 Lux",
+  "item.bloodforge.seared_tabula": "Seared Tabula",
+  "item.bloodforge.unfinished_tabula": "Unfinished Tabula",
+  "bloodforge.configuration.spout_casting": "Spout casting",
+  "bloodforge.configuration.blood_quenching": "Blood quenching",
+  "bloodforge.configuration.slate_line": "Slate line",
+  "tooltip.bloodforge.quenched": "Blood-Quenched",
+  "tooltip.bloodforge.quenched.tool": "Blood-Quenched parts: %s"
 }

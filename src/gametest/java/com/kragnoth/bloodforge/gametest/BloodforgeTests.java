@@ -30,6 +30,7 @@ public final class BloodforgeTests {
         if (Feature.MOB_MELTING.available()) MeltingTests.add(TESTS);
         if (Feature.GARDENER_SEAL.available()) GolemFarmingTests.add(TESTS);
         if (Feature.CHALK_CIRCLES.available() && Feature.PEDESTAL_STATION.available()) LineTests.add(TESTS);
+        if (Feature.SLATE_LINE.available()) CastingTests.add(TESTS);
         if (Feature.LAST_LANTERN.available()) LanternTests.add(TESTS);
         if (Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("hephaestus_armory")) AlloyTests.add(TESTS);
     }

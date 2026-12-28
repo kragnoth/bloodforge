@@ -17,6 +17,9 @@ public enum Feature implements StringRepresentable {
     CHALK_CIRCLES("A chalk circle drawn over a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
     HELLFIRE_GATE("A Hellfire Forge above a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
     PEDESTAL_STATION("An arcane pedestal beside a belt or depot is a step in Create's assembly lines.", "create", "thaumaturge"),
+    SPOUT_CASTING("Spouts cast smeltery metals into moulds on depots, and fill casting tables and basins.", "create", "hephaestus"),
+    BLOOD_QUENCHING("Blood from a spout sets a cooling cast at once, and hardens tool parts.", "create", "hephaestus", "neovitae"),
+    SLATE_LINE("NeoVitae's first three tabulae made from seared stone on an assembly line.", "create", "hephaestus", "neovitae"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
