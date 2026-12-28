@@ -35,7 +35,17 @@ neoForge {
             gameDirectory = project.file('run/' + (project.findProperty('pack') ?: 'tests'))
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             programArguments.addAll '--tests', project.findProperty('only') ?: 'bloodforge:*'
-            jvmArgument '-Xmx3G'
+            jvmArgument "-Xmx${project.findProperty('memory') ?: '3G'}"
+        }
+        // tools/client_shots.sh: a hidden, silent client that photographs everything. Mods go in run/client/mods.
+        clientShots {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('run/' + (project.findProperty('pack') ?: 'client'))
+            systemProperty 'bloodforge.shots', 'true'
+            systemProperty 'bloodforge.shots.only', project.findProperty('shots') ?: ''
+            jvmArgument "-Xmx${project.findProperty('memory') ?: '3G'}"
+            programArguments.addAll '--width', '1280', '--height', '720'
         }
     }
 }
