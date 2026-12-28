@@ -18,7 +18,9 @@
     "amount": 50,
     "id": "minecraft:lava"
   },
-  "ingredient": "#c:ingots/blood_steel",
+  "ingredient": {
+    "tag": "c:ingots/blood_steel"
+  },
   "result": {
     "amount": 90,
     "id": "bloodforge:molten_blood_steel"

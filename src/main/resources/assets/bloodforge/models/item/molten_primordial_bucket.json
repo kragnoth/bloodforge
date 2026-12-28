@@ -1,0 +1,6 @@
+{
+  "parent": "neoforge:item/bucket",
+  "apply_fluid_luminosity": false,
+  "fluid": "bloodforge:molten_primordial",
+  "loader": "neoforge:fluid_container"
+}

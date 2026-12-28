@@ -14,13 +14,14 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus:plate_cast",
+  "cast": {
+    "item": "hephaestus:plate_cast"
+  },
   "cooling_time": 100,
   "fluid": {
     "amount": 90,
     "id": "bloodforge:molten_blood_steel"
   },
-  "result": {
-    "id": "bloodforge:blood_steel_plate"
-  }
+  "result": "bloodforge:blood_steel_plate",
+  "count": 1
 }

@@ -23,7 +23,9 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    "#c:ingots/primordial"
+    {
+      "tag": "c:ingots/primordial"
+    }
   ],
   "results": [
     {

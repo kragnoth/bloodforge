@@ -24,14 +24,28 @@
       "amount": 10
     }
   ],
-  "catalyst": "thaumaturge:seal_harvest",
+  "catalyst": {
+    "item": "thaumaturge:seal_harvest"
+  },
   "components": [
-    "cultivar:botanical_ledger",
-    "cultivar:seed_satchel",
-    "create:precision_mechanism",
-    "cultivar:iron_trellis",
-    "cultivar:seed_meal",
-    "minecraft:amethyst_shard"
+    {
+      "item": "cultivar:botanical_ledger"
+    },
+    {
+      "item": "cultivar:seed_satchel"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "cultivar:iron_trellis"
+    },
+    {
+      "item": "cultivar:seed_meal"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
   ],
   "instability": 1,
   "research": {

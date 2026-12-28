@@ -18,7 +18,9 @@
     "amount": 50,
     "id": "minecraft:lava"
   },
-  "ingredient": "#c:storage_blocks/auric_thaumium",
+  "ingredient": {
+    "tag": "c:storage_blocks/auric_thaumium"
+  },
   "result": {
     "amount": 810,
     "id": "bloodforge:molten_auric_thaumium"

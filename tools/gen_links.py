@@ -152,4 +152,9 @@ lang |= {
     "jei.bloodforge.ritual_gears": "Set four glyph rings around a master ritual stone, north, east, south and west, all equally far out. Turn north and south one way, east and west the other way at twice or half the speed. The ritual then costs a fifth less blood.",
     "jei.bloodforge.votive_infusion": "Votive Skulls and racks steady an infusion, in matching pairs across the matrix.",
 }
+if OLD:
+    lang.pop("item.bloodforge.blood_arbor", None)
+    for left_out in ("blood_arbor", "ritual_gears", "alloy_forging"):
+        for key in (f"bloodforge.configuration.{left_out}", f"jei.bloodforge.{left_out}"):
+            lang.pop(key, None)
 LANG.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")

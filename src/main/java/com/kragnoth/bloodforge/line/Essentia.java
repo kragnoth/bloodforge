@@ -8,7 +8,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspectSource;
 import com.leclowndu93150.thaumaturge.content.infusion.EssentiaSources;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -31,11 +31,11 @@ public final class Essentia {
         this.center = center.immutable();
     }
 
-    public static @Nullable Holder<IAspect> aspect(ServerLevel level, Identifier id) {
+    public static @Nullable Holder<IAspect> aspect(ServerLevel level, ResourceLocation id) {
         return Aspects.resolve(level, ResourceKey.create(IAspect.REGISTRY_KEY, id));
     }
 
-    public boolean has(ServerLevel level, Map<Identifier, Integer> price) {
+    public boolean has(ServerLevel level, Map<ResourceLocation, Integer> price) {
         if (level.getGameTime() >= rescanAt) {
             jars = scan(level);
             rescanAt = level.getGameTime() + RESCAN_TICKS;
@@ -54,7 +54,7 @@ public final class Essentia {
         return true;
     }
 
-    public boolean take(ServerLevel level, Map<Identifier, Integer> price, Vec3 target) {
+    public boolean take(ServerLevel level, Map<ResourceLocation, Integer> price, Vec3 target) {
         if (!has(level, price)) return false;
         EssentiaSources sources = new EssentiaSources(center, RANGE).drainEffectTarget(target);
         price.forEach((id, amount) -> {

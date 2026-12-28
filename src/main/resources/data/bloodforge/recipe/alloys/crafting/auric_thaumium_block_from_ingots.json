@@ -16,7 +16,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:ingots/auric_thaumium"
+    "#": {
+      "tag": "c:ingots/auric_thaumium"
+    }
   },
   "pattern": [
     "###",

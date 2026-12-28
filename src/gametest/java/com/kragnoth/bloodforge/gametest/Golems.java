@@ -11,9 +11,8 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -27,31 +26,31 @@ final class Golems {
 
     private Golems() {}
 
-    static SealEntity work(GameTestHelper h, Identifier seal) {
+    static SealEntity work(GameTestHelper h, ResourceLocation seal) {
         return work(h, seal, new BlockPos(5, 0, 5));
     }
 
-    static SealEntity work(GameTestHelper h, Identifier seal, BlockPos where) {
+    static SealEntity work(GameTestHelper h, ResourceLocation seal, BlockPos where) {
         var level = h.getLevel();
         var player = FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("farmer".getBytes()), "farmer"));
         SealPos pos = new SealPos(h.absolutePos(where), Direction.UP);
         SealHandler.place(level, pos, seal, GolemHelper.sealType(seal).orElseThrow(), player);
-        SealEntity placed = SealHandler.lookup(level, pos);
+        SealEntity placed = SealHandler.getSealEntity(level, pos);
         placed.setArea(new BlockPos(6, 4, 6));
-        var golem = TTEntities.THAUMATURGE_GOLEM.get().create(level, EntitySpawnReason.MOB_SUMMONED);
+        var golem = TTEntities.THAUMATURGE_GOLEM.get().create(level);
         BlockPos at = h.absolutePos(where.above());
-        golem.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+        golem.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
         golem.setValidSpawn();
         golem.setOwner(player);
         golem.setProperties(GolemProperties.createDefault().withHead(TTGolemParts.HEAD_SMART.get()).withArms(TTGolemParts.ARMS_FINE.get()));
-        golem.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.MOB_SUMMONED, null);
+        golem.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.MOB_SUMMONED, null);
         level.addFreshEntity(golem);
         return placed;
     }
 
     static ChestBlockEntity chest(GameTestHelper h, ItemStack... stacks) {
         h.setBlock(CHEST, Blocks.CHEST);
-        ChestBlockEntity chest = h.getBlockEntity(CHEST, ChestBlockEntity.class);
+        ChestBlockEntity chest = h.<ChestBlockEntity>getBlockEntity(CHEST);
         for (int i = 0; i < stacks.length; i++) chest.setItem(i, stacks[i]);
         return chest;
     }
@@ -65,6 +64,6 @@ final class Golems {
     }
 
     static void check(GameTestHelper h, boolean ok, String message) {
-        h.assertTrue(ok, Component.literal(message));
+        h.assertTrue(ok, message);
     }
 }

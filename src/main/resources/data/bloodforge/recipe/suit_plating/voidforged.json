@@ -22,8 +22,14 @@
     }
   ],
   "type": "bloodforge:suit_plating",
-  "template": "hephaestus:plate_cast",
-  "base": "#bloodforge:platable_suits",
-  "addition": "#c:plates/voidforged",
+  "template": {
+    "item": "hephaestus:plate_cast"
+  },
+  "base": {
+    "tag": "bloodforge:platable_suits"
+  },
+  "addition": {
+    "tag": "c:plates/voidforged"
+  },
   "alloy": "voidforged"
 }

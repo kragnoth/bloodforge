@@ -14,12 +14,10 @@
     }
   ],
   "type": "hephaestus:casting_basin",
-  "cooling_time": 200,
-  "fluid": {
+  "result": "bloodforge:auric_thaumium_block",
+  "input": {
     "amount": 810,
     "id": "bloodforge:molten_auric_thaumium"
   },
-  "result": {
-    "id": "bloodforge:auric_thaumium_block"
-  }
+  "time": 200
 }

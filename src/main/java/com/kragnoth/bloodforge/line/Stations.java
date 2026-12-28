@@ -1,6 +1,5 @@
 package com.kragnoth.bloodforge.line;
 
-import com.kragnoth.bloodforge.Bloodforge;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -13,7 +12,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.jspecify.annotations.Nullable;
@@ -34,15 +32,12 @@ public final class Stations {
     public static void register(IEventBus modBus) {
         modBus.addListener((RegisterEvent event) -> {
             for (StepKind kind : StepKind.values()) {
-                event.register(Registries.RECIPE_TYPE, kind.getId(), kind::getType);
+                event.register(Registries.RECIPE_TYPE, kind.getId(), kind::recipeType);
                 event.register(Registries.RECIPE_SERIALIZER, kind.getId(), kind::getSerializer);
             }
         });
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> {
             KNOWN.remove(event.getLevel());
-        });
-        NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> {
-            for (StepKind kind : StepKind.values()) event.sendRecipes(kind.getType());
         });
     }
 

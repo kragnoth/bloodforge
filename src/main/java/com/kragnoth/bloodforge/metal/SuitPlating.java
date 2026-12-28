@@ -3,13 +3,13 @@ package com.kragnoth.bloodforge.metal;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -28,21 +28,21 @@ public final class SuitPlating {
         components.register("suit_plating", () -> PLATING);
         components.register(modBus);
         DeferredRegister<RecipeSerializer<?>> serializers = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Bloodforge.MOD_ID);
-        serializers.register("suit_plating", () -> PlatingRecipe.SERIALIZER);
+        serializers.register("suit_plating", () -> PlatingRecipe.Serializer.INSTANCE);
         serializers.register(modBus);
         NeoForge.EVENT_BUS.addListener(SuitPlating::strengthen);
     }
 
     private static void strengthen(ItemAttributeModifierEvent event) {
         Alloy alloy = event.getItemStack().get(PLATING);
-        var worn = event.getItemStack().get(DataComponents.EQUIPPABLE);
+        var worn = Equipable.get(event.getItemStack());
         if (alloy == null || worn == null || !Feature.SUIT_PLATING.on()) return;
         String attribute = switch (alloy) {
-            case BLOOD_STEEL -> "minecraft:attack_damage";
+            case BLOOD_STEEL -> "minecraft:generic.attack_damage";
             case SANGUINE_THAUMIUM -> "neovitae:sigil_cost_reduction";
             case AURIC_THAUMIUM -> "thaumaturge:vis_discount";
-            case VOIDFORGED -> "minecraft:armor_toughness";
-            case PRIMORDIAL -> "minecraft:max_health";
+            case VOIDFORGED -> "minecraft:generic.armor_toughness";
+            case PRIMORDIAL -> "minecraft:generic.max_health";
         };
         double amount = switch (alloy) {
             case BLOOD_STEEL -> 0.25;
@@ -51,7 +51,7 @@ public final class SuitPlating {
             case VOIDFORGED -> 0.5;
             case PRIMORDIAL -> 1;
         };
-        BuiltInRegistries.ATTRIBUTE.get(Identifier.parse(attribute)).ifPresent(holder -> event.addModifier(holder,
-                new AttributeModifier(Bloodforge.id("suit_plating/" + worn.slot().getName()), amount, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(worn.slot())));
+        BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse(attribute)).ifPresent(holder -> event.addModifier(holder,
+                new AttributeModifier(Bloodforge.id("suit_plating/" + worn.getEquipmentSlot().getName()), amount, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.bySlot(worn.getEquipmentSlot())));
     }
 }

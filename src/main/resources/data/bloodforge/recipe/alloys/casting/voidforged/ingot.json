@@ -18,13 +18,14 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus:ingot_cast",
+  "cast": {
+    "item": "hephaestus:ingot_cast"
+  },
   "cooling_time": 100,
   "fluid": {
     "amount": 90,
     "id": "bloodforge:molten_voidforged"
   },
-  "result": {
-    "id": "bloodforge:voidforged_ingot"
-  }
+  "result": "bloodforge:voidforged_ingot",
+  "count": 1
 }

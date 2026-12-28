@@ -2,16 +2,28 @@ package com.kragnoth.bloodforge.client;
 
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.fuel.Ichor;
-import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 public final class IchorClient {
+    private static final ResourceLocation STILL = Bloodforge.id("block/ichor_still");
+    private static final ResourceLocation FLOW = Bloodforge.id("block/ichor_flow");
+
     private IchorClient() {}
 
     public static void register(IEventBus modBus) {
-        modBus.addListener((RegisterFluidModelsEvent event) -> event.register(new FluidModel.Unbaked(
-                new Material(Bloodforge.id("block/ichor_still")), new Material(Bloodforge.id("block/ichor_flow")), null, null), Ichor.SOURCE, Ichor.FLOWING));
+        modBus.addListener((RegisterClientExtensionsEvent event) -> event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return STILL;
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return FLOW;
+            }
+        }, Ichor.TYPE.get()));
     }
 }

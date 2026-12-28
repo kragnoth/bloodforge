@@ -2,10 +2,8 @@ package com.kragnoth.bloodforge.gametest;
 
 import com.kragnoth.bloodforge.casting.Quenching;
 import com.mojang.authlib.GameProfile;
-import com.simibubi.create.content.logistics.depot.DepotBehaviour;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.titammods.common.blockentities.TableBlockEntity;
+import com.titammods.block.TableBlockEntity;
 import com.titammods.hephaestus_tools.materials.MaterialId;
 import com.titammods.hephaestus_tools.table.ToolAssembly;
 import com.titammods.hephaestus_tools.tools.nbt.ToolStack;
@@ -14,14 +12,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 import java.util.List;
 import java.util.Map;
@@ -42,28 +39,25 @@ final class CastingTests {
     }
 
     private static void check(GameTestHelper h, boolean ok, String message) {
-        h.assertTrue(ok, Component.literal(message));
+        h.assertTrue(ok, message);
     }
 
     private static ItemStack item(String id) {
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)));
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
     }
 
     private static void pour(GameTestHelper h, BlockPos at, String fluid, int amount) {
-        var tank = h.getLevel().getCapability(Capabilities.Fluid.BLOCK, h.absolutePos(at), Direction.UP);
-        try (Transaction tx = Transaction.openRoot()) {
-            int filled = tank.insert(FluidResource.of(BuiltInRegistries.FLUID.getValue(Identifier.parse(fluid))), amount, tx);
-            tx.commit();
-            check(h, filled == amount, "took " + filled + " of " + fluid);
-        }
+        var tank = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at), Direction.UP);
+        int filled = tank.fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(fluid)), amount), FluidAction.EXECUTE);
+        check(h, filled == amount, "took " + filled + " of " + fluid);
     }
 
     private static int left(GameTestHelper h) {
-        return h.getLevel().getCapability(Capabilities.Fluid.BLOCK, h.absolutePos(SPOUT), Direction.UP).getAmountAsInt(0);
+        return h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(SPOUT), Direction.UP).getFluidInTank(0).getAmount();
     }
 
     private static void block(GameTestHelper h, BlockPos at, String id) {
-        h.setBlock(at, BuiltInRegistries.BLOCK.getValue(Identifier.parse(id)));
+        h.setBlock(at, BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)));
     }
 
     /** One cast, then a wait until it's taken; the mould stays. */
@@ -71,21 +65,21 @@ final class CastingTests {
         block(h, LOW, "create:depot");
         block(h, SPOUT, "create:spout");
         pour(h, SPOUT, "hephaestus:molten_iron", 200);
-        var depot = h.getBlockEntity(LOW, DepotBlockEntity.class);
+        var depot = h.<DepotBlockEntity>getBlockEntity(LOW);
         depot.setHeldItem(item("hephaestus:ingot_cast"));
-        var output = BlockEntityBehaviour.get(depot, DepotBehaviour.TYPE).getProcessingOutputBuffer();
+        var output = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(LOW), null);
         h.runAfterDelay(100, () -> {
-            check(h, output.getStackInSlot(0).is(Items.IRON_INGOT) && output.getStackInSlot(0).getCount() == 1, "cast " + output.getStackInSlot(0));
+            check(h, output.getStackInSlot(1).is(Items.IRON_INGOT) && output.getStackInSlot(1).getCount() == 1, "cast " + output.getStackInSlot(1));
             check(h, depot.getHeldItem().is(item("hephaestus:ingot_cast").getItem()), "mould gone");
             check(h, left(h) == 110, "left " + left(h));
-            output.setStackInSlot(0, ItemStack.EMPTY);
+            output.extractItem(1, 1, false);
         });
-        h.runAfterDelay(101, () -> h.succeedWhen(() -> check(h, left(h) == 20 && output.getStackInSlot(0).is(Items.IRON_INGOT), "no second cast")));
+        h.runAfterDelay(101, () -> h.succeedWhen(() -> check(h, left(h) == 20 && output.getStackInSlot(1).is(Items.IRON_INGOT), "no second cast")));
     }
 
     private static TableBlockEntity mouldTable(GameTestHelper h) {
         block(h, LOW, "hephaestus:seared_table");
-        var table = h.getBlockEntity(LOW, TableBlockEntity.class);
+        var table = h.<TableBlockEntity>getBlockEntity(LOW);
         table.inventory.setStackInSlot(0, item("hephaestus_tools:pick_head_cast"));
         block(h, SPOUT, "create:spout");
         return table;
@@ -140,7 +134,7 @@ final class CastingTests {
     }
 
     private static void slates(GameTestHelper h) {
-        long found = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().identifier().toString().startsWith("bloodforge:slates/")).count();
+        long found = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().toString().startsWith("bloodforge:slates/")).count();
         check(h, found == 6, "recipes loaded: " + found);
         h.succeed();
     }

@@ -5,7 +5,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -19,7 +19,7 @@ import java.util.Set;
 
 /** Pulls essentia from jars around the pedestal into the item beside it. */
 final class PedestalStation extends Station {
-    private static final Set<Identifier> UNKNOWN = new HashSet<>();
+    private static final Set<ResourceLocation> UNKNOWN = new HashSet<>();
 
     private final Essentia jars;
 
@@ -37,7 +37,7 @@ final class PedestalStation extends Station {
 
     @Override
     protected boolean canWork(ServerLevel level, StepRecipe recipe) {
-        for (Identifier id : recipe.price().keySet()) {
+        for (ResourceLocation id : recipe.price().keySet()) {
             if (Essentia.aspect(level, id) != null) continue;
             if (UNKNOWN.add(id)) LogUtils.getLogger().error("A bloodforge:pedestal recipe asks for {}, which isn't an aspect", id);
             return false;

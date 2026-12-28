@@ -18,15 +18,15 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus_tools:large_plate_cast",
+  "cast": {
+    "item": "hephaestus_tools:large_plate_cast"
+  },
   "cast_consumed": false,
   "cooling_time": 160,
   "fluid": {
     "amount": 360,
     "id": "bloodforge:molten_auric_thaumium"
   },
-  "result": {
-    "count": 1,
-    "id": "hephaestus_tools:large_plate"
-  }
+  "result": "hephaestus_tools:large_plate",
+  "count": 1
 }

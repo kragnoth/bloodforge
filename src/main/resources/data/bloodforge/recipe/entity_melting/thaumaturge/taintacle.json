@@ -19,7 +19,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "thaumaturge:taintacle",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 150,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 150
+  },
   "damage": 2
 }

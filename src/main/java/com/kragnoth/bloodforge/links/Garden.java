@@ -18,7 +18,7 @@ public final class Garden {
         DeferredItem<Item> petal = Feature.AURA_CROPS.available() ? items.registerSimpleItem("aura_petal") : null;
         items.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (!event.getTabKey().identifier().equals(Bloodforge.id("bloodforge"))) return;
+            if (!event.getTabKey().location().equals(Bloodforge.id("bloodforge"))) return;
             if (meal != null && Feature.BLOOD_CROPS.on()) event.accept(meal);
             if (petal != null && Feature.AURA_CROPS.on()) event.accept(petal);
         });

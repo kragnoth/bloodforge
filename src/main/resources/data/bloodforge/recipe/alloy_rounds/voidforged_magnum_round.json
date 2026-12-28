@@ -23,9 +23,15 @@
   ],
   "type": "create:compacting",
   "ingredients": [
-    "creative_arsenal:magnum_round",
-    "creative_arsenal:magnum_round",
-    "#c:nuggets/voidforged"
+    {
+      "item": "creativeengineering:magnum_round"
+    },
+    {
+      "item": "creativeengineering:magnum_round"
+    },
+    {
+      "tag": "c:nuggets/voidforged"
+    }
   ],
   "results": [
     {

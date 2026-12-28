@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:tropical_fish",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 20,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 20
+  },
   "damage": 2
 }

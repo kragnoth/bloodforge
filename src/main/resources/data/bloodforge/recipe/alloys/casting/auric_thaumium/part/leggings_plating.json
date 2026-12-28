@@ -18,15 +18,15 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus_armory:leggings_plating_cast",
+  "cast": {
+    "item": "hephaestus_armory:leggings_plating_cast"
+  },
   "cast_consumed": false,
   "cooling_time": 150,
   "fluid": {
     "amount": 315,
     "id": "bloodforge:molten_auric_thaumium"
   },
-  "result": {
-    "count": 1,
-    "id": "hephaestus_armory:leggings_plating"
-  }
+  "result": "hephaestus_armory:leggings_plating",
+  "count": 1
 }

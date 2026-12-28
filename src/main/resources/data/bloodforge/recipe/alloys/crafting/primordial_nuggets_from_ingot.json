@@ -20,7 +20,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "bloodforge:primordial_ingot"
+    {
+      "item": "bloodforge:primordial_ingot"
+    }
   ],
   "result": {
     "id": "bloodforge:primordial_nugget",

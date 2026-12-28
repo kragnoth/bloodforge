@@ -13,7 +13,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -24,16 +24,17 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
@@ -50,13 +51,12 @@ import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerSpawnPhantomsEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
@@ -75,25 +75,25 @@ public final class LastLantern {
 
 
     public static final DataComponentType<SimpleFluidContent> FLUID = DataComponentType.<SimpleFluidContent>builder()
-            .persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC).ignoreSwapAnimation().build();
+            .persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC).build();
     public static final DataComponentType<Integer> VIS = DataComponentType.<Integer>builder()
-            .persistent(net.minecraft.util.ExtraCodecs.POSITIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).ignoreSwapAnimation().build();
+            .persistent(net.minecraft.util.ExtraCodecs.POSITIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build();
     /** What it burned when it went out. */
     public static final DataComponentType<Flame> BURNT_OUT = DataComponentType.<Flame>builder().persistent(Flame.CODEC).networkSynchronized(Flame.STREAM_CODEC).build();
-    public static final DataComponentType<Flame> FLAME = DataComponentType.<Flame>builder().persistent(Flame.CODEC).networkSynchronized(Flame.STREAM_CODEC).ignoreSwapAnimation().build();
+    public static final DataComponentType<Flame> FLAME = DataComponentType.<Flame>builder().persistent(Flame.CODEC).networkSynchronized(Flame.STREAM_CODEC).build();
 
     public static final DeferredItem<LanternItem> LANTERN = ITEMS.registerItem("last_lantern", LanternItem::new);
     public static final DeferredItem<Item> FRAME = ITEMS.registerSimpleItem("lantern_frame");
     public static final DeferredItem<SequencedAssemblyItem> UNFINISHED = ITEMS.registerItem("unfinished_last_lantern", SequencedAssemblyItem::new);
     static final DeferredBlock<LanternGlow> GLOW = BLOCKS.registerBlock("lantern_glow", LanternGlow::new,
-            props -> props.replaceable().noCollision().noLootTable().air().lightLevel(state -> state.getValue(LanternGlow.LEVEL)));
+            BlockBehaviour.Properties.of().replaceable().noCollission().noLootTable().air().lightLevel(state -> state.getValue(LanternGlow.LEVEL)));
 
     private static final int REVEAL_RANGE = 24;
     private static final int DEMON_RANGE = 16;
     private static final int TAINT_RANGE = 24;
     private static final int SPAWN_RANGE = 48;
     private static final int RELIGHT_BLOOD = 1000;
-    private static final Map<Identifier, Integer> RELIGHT_ESSENTIA = Map.of(Identifier.fromNamespaceAndPath("thaumaturge", "lux"), 8);
+    private static final Map<ResourceLocation, Integer> RELIGHT_ESSENTIA = Map.of(ResourceLocation.fromNamespaceAndPath("thaumaturge", "lux"), 8);
 
     static {
         COMPONENTS.register("lantern_fluid", () -> FLUID);
@@ -110,26 +110,33 @@ public final class LastLantern {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey().identifier().equals(Bloodforge.id("bloodforge")) && Feature.LAST_LANTERN.on()) {
+            if (event.getTabKey().location().equals(Bloodforge.id("bloodforge")) && Feature.LAST_LANTERN.on()) {
                 event.accept(FRAME.get());
                 event.accept(LANTERN.get());
             }
         });
-        modBus.addListener((RegisterCapabilitiesEvent event) -> event.registerItem(Capabilities.Fluid.ITEM,
-                (stack, access) -> new ItemAccessFluidHandler(access, FLUID, LanternItem.FLUID_CAPACITY) {
+        modBus.addListener((RegisterCapabilitiesEvent event) -> event.registerItem(Capabilities.FluidHandler.ITEM,
+                (stack, context) -> new FluidHandlerItemStack(() -> FLUID, stack, LanternItem.FLUID_CAPACITY) {
                     @Override
-                    public boolean isValid(int index, FluidResource fluid) {
-                        ItemStack lantern = access.getResource().toStack();
-                        return super.isValid(index, fluid) && (fluid.is(BLOOD) || fluid.is(FUEL)) && !lantern.has(VIS) && !lantern.has(BURNT_OUT);
+                    public boolean isFluidValid(int tank, FluidStack fluid) {
+                        return canFillFluidType(fluid);
                     }
 
                     @Override
-                    protected ItemResource update(ItemResource item, int index, FluidResource fluid, int amount) {
-                        ItemResource updated = super.update(item, index, fluid, amount);
-                        if (updated.isEmpty()) return updated;
-                        ItemStack lantern = updated.toStack();
-                        LanternItem.show(lantern);
-                        return ItemResource.of(lantern);
+                    public boolean canFillFluidType(FluidStack fluid) {
+                        return (fluid.is(BLOOD) || fluid.is(FUEL)) && !container.has(VIS) && !container.has(BURNT_OUT);
+                    }
+
+                    @Override
+                    protected void setFluid(FluidStack fluid) {
+                        super.setFluid(fluid);
+                        LanternItem.show(container);
+                    }
+
+                    @Override
+                    protected void setContainerToEmpty() {
+                        super.setContainerToEmpty();
+                        LanternItem.show(container);
                     }
                 }, LANTERN.get()));
         NeoForge.EVENT_BUS.addListener(LastLantern::tick);
@@ -190,7 +197,7 @@ public final class LastLantern {
         LanternItem.show(stack);
         Flame flame = LanternItem.flame(stack);
         if (!flame.isLit()) return;
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         BlockPos at = glowPos(player);
         BlockState air = level.getBlockState(at);
         if (air.is(GLOW) ? air.getValue(LanternGlow.LEVEL) != flame.light : air.isAir()) level.setBlock(at, GLOW.get().defaultBlockState().setValue(LanternGlow.LEVEL, flame.light), Block.UPDATE_CLIENTS);
@@ -215,7 +222,7 @@ public final class LastLantern {
     }
 
     private static void keepAway(MobSpawnEvent.PositionCheck event) {
-        if (event.getSpawnType() != EntitySpawnReason.NATURAL || event.getEntity().getType().getCategory() != MobCategory.MONSTER) return;
+        if (event.getSpawnType() != MobSpawnType.NATURAL || event.getEntity().getType().getCategory() != MobCategory.MONSTER) return;
         if (isNear(event.getLevel().getLevel(), event.getEntity().position(), Flame.FUEL, SPAWN_RANGE)) event.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
     }
 
@@ -239,7 +246,7 @@ public final class LastLantern {
         player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
         player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200));
         player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.8f, 0.6f);
-        player.sendOverlayMessage(Component.translatable("message.bloodforge.lantern.saved"));
+        player.displayClientMessage(Component.translatable("message.bloodforge.lantern.saved"), true);
     }
 
     /** Each flame is lit again at its own source. */
@@ -265,13 +272,13 @@ public final class LastLantern {
             default -> true;
         };
         if (!paid) {
-            event.getEntity().sendOverlayMessage(Component.translatable("message.bloodforge.lantern.needs." + burnt.getSerializedName()));
+            event.getEntity().displayClientMessage(Component.translatable("message.bloodforge.lantern.needs." + burnt.getSerializedName()), true);
             return;
         }
         stack.remove(BURNT_OUT);
         LanternItem.show(stack);
         level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8f, 1.2f);
-        event.getEntity().sendOverlayMessage(Component.translatable("message.bloodforge.lantern.relit"));
+        event.getEntity().displayClientMessage(Component.translatable("message.bloodforge.lantern.relit"), true);
     }
 
     private static boolean takeBlood(ServerLevel level, BlockPos pos) {

@@ -3,8 +3,8 @@ package com.kragnoth.bloodforge.rite;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.spiritus.SpiritusHelper;
 import com.kragnoth.bloodforge.config.Feature;
+import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
-import com.leclowndu93150.thaumaturge.content.warp.WarpLedger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -39,7 +39,7 @@ public final class Confession extends Duel {
     }
 
     private static int removable(ServerPlayer player) {
-        var warp = WarpLedger.state(player);
+        var warp = WarpHelper.getWarp(player);
         return warp.get(WarpType.NORMAL) + warp.get(WarpType.TEMPORARY);
     }
 
@@ -57,7 +57,7 @@ public final class Confession extends Duel {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (!(who instanceof ServerPlayer player) || busy(player, event.getPos())) return;
-        Confession rite = new Confession(player.level(), event.getPos());
+        Confession rite = new Confession(player.serverLevel(), event.getPos());
         if (peaceful(player.level())) rite.say(player, "peaceful");
         else if (removable(player) == 0) rite.say(player, "nothing");
         else if (SpiritusHelper.getSpiritus(event.getItemStack(), SpiritusType.RAW) < SPIRITUS) rite.say(player, "spiritus");
@@ -66,7 +66,7 @@ public final class Confession extends Duel {
 
     @Override
     protected void say(ServerPlayer player, String key) {
-        player.sendOverlayMessage(Component.translatable("message.bloodforge.confession." + key));
+        player.displayClientMessage(Component.translatable("message.bloodforge.confession." + key), true);
     }
 
     @Override
@@ -95,7 +95,7 @@ public final class Confession extends Duel {
             armour[i] = player.getItemBySlot(WORN[i]);
             if (armour[i].isEmpty()) {
                 armour[i] = new ItemStack(RAGS[i]);
-                armour[i].set(DataComponents.DYED_COLOR, new DyedItemColor(0x120C18));
+                armour[i].set(DataComponents.DYED_COLOR, new DyedItemColor(0x120C18, true));
             }
         }
         Mob shadow = empty(player, Component.translatable("entity.bloodforge.shadow", player.getDisplayName()), armour, player.getMainHandItem(), 30 + 10 * fights, 4 + fights);
@@ -105,12 +105,12 @@ public final class Confession extends Duel {
 
     @Override
     protected boolean won(ServerPlayer player) {
-        var warp = WarpLedger.state(player);
-        int total = warp.total();
+        var warp = WarpHelper.getWarp(player);
+        int total = warp.get(WarpType.NORMAL) + warp.get(WarpType.TEMPORARY) + warp.get(WarpType.PERMANENT);
         int remove = Math.min(total - target(total), removable(player));
         int temporary = Math.min(remove, warp.get(WarpType.TEMPORARY));
-        WarpLedger.change(player, -temporary, WarpType.TEMPORARY);
-        WarpLedger.change(player, temporary - remove, WarpType.NORMAL);
+        WarpHelper.addWarp(player, -temporary, WarpType.TEMPORARY);
+        WarpHelper.addWarp(player, temporary - remove, WarpType.NORMAL);
         boolean more = removable(player) > 0;
         say(player, more ? "stage" : "done");
         return more;

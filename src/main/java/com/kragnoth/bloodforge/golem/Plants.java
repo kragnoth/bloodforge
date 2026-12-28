@@ -19,8 +19,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
@@ -50,7 +49,7 @@ public final class Plants {
     }
 
     public static void pick(Level level, IGolemAPI golem, BlockPos pos) {
-        GolemInteractionHelper.golemClick(level, golem, pos, Direction.UP, ItemStack.EMPTY, false, false);
+        GolemInteractionHelper.golemClick(level, golem, pos, Direction.UP, ItemStack.EMPTY, false, true);
     }
 
     static @Nullable Genome genome(ItemStack stack, Level level) {
@@ -68,7 +67,7 @@ public final class Plants {
     }
 
     /** The vault's contents as golems may use them, or null where there's no Seed Vault. */
-    static @Nullable ResourceHandler<ItemResource> vault(Level level, BlockPos pos) {
+    static @Nullable IItemHandler vault(Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof SeedVaultBlockEntity vault ? vault.automation : null;
     }
 

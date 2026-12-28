@@ -19,11 +19,21 @@
   ],
   "type": "create:compacting",
   "ingredients": [
-    "creative_arsenal:pistol_round",
-    "creative_arsenal:pistol_round",
-    "creative_arsenal:pistol_round",
-    "creative_arsenal:pistol_round",
-    "#c:nuggets/auric_thaumium"
+    {
+      "item": "creativeengineering:pistol_round"
+    },
+    {
+      "item": "creativeengineering:pistol_round"
+    },
+    {
+      "item": "creativeengineering:pistol_round"
+    },
+    {
+      "item": "creativeengineering:pistol_round"
+    },
+    {
+      "tag": "c:nuggets/auric_thaumium"
+    }
   ],
   "results": [
     {

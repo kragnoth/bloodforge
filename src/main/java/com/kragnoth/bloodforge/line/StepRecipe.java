@@ -1,16 +1,22 @@
 package com.kragnoth.bloodforge.line;
 
+import com.kragnoth.bloodforge.client.jei.StepSubCategory;
+import com.simibubi.create.compat.jei.category.sequencedAssembly.SequencedAssemblySubCategory;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.IAssemblyRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Supplier;
 
 /** An item on a belt or depot is worked by a chalk circle, Hellfire Forge or pedestal. Works alone or in a sequenced assembly. */
 public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> implements IAssemblyRecipe {
@@ -25,7 +31,7 @@ public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> 
         return kind;
     }
 
-    public Map<Identifier, Integer> price() {
+    public Map<ResourceLocation, Integer> price() {
         return params.price;
     }
 
@@ -48,6 +54,16 @@ public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> 
     public void addAssemblyIngredients(List<Ingredient> list) {}
 
     @Override
+    public void addRequiredMachines(Set<ItemLike> machines) {
+        machines.add(BuiltInRegistries.ITEM.get(kind.station));
+    }
+
+    @Override
+    public Supplier<Supplier<SequencedAssemblySubCategory>> getJEISubCategory() {
+        return () -> StepSubCategory::new;
+    }
+
+    @Override
     public Component getDescriptionForAssembly() {
         return Component.translatable("bloodforge.step." + kind.getId().getPath(), priceText());
     }
@@ -61,7 +77,7 @@ public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> 
         return text;
     }
 
-    private Component name(Identifier id) {
+    private Component name(ResourceLocation id) {
         return Component.translatable(kind == StepKind.PEDESTAL ? id.toLanguageKey("aspect") : "bloodforge.price." + id.getPath());
     }
 }

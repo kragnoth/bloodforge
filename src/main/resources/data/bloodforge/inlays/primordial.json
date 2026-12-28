@@ -6,12 +6,14 @@
   ],
   "name": "bloodforge.inlay.primordial",
   "group": "primordial",
-  "material": "#c:plates/primordial",
+  "material": {
+    "tag": "c:plates/primordial"
+  },
   "tool": {
     "modifiers": [
       {
         "name": "primordial_attack_speed",
-        "attribute": "minecraft:attack_speed",
+        "attribute": "minecraft:generic.attack_speed",
         "operation": "multiply_base",
         "value": 0.06
       }

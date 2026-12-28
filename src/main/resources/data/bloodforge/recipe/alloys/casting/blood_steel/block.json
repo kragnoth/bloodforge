@@ -14,12 +14,10 @@
     }
   ],
   "type": "hephaestus:casting_basin",
-  "cooling_time": 200,
-  "fluid": {
+  "result": "bloodforge:blood_steel_block",
+  "input": {
     "amount": 810,
     "id": "bloodforge:molten_blood_steel"
   },
-  "result": {
-    "id": "bloodforge:blood_steel_block"
-  }
+  "time": 200
 }

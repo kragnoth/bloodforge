@@ -14,13 +14,14 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus:plate_cast",
+  "cast": {
+    "item": "hephaestus:plate_cast"
+  },
   "cooling_time": 100,
   "fluid": {
     "amount": 90,
     "id": "bloodforge:molten_auric_thaumium"
   },
-  "result": {
-    "id": "bloodforge:auric_thaumium_plate"
-  }
+  "result": "bloodforge:auric_thaumium_plate",
+  "count": 1
 }

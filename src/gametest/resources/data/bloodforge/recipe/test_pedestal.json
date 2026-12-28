@@ -1,6 +1,6 @@
 {
   "type": "bloodforge:pedestal",
-  "ingredients": ["minecraft:copper_ingot"],
+  "ingredients": [{"item": "minecraft:copper_ingot"}],
   "results": [{"id": "minecraft:apple"}],
   "price": {"thaumaturge:lux": 4}
 }

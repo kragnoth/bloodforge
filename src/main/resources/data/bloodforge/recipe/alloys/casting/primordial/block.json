@@ -18,12 +18,10 @@
     }
   ],
   "type": "hephaestus:casting_basin",
-  "cooling_time": 200,
-  "fluid": {
+  "result": "bloodforge:primordial_block",
+  "input": {
     "amount": 810,
     "id": "bloodforge:molten_primordial"
   },
-  "result": {
-    "id": "bloodforge:primordial_block"
-  }
+  "time": 200
 }

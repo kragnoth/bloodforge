@@ -38,7 +38,7 @@ final class GolemFarming {
         ITEMS.register(modBus);
         SEALS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (!event.getTabKey().identifier().equals(Seals.THAUMATURGE_TAB)) return;
+            if (!event.getTabKey().location().equals(Seals.THAUMATURGE_TAB)) return;
             if (Feature.GARDENER_SEAL.on()) event.accept(GARDENER.get());
             if (Feature.BREEDER_SEAL.on()) event.accept(BREEDER.get());
         });

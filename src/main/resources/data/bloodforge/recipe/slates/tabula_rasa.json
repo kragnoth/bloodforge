@@ -6,7 +6,9 @@
     }
   ],
   "type": "create:sequenced_assembly",
-  "ingredient": "bloodforge:seared_tabula",
+  "ingredient": {
+    "item": "bloodforge:seared_tabula"
+  },
   "loops": 2,
   "transitional_item": {
     "id": "bloodforge:unfinished_tabula"
@@ -20,10 +22,13 @@
     {
       "type": "create:filling",
       "ingredients": [
-        "bloodforge:unfinished_tabula",
         {
-          "ingredient": "neovitae:essentia_vitae_source",
-          "amount": 375
+          "item": "bloodforge:unfinished_tabula"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 375,
+          "fluid": "neovitae:essentia_vitae_source"
         }
       ],
       "results": [
@@ -35,7 +40,9 @@
     {
       "type": "create:pressing",
       "ingredients": [
-        "bloodforge:unfinished_tabula"
+        {
+          "item": "bloodforge:unfinished_tabula"
+        }
       ],
       "results": [
         {

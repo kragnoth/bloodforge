@@ -8,5 +8,5 @@ Bloodforge's own code and data are MIT. Some art is built from the mods it links
 - **Seared and unfinished tabulae**: NeoVitae's Tabula Rasa, recoloured by `tools/gen_slates.py`.
 - **Eldritch key**: NeoVitae's standard key with Thaumaturge's eldritch eye, by `tools/gen_wing.py`. The rooms are built from Thaumaturge's blocks.
 - **Ichor**: NeoVitae's Essentia Vitae, recoloured by `tools/gen_extras.py`.
-- **Alloy rounds**: Creative Arsenal's cartridges with recoloured tips, by `tools/gen_rounds.py`.
-- **Loams, Blood Arbor, crops**: Blightworks' and Cog & Cultivar's art, recoloured, with Thaumaturge's taint fibres and shimmerleaf, by `tools/gen_links.py`.
+- **Alloy rounds**: Creative Engineering's cartridges with recoloured tips, by `tools/gen_rounds.py`.
+- **Loams, crops**: Blightworks' and Cog & Cultivar's art, recoloured, with Thaumaturge's taint fibres and shimmerleaf, by `tools/gen_links.py`.

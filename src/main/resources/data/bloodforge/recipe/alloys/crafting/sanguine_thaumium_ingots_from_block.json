@@ -20,7 +20,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "bloodforge:sanguine_thaumium_block"
+    {
+      "item": "bloodforge:sanguine_thaumium_block"
+    }
   ],
   "result": {
     "id": "bloodforge:sanguine_thaumium_ingot",

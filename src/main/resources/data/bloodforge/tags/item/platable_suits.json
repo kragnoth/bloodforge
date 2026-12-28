@@ -1,163 +1,163 @@
 {
   "values": [
     {
-      "id": "creative_arsenal:scrapwright_rig_helmet",
+      "id": "creativeengineering:scrapwright_rig_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:scrapwright_rig_chestplate",
+      "id": "creativeengineering:scrapwright_rig_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:scrapwright_rig_leggings",
+      "id": "creativeengineering:scrapwright_rig_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:scrapwright_rig_boots",
+      "id": "creativeengineering:scrapwright_rig_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:prospectors_kit_helmet",
+      "id": "creativeengineering:prospectors_kit_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:prospectors_kit_chestplate",
+      "id": "creativeengineering:prospectors_kit_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:prospectors_kit_leggings",
+      "id": "creativeengineering:prospectors_kit_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:prospectors_kit_boots",
+      "id": "creativeengineering:prospectors_kit_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:millwright_harness_helmet",
+      "id": "creativeengineering:millwright_harness_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:millwright_harness_chestplate",
+      "id": "creativeengineering:millwright_harness_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:millwright_harness_leggings",
+      "id": "creativeengineering:millwright_harness_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:millwright_harness_boots",
+      "id": "creativeengineering:millwright_harness_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:foundry_plate_helmet",
+      "id": "creativeengineering:foundry_plate_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:foundry_plate_chestplate",
+      "id": "creativeengineering:foundry_plate_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:foundry_plate_leggings",
+      "id": "creativeengineering:foundry_plate_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:foundry_plate_boots",
+      "id": "creativeengineering:foundry_plate_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:refinery_hazard_suit_helmet",
+      "id": "creativeengineering:refinery_hazard_suit_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:refinery_hazard_suit_chestplate",
+      "id": "creativeengineering:refinery_hazard_suit_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:refinery_hazard_suit_leggings",
+      "id": "creativeengineering:refinery_hazard_suit_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:refinery_hazard_suit_boots",
+      "id": "creativeengineering:refinery_hazard_suit_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:salvage_diver_helmet",
+      "id": "creativeengineering:salvage_diver_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:salvage_diver_chestplate",
+      "id": "creativeengineering:salvage_diver_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:salvage_diver_leggings",
+      "id": "creativeengineering:salvage_diver_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:salvage_diver_boots",
+      "id": "creativeengineering:salvage_diver_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:trench_kit_helmet",
+      "id": "creativeengineering:trench_kit_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:trench_kit_chestplate",
+      "id": "creativeengineering:trench_kit_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:trench_kit_leggings",
+      "id": "creativeengineering:trench_kit_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:trench_kit_boots",
+      "id": "creativeengineering:trench_kit_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:fogwalker_helmet",
+      "id": "creativeengineering:fogwalker_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:fogwalker_chestplate",
+      "id": "creativeengineering:fogwalker_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:fogwalker_leggings",
+      "id": "creativeengineering:fogwalker_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:fogwalker_boots",
+      "id": "creativeengineering:fogwalker_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:penitents_cage_helmet",
+      "id": "creativeengineering:penitents_cage_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:penitents_cage_chestplate",
+      "id": "creativeengineering:penitents_cage_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:penitents_cage_leggings",
+      "id": "creativeengineering:penitents_cage_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:penitents_cage_boots",
+      "id": "creativeengineering:penitents_cage_boots",
       "required": false
     },
     {
-      "id": "creative_arsenal:night_choir_helmet",
+      "id": "creativeengineering:night_choir_helmet",
       "required": false
     },
     {
-      "id": "creative_arsenal:night_choir_chestplate",
+      "id": "creativeengineering:night_choir_chestplate",
       "required": false
     },
     {
-      "id": "creative_arsenal:night_choir_leggings",
+      "id": "creativeengineering:night_choir_leggings",
       "required": false
     },
     {
-      "id": "creative_arsenal:night_choir_boots",
+      "id": "creativeengineering:night_choir_boots",
       "required": false
     }
   ]

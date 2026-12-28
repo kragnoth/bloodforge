@@ -23,7 +23,9 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    "#c:ingots/sanguine_thaumium"
+    {
+      "tag": "c:ingots/sanguine_thaumium"
+    }
   ],
   "results": [
     {

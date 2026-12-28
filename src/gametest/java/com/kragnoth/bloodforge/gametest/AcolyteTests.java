@@ -7,10 +7,8 @@ import com.kragnoth.bloodforge.Bloodforge;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -43,11 +41,11 @@ final class AcolyteTests {
     }
 
     private static ItemStack item(String name) {
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("neovitae", name)));
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("neovitae", name)));
     }
 
     private static Block block(String name) {
-        return BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("neovitae", name));
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("neovitae", name));
     }
 
     private static AraVitaeTile altar(GameTestHelper h, boolean runes, int blood) {
@@ -55,7 +53,7 @@ final class AcolyteTests {
         for (BlockPos pos : BlockPos.betweenClosed(ALTAR.offset(-1, -1, -1), ALTAR.offset(1, -1, 1))) {
             if (runes && !pos.equals(ALTAR.below())) h.setBlock(pos.immutable(), block("rune_blank"));
         }
-        AraVitaeTile altar = h.getBlockEntity(ALTAR, AraVitaeTile.class);
+        AraVitaeTile altar = h.<AraVitaeTile>getBlockEntity(ALTAR);
         altar.addSacrificeEV(blood, false);
         return altar;
     }
@@ -160,8 +158,8 @@ final class AcolyteTests {
     }
 
     private static void loads(GameTestHelper h) {
-        check(h, h.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Bloodforge.id("infusion/seal_acolyte"))).isPresent(), "no recipe");
-        check(h, h.getLevel().registryAccess().lookupOrThrow(IResearchEntry.REGISTRY_KEY).containsKey(Bloodforge.id("seal_acolyte")), "no research");
+        check(h, h.getLevel().getServer().getRecipeManager().byKey(Bloodforge.id("infusion/seal_acolyte")).isPresent(), "no recipe");
+        check(h, h.getLevel().registryAccess().registryOrThrow(IResearchEntry.REGISTRY_KEY).containsKey(Bloodforge.id("seal_acolyte")), "no research");
         h.succeed();
     }
 }

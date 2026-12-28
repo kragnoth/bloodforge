@@ -1,7 +1,10 @@
 package com.kragnoth.bloodforge.metal;
 
+import com.breakinblocks.neovitae.api.soul.AnimaTicket;
+import com.breakinblocks.neovitae.common.NVSounds;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.item.NVItems;
+import com.breakinblocks.neovitae.util.helper.AnimaHelper;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
@@ -16,14 +19,15 @@ import com.titammods.hephaestus_tools.effect.EffectScale;
 import com.titammods.hephaestus_tools.effect.HitDetails;
 import com.titammods.hephaestus_tools.effect.LevelValue;
 import com.titammods.hephaestus_tools.effect.ToolEffect;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
@@ -47,7 +51,10 @@ public final class Traits {
             effects.register("ease_warp", () -> EaseWarp.CODEC);
             effects.register("warping_kills", () -> WarpingKills.CODEC);
         }
-        if (ModList.get().isLoaded("neovitae")) effects.register("reap_spiritus", () -> ReapSpiritus.CODEC);
+        if (ModList.get().isLoaded("neovitae")) {
+            effects.register("reap_spiritus", () -> ReapSpiritus.CODEC);
+            effects.register("tithe", () -> Tithe.CODEC);
+        }
         effects.register(modBus);
         scales.register(modBus);
         if (ModList.get().isLoaded("hephaestus_armory")) NeoForge.EVENT_BUS.addListener(Traits::wornBonuses);
@@ -55,13 +62,13 @@ public final class Traits {
 
     private static void wornBonuses(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
-        var worn = stack.get(DataComponents.EQUIPPABLE);
+        var worn = Equipable.get(stack);
         if (worn == null || !ArmorEffects.isActive(stack)) return;
         for (var active : ArmorEffects.collect(stack)) {
             if (!(active.effect() instanceof Bonus bonus)) continue;
-            BuiltInRegistries.ATTRIBUTE.get(bonus.attribute).ifPresent(attribute -> event.addModifier(attribute,
-                    new AttributeModifier(Bloodforge.id(worn.slot().getName() + "/" + bonus.attribute.getPath()), bonus.amount.get(active.level()), AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.bySlot(worn.slot())));
+            BuiltInRegistries.ATTRIBUTE.getHolder(bonus.attribute).ifPresent(attribute -> event.addModifier(attribute,
+                    new AttributeModifier(Bloodforge.id(worn.getEquipmentSlot().getName() + "/" + bonus.attribute.getPath()), bonus.amount.get(active.level()), AttributeModifier.Operation.ADD_VALUE),
+                    EquipmentSlotGroup.bySlot(worn.getEquipmentSlot())));
         }
     }
 
@@ -80,9 +87,9 @@ public final class Traits {
         }
     }
 
-    private record Bonus(Identifier attribute, LevelValue amount) implements ToolEffect {
+    private record Bonus(ResourceLocation attribute, LevelValue amount) implements ToolEffect {
         static final MapCodec<Bonus> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                Identifier.CODEC.fieldOf("attribute").forGetter(Bonus::attribute),
+                ResourceLocation.CODEC.fieldOf("attribute").forGetter(Bonus::attribute),
                 LevelValue.CODEC.fieldOf("amount").forGetter(Bonus::amount)).apply(i, Bonus::new));
 
         @Override
@@ -105,6 +112,25 @@ public final class Traits {
             float vis = (float) (hit.damage() * perDamage.get(level));
             var pos = context.holder().blockPosition();
             if (vis > 0 && AuraHelper.canAcceptVis(context.level(), pos, vis)) AuraHelper.addVis(context.level(), pos, vis);
+        }
+    }
+
+    /** Blood for the damage dealt, but none for more than the target's whole health. */
+    private record Tithe(LevelValue perDamage) implements ToolEffect {
+        static final MapCodec<Tithe> CODEC = LevelValue.CODEC.fieldOf("per_damage").xmap(Tithe::new, Tithe::perDamage);
+
+        @Override
+        public MapCodec<Tithe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public void afterHit(EffectContext context, HitDetails hit, int level) {
+            if (!(context.holder() instanceof ServerPlayer player) || context.target() == null) return;
+            int blood = (int) (Math.min(hit.damage(), context.target().getMaxHealth()) * perDamage.get(level));
+            if (blood <= 0) return;
+            AnimaHelper.getAnima(player).add(AnimaTicket.create(blood), Integer.MAX_VALUE);
+            player.level().playSound(null, player.blockPosition(), NVSounds.BLOOD_SIPHON.get(), SoundSource.PLAYERS, 0.3f, 1);
         }
     }
 

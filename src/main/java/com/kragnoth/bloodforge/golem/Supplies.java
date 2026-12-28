@@ -14,9 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -62,12 +61,12 @@ final class Supplies {
         return vault(level, pos) != null || level.getBlockState(pos).is(CONTAINERS);
     }
 
-    private static @Nullable ResourceHandler<ItemResource> at(ServerLevel level, BlockPos pos) {
+    private static @Nullable IItemHandler at(ServerLevel level, BlockPos pos) {
         var vault = vault(level, pos);
-        return vault != null ? vault : level.getCapability(Capabilities.Item.BLOCK, pos, null);
+        return vault != null ? vault : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
     }
 
-    private static @Nullable ResourceHandler<ItemResource> vault(ServerLevel level, BlockPos pos) {
+    private static @Nullable IItemHandler vault(ServerLevel level, BlockPos pos) {
         return SEEDS ? Plants.vault(level, pos) : null;
     }
 
@@ -93,12 +92,12 @@ final class Supplies {
     private List<Find> read(BlockPos pos) {
         List<Find> finds = new ArrayList<>();
         var items = at(level, pos);
-        for (int slot = 0; items != null && slot < items.size(); slot++) {
-            ItemResource held = items.getResource(slot);
+        for (int slot = 0; items != null && slot < items.getSlots(); slot++) {
+            ItemStack held = items.getStackInSlot(slot);
             if (held.isEmpty()) continue;
-            ItemStack stack = held.toStack(1);
+            ItemStack stack = held.copyWithCount(1);
             var species = SEEDS ? Plants.species(stack, level) : null;
-            finds.add(new Find(pos, stack, items.getAmountAsLong(slot), species, species == null ? 0 : Plants.score(stack, level)));
+            finds.add(new Find(pos, stack, held.getCount(), species, species == null ? 0 : Plants.score(stack, level)));
         }
         return finds;
     }
@@ -137,30 +136,22 @@ final class Supplies {
 
     static ItemStack take(ServerLevel level, BlockPos pos, ItemStack kind, int amount) {
         var items = at(level, pos);
-        if (items == null || amount <= 0) return ItemStack.EMPTY;
-        try (Transaction tx = Transaction.openRoot()) {
-            int taken = items.extract(ItemResource.of(kind), amount, tx);
-            tx.commit();
-            return taken == 0 ? ItemStack.EMPTY : kind.copyWithCount(taken);
+        int taken = 0;
+        for (int slot = 0; items != null && slot < items.getSlots() && taken < amount; slot++) {
+            if (!ItemStack.isSameItemSameComponents(items.getStackInSlot(slot), kind)) continue;
+            taken += items.extractItem(slot, amount - taken, false).getCount();
         }
+        return taken == 0 ? ItemStack.EMPTY : kind.copyWithCount(taken);
     }
 
     /** What didn't fit. */
     static ItemStack put(ServerLevel level, BlockPos pos, ItemStack stack) {
         var items = at(level, pos);
-        if (items == null || stack.isEmpty()) return stack;
-        try (Transaction tx = Transaction.openRoot()) {
-            int stored = items.insert(ItemResource.of(stack), stack.getCount(), tx);
-            tx.commit();
-            return stack.copyWithCount(stack.getCount() - stored);
-        }
+        return items == null || stack.isEmpty() ? stack : ItemHandlerHelper.insertItemStacked(items, stack, false);
     }
 
     static boolean hasRoom(ServerLevel level, BlockPos pos, ItemStack stack) {
         var items = at(level, pos);
-        if (items == null) return false;
-        try (Transaction tx = Transaction.openRoot()) {
-            return items.insert(ItemResource.of(stack), stack.getCount(), tx) > 0;
-        }
+        return items != null && !stack.isEmpty() && ItemHandlerHelper.insertItemStacked(items, stack, true).getCount() < stack.getCount();
     }
 }

@@ -12,7 +12,7 @@ import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.util.helper.AnimaHelper;
 import com.breakinblocks.neovitae.spiritus.SpiritusHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jspecify.annotations.Nullable;
 
 final class NeoVitaeStations {
-    private static final Identifier BLOOD = StepKind.BLOOD;
+    private static final ResourceLocation BLOOD = StepKind.BLOOD;
 
     private NeoVitaeStations() {}
 
@@ -78,7 +78,7 @@ final class NeoVitaeStations {
             this.forge = forge;
         }
 
-        private static SpiritusType type(Identifier id) {
+        private static SpiritusType type(ResourceLocation id) {
             return SpiritusType.valueOf(id.getPath().toUpperCase(java.util.Locale.ROOT));
         }
 

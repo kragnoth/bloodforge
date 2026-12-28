@@ -3,8 +3,8 @@ package com.kragnoth.bloodforge.casting;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.mojang.serialization.Codec;
-import com.titammods.common.blockentities.BasinBlockEntity;
-import com.titammods.common.blockentities.TableBlockEntity;
+import com.titammods.block.BasinBlockEntity;
+import com.titammods.block.TableBlockEntity;
 import com.titammods.hephaestus_tools.api.HephaestusToolsApi;
 import com.titammods.hephaestus_tools.api.ToolsExtension;
 import com.titammods.hephaestus_tools.api.event.ToolTraitTooltipEvent;
@@ -20,7 +20,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
@@ -42,7 +42,7 @@ import java.util.function.BiConsumer;
 public final class Quenching {
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Bloodforge.MOD_ID);
     private static final TagKey<Fluid> BLOOD = TagKey.create(Registries.FLUID, Bloodforge.id("quenching_blood"));
-    private static final Identifier MODIFIER = Bloodforge.id("blood_quenched");
+    private static final ResourceLocation MODIFIER = Bloodforge.id("blood_quenched");
     private static final int COST = 100;
     private static final float DAMAGE = 0.25f;
     private static final float MINING_SPEED = 0.03f;
@@ -85,7 +85,7 @@ public final class Quenching {
         static void register() {
             HephaestusToolsApi.register(new ToolsExtension() {
                 @Override
-                public void modifierEffects(BiConsumer<Identifier, ModifierEffect> out) {
+                public void modifierEffects(BiConsumer<ResourceLocation, ModifierEffect> out) {
                     out.accept(MODIFIER, (stats, level) -> {
                         if (!Feature.BLOOD_QUENCHING.on()) return;
                         stats.addAttackDamage(DAMAGE * level);

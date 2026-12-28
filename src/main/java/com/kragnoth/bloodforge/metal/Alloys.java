@@ -11,6 +11,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -60,7 +61,7 @@ public final class Alloys {
 
     private static Forms forms(Alloy alloy) {
         String name = alloy.id();
-        var block = BLOCKS.registerSimpleBlock(name + "_block", props -> props.strength(5, 1200).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+        var block = BLOCKS.registerSimpleBlock(name + "_block", BlockBehaviour.Properties.of().strength(5, 1200).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
         ITEMS.registerSimpleBlockItem(block);
         return new Forms(ITEMS.registerSimpleItem(name + "_ingot"), ITEMS.registerSimpleItem(name + "_nugget"), ITEMS.registerSimpleItem(name + "_plate"), block,
                 new FluidSet(FLUIDS, "molten_" + name, "flowing_molten_" + name, () -> new HotFluidType(

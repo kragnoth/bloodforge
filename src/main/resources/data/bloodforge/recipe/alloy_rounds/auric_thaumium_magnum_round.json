@@ -19,9 +19,15 @@
   ],
   "type": "create:compacting",
   "ingredients": [
-    "creative_arsenal:magnum_round",
-    "creative_arsenal:magnum_round",
-    "#c:nuggets/auric_thaumium"
+    {
+      "item": "creativeengineering:magnum_round"
+    },
+    {
+      "item": "creativeengineering:magnum_round"
+    },
+    {
+      "tag": "c:nuggets/auric_thaumium"
+    }
   ],
   "results": [
     {

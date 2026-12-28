@@ -20,14 +20,28 @@
       "amount": 10
     }
   ],
-  "catalyst": "thaumaturge:seal_harvest",
+  "catalyst": {
+    "item": "thaumaturge:seal_harvest"
+  },
   "components": [
-    "cultivar:pruning_shears",
-    "minecraft:iron_hoe",
-    "cultivar:seed_meal",
-    "cultivar:timber_trellis",
-    "minecraft:bone_meal",
-    "minecraft:clay_ball"
+    {
+      "item": "cultivar:pruning_shears"
+    },
+    {
+      "item": "minecraft:iron_hoe"
+    },
+    {
+      "item": "cultivar:seed_meal"
+    },
+    {
+      "item": "cultivar:timber_trellis"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
   ],
   "instability": 1,
   "research": {

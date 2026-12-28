@@ -2,58 +2,33 @@ package com.kragnoth.bloodforge.metal;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.PlacementInfo;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SimpleSmithingRecipe;
+import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.Level;
 
-import java.util.List;
-import java.util.Optional;
-
 /** Marks whatever suit piece lies on the smithing table with an alloy and leaves the rest of it alone. */
-public final class PlatingRecipe extends SimpleSmithingRecipe {
-    private static final MapCodec<PlatingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            Recipe.CommonInfo.MAP_CODEC.forGetter(recipe -> recipe.commonInfo),
-            Ingredient.CODEC.fieldOf("template").forGetter(recipe -> recipe.template),
-            Ingredient.CODEC.fieldOf("base").forGetter(recipe -> recipe.base),
-            Ingredient.CODEC.fieldOf("addition").forGetter(recipe -> recipe.addition),
-            Alloy.CODEC.fieldOf("alloy").forGetter(recipe -> recipe.alloy)).apply(i, PlatingRecipe::new));
-    private static final StreamCodec<RegistryFriendlyByteBuf, PlatingRecipe> STREAM_CODEC = StreamCodec.composite(
-            Recipe.CommonInfo.STREAM_CODEC, recipe -> recipe.commonInfo,
-            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.template,
-            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.base,
-            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.addition,
-            ByteBufCodecs.idMapper(i -> Alloy.values()[i], Alloy::ordinal), recipe -> recipe.alloy, PlatingRecipe::new);
-    static final RecipeSerializer<PlatingRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-
-    private final Ingredient template;
-    private final Ingredient base;
-    private final Ingredient addition;
-    private final Alloy alloy;
-
-    private PlatingRecipe(CommonInfo info, Ingredient template, Ingredient base, Ingredient addition, Alloy alloy) {
-        super(info);
-        this.template = template;
-        this.base = base;
-        this.addition = addition;
-        this.alloy = alloy;
-    }
-
+public record PlatingRecipe(Ingredient template, Ingredient base, Ingredient addition, Alloy alloy) implements SmithingRecipe {
     @Override
     public boolean matches(SmithingRecipeInput input, Level level) {
-        return super.matches(input, level) && input.base().get(SuitPlating.PLATING) != alloy;
+        return template.test(input.template()) && base.test(input.base()) && addition.test(input.addition()) && input.base().get(SuitPlating.PLATING) != alloy;
     }
 
     @Override
-    public ItemStack assemble(SmithingRecipeInput input) {
+    public ItemStack assemble(SmithingRecipeInput input, HolderLookup.Provider registries) {
         return plated(input.base());
+    }
+
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        ItemStack[] suits = base.getItems();
+        return suits.length == 0 ? ItemStack.EMPTY : plated(suits[0]);
     }
 
     public ItemStack plated(ItemStack suit) {
@@ -63,27 +38,47 @@ public final class PlatingRecipe extends SimpleSmithingRecipe {
     }
 
     @Override
-    public Optional<Ingredient> templateIngredient() {
-        return Optional.of(template);
+    public boolean isTemplateIngredient(ItemStack stack) {
+        return template.test(stack);
     }
 
     @Override
-    public Ingredient baseIngredient() {
-        return base;
+    public boolean isBaseIngredient(ItemStack stack) {
+        return base.test(stack);
     }
 
     @Override
-    public Optional<Ingredient> additionIngredient() {
-        return Optional.of(addition);
+    public boolean isAdditionIngredient(ItemStack stack) {
+        return addition.test(stack);
     }
 
     @Override
     public RecipeSerializer<PlatingRecipe> getSerializer() {
-        return SERIALIZER;
+        return Serializer.INSTANCE;
     }
 
-    @Override
-    protected PlacementInfo createPlacementInfo() {
-        return PlacementInfo.create(List.of(template, base, addition));
+    enum Serializer implements RecipeSerializer<PlatingRecipe> {
+        INSTANCE;
+
+        private static final MapCodec<PlatingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Ingredient.CODEC_NONEMPTY.fieldOf("template").forGetter(PlatingRecipe::template),
+                Ingredient.CODEC_NONEMPTY.fieldOf("base").forGetter(PlatingRecipe::base),
+                Ingredient.CODEC_NONEMPTY.fieldOf("addition").forGetter(PlatingRecipe::addition),
+                Alloy.CODEC.fieldOf("alloy").forGetter(PlatingRecipe::alloy)).apply(i, PlatingRecipe::new));
+        private static final StreamCodec<RegistryFriendlyByteBuf, PlatingRecipe> STREAM_CODEC = StreamCodec.composite(
+                Ingredient.CONTENTS_STREAM_CODEC, PlatingRecipe::template,
+                Ingredient.CONTENTS_STREAM_CODEC, PlatingRecipe::base,
+                Ingredient.CONTENTS_STREAM_CODEC, PlatingRecipe::addition,
+                ByteBufCodecs.idMapper(i -> Alloy.values()[i], Alloy::ordinal), PlatingRecipe::alloy, PlatingRecipe::new);
+
+        @Override
+        public MapCodec<PlatingRecipe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, PlatingRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
     }
 }

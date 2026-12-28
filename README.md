@@ -1,6 +1,6 @@
 # Bloodforge
 
-A NeoForge 26.1.2 mod that links Hephaestus, NeoVitae, Thaumaturge, Create Reforged, Creative Engineering, Creative Arsenal, Cog & Cultivar, Blightworks, Tarbound, Lineshaft, Hallmarked and Creepy Crawlies. MIT; see `CREDITS.md` for the art.
+A NeoForge 1.21.1 mod that links Hephaestus, NeoVitae, Thaumaturge, Create, Creative Engineering, Cog & Cultivar, Blightworks, Tarbound, Hallmarked and Creepy Crawlies. MIT; see `CREDITS.md` for the art.
 
 Every feature needs only the mods it links, and has its own switch in `config/bloodforge-common.toml` or the in-game config screen. A feature that is off has no recipes or research.
 
@@ -21,14 +21,13 @@ Recipes are data files, so a datapack can override them:
 ```json
 { "type": "hephaestus:entity_melting",
   "entity": "minecraft:zombie",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 100,
+  "result": { "id": "neovitae:essentia_vitae_source", "amount": 100 },
   "damage": 2 }
 ```
 `tools/gen_melting.py` writes them from NeoVitae's sacrifice values.
 
 ## Build
-Needs JDK 25 and the jars listed in `libs/README.txt`.
+Needs JDK 21 and the jars listed in `libs/README.txt`.
 ```
 ./gradlew build
 ./gradlew runGameTestServer
@@ -78,7 +77,7 @@ A lit lantern stops one fatal blow. It loses its filling and goes out until lit 
 - **Sanguine infusion:** a blood altar within 8 blocks of an infusion matrix spends 500 blood to stop each mishap before it happens.
 - **Confession circle:** sneak and use a Spiritus gem on an empty chalk circle to fight your own armour with no one in it. Each win takes warp down to the next of Thaumaturge's marks (50, 25, 10, none) and costs 10 raw Spiritus. Permanent warp stays. Walking 24 blocks away ends it.
 - **Tolling hour:** a ritual with a Create bell within 8 blocks ticks softly on its beat. Ring the bell on the beat and the ritual costs 20% less for a minute; ring it off the beat and it costs 20% more.
-- **Trial of the empty suit:** put a whole Creative Arsenal suit on an armor stand standing in an empty chalk circle, then sneak and use a Spiritus crystal on it. For 5,000 blood from your Anima and the crystal, a copy of the suit fights you with its own set bonus. Win and the real chestplate takes the crystal's aspect: raw gives armor, ruina attack speed, nihilum attack damage, invictus health and vindicta speed. One aspect at a time.
+- **Trial of the empty suit:** put a whole suit of Creative Engineering's armour on an armor stand standing in an empty chalk circle, then sneak and use a Spiritus crystal on it. For 5,000 blood from your Anima and the crystal, a copy of the suit fights you with its own set bonus. Win and the real chestplate takes the crystal's aspect: raw gives armor, ruina attack speed, nihilum attack damage, invictus health and vindicta speed. One aspect at a time.
 
 ## Eldritch wing
 The eldritch key opens any standard door in NeoVitae's Endless Dungeon onto a room of Outer Lands stone: a crab nest or a guardian hall. Opening it gives everyone nearby 3 temporary warp, and the chests hold loot from both mods. One eldritch eye makes four keys at the Hellfire Forge.
@@ -89,23 +88,20 @@ The eldritch key opens any standard door in NeoVitae's Endless Dungeon onto a ro
 - **Ichor** is distilled from blood in Creative Engineering's column and runs the diesel engine. It's stronger than ethanol and weaker than diesel.
 
 ## Suit plating
-At a smithing table, a plate cast and an alloy plate strengthen a piece of any Creative Arsenal suit. The look, set bonus, wear and enchantments stay. Per piece: Blood Steel gives 0.25 attack damage, Sanguine Thaumium cheaper sigils, Auric Thaumium cheaper vis, Voidforged 0.5 toughness and Primordial half a heart.
+At a smithing table, a plate cast and an alloy plate strengthen a piece of any of Creative Engineering's suits. The look, set bonus, wear and enchantments stay. Per piece: Blood Steel gives 0.25 attack damage, Sanguine Thaumium cheaper sigils, Auric Thaumium cheaper vis, Voidforged 0.5 toughness and Primordial half a heart.
 
 The alloys also have aspects and a Thaumonomicon page each, under Alchemy.
 
 ## Alloy rounds
-Pistol, magnum, rifle and heavy rounds for Creative Arsenal, pressed in a basin from plain rounds and an alloy nugget. A loaded gun takes no other tip until it's empty. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.
+Pistol, magnum, rifle and heavy rounds for Creative Engineering's guns, pressed in a basin from plain rounds and an alloy nugget. A loaded gun takes no other tip until it's empty. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.
 
-## Blightworks, Tarbound, Lineshaft, Hallmarked, Creepy Crawlies
+## Blightworks, Tarbound, Hallmarked, Creepy Crawlies
 - **Tainted and Demon Loam:** use Tainted Goo or a raw Spiritus crystal on Blightworks loam, and it raises tainted creatures or Daemonia in the dark.
-- **Blood Arbor:** fits a Grinder Head. Kills pay a quarter of their sacrifice into a blood altar within 8 blocks and leave no loot.
-- **Ritual geartrain:** four of Lineshaft's glyph rings around a master ritual stone, neighbours turning opposite ways at 1:2, take a fifth off the ritual's blood.
-- **Trip Hammer and Casting Vat** work the alloys.
 - **Alloy inlays:** each alloy's plate is a Hallmarked inlay.
 - **Weeping Seep:** also makes limestone, scoria, scorchia, wheat flour, cinder flour, seared cobble and seed meal for Tarbound's autocrafting. Add more in the `tarbound:seep_yields` data map.
 - **Votive Skulls and racks** steady infusions, in matching pairs.
 - **Warp bugs:** each stage of warp brings half again as many Creepy Crawlies.
-- **Demiurge's Cradle** can't copy the alloys, their rounds or the Lantern (item tag `demiurges_cradle:archetype_blacklist`).
+- **Demiurge's Cradle** can't copy the alloys, their rounds or the Lantern (item tag `thaumaturge_solver:archetype_blacklist`).
 
 ## Magic crops
 Blood Meal is a fertilizer mixed from blood and bone meal. Madder Root crossed with Bonecap can give the Sanguine Lily, which yields raw Spiritus. Glowcap crossed with Lazuli Bell can give the Aura Bloom, whose petals are rich in essentia.

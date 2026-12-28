@@ -16,7 +16,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "bloodforge:blood_steel_ingot"
+    {
+      "item": "bloodforge:blood_steel_ingot"
+    }
   ],
   "result": {
     "id": "bloodforge:blood_steel_nugget",

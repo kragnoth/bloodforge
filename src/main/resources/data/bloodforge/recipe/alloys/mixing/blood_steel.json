@@ -20,15 +20,21 @@
   "type": "create:mixing",
   "heat_requirement": "superheated",
   "ingredients": [
-    "#c:ingots/steel",
-    "#c:ingots/steel",
     {
-      "ingredient": "neovitae:essentia_vitae_source",
-      "amount": 1000
+      "tag": "c:ingots/steel"
     },
     {
-      "ingredient": "hephaestus:molten_blaze",
-      "amount": 90
+      "tag": "c:ingots/steel"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "neovitae:essentia_vitae_source"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 90,
+      "fluid": "hephaestus:molten_blaze"
     }
   ],
   "results": [

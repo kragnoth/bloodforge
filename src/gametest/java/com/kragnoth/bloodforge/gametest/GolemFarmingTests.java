@@ -29,9 +29,8 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -71,7 +70,7 @@ final class GolemFarmingTests {
     }
 
     private static ResourceKey<Plant> plant(String species) {
-        return ResourceKey.create(CultivarRegistries.PLANT, Identifier.withDefaultNamespace(species));
+        return ResourceKey.create(CultivarRegistries.PLANT, ResourceLocation.withDefaultNamespace(species));
     }
 
     private static ItemStack seeds(GameTestHelper h, String species, boolean assayed, int count) {
@@ -81,7 +80,7 @@ final class GolemFarmingTests {
     private static CropBlockEntity trellis(GameTestHelper h, BlockPos pos) {
         h.setBlock(pos.below(), Blocks.FARMLAND);
         h.setBlock(pos, CropModule.TIMBER_TRELLIS.get());
-        return h.getBlockEntity(pos, CropBlockEntity.class);
+        return h.<CropBlockEntity>getBlockEntity(pos);
     }
 
     private static void harvestsInPlace(GameTestHelper h) {
@@ -92,9 +91,9 @@ final class GolemFarmingTests {
         BlockPos ground = new BlockPos(8, 0, 7);
         h.setBlock(ground, Blocks.FARMLAND);
         FieldPlanting.plant(h.getLevel(), h.absolutePos(ground), wheat, ripe, true, null);
-        var field = h.getBlockEntity(ground.above(), FieldCropBlockEntity.class);
+        var field = h.<FieldCropBlockEntity>getBlockEntity(ground.above());
         check(h, crop.isMature() && field.isMature(), "crops should start ripe");
-        work(h, Identifier.fromNamespaceAndPath("thaumaturge", "harvest"));
+        work(h, ResourceLocation.fromNamespaceAndPath("thaumaturge", "harvest"));
         h.succeedWhen(() -> {
             check(h, !crop.isMature() && !field.isMature(), "not harvested yet");
             check(h, wheat.equals(crop.genome()) && wheat.equals(field.genome()), "the plant was lost");
@@ -102,7 +101,7 @@ final class GolemFarmingTests {
     }
 
     private static void gardener(GameTestHelper h) {
-        var chest = chest(h, seeds(h, "wheat", true, 2), new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("cultivar:seed_meal")), 16));
+        var chest = chest(h, seeds(h, "wheat", true, 2), new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("cultivar:seed_meal")), 16));
         var empty = trellis(h, new BlockPos(3, 1, 7));
         var weedy = trellis(h, new BlockPos(8, 1, 7));
         weedy.plant(genome(h, "wheat"));
@@ -137,13 +136,13 @@ final class GolemFarmingTests {
     private static void storeSeal(GameTestHelper h) {
         chest(h, seeds(h, "wheat", true, 2));
         var level = h.getLevel();
-        Identifier store = Identifier.fromNamespaceAndPath("thaumaturge", "fill");
+        ResourceLocation store = ResourceLocation.fromNamespaceAndPath("thaumaturge", "fill");
         var empty = trellis(h, new BlockPos(8, 1, 7));
         work(h, Bloodforge.id("gardener"));
         SealPos lid = new SealPos(h.absolutePos(CHEST), Direction.UP);
         SealHandler.place(level, lid, store, GolemHelper.sealType(store).orElseThrow(),
                 FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("farmer".getBytes()), "farmer")));
-        check(h, SealHandler.lookup(level, lid) != null, "no Store seal");
+        check(h, SealHandler.getSealEntity(level, lid) != null, "no Store seal");
         h.succeedWhen(() -> check(h, empty.hasPlant(), "still empty"));
     }
 
@@ -152,7 +151,7 @@ final class GolemFarmingTests {
         trellis(h, new BlockPos(9, 1, 9));
         work(h, Bloodforge.id("gardener"));
         SealPos pos = new SealPos(h.absolutePos(new BlockPos(5, 0, 5)), Direction.UP);
-        SealHandler.lookup(h.getLevel(), pos).setRedstoneControlled(true);
+        SealHandler.getSealEntity(h.getLevel(), pos).setRedstoneControlled(true);
         boolean[] stopped = {false};
         h.onEachTick(() -> {
             if (stopped[0] || count(chest, seeds(h, "wheat", true, 1)) != 1) return;
@@ -167,7 +166,7 @@ final class GolemFarmingTests {
         for (int i = 0; i < chest.getContainerSize(); i++) chest.setItem(i, new ItemStack(Items.STONE, 64));
         BlockPos at = new BlockPos(8, 1, 7);
         h.setBlock(at, AssayModule.ENGINE.get());
-        var engine = h.getBlockEntity(at, AssayingEngineBlockEntity.class);
+        var engine = h.<AssayingEngineBlockEntity>getBlockEntity(at);
         engine.inventory.setStackInSlot(AssayingEngineBlockEntity.SEED_OUT, seeds(h, "wheat", true, 3));
         work(h, Bloodforge.id("breeder"));
         h.runAfterDelay(200, () -> {
@@ -181,7 +180,7 @@ final class GolemFarmingTests {
         var chest = chest(h, seeds(h, "wheat", false, 6));
         BlockPos at = new BlockPos(8, 1, 7);
         h.setBlock(at, AssayModule.ENGINE.get());
-        var engine = h.getBlockEntity(at, AssayingEngineBlockEntity.class);
+        var engine = h.<AssayingEngineBlockEntity>getBlockEntity(at);
         h.onEachTick(() -> engine.advance(3200));
         work(h, Bloodforge.id("breeder"));
         h.succeedWhen(() -> check(h, count(chest, seeds(h, "wheat", true, 1)) == 6, "seeds not back: chest has "
@@ -190,7 +189,7 @@ final class GolemFarmingTests {
     }
 
     private static ItemStack ledger(String... known) {
-        ItemStack ledger = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("cultivar:botanical_ledger")));
+        ItemStack ledger = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("cultivar:botanical_ledger")));
         for (String species : known) LedgerItem.record(ledger, plant(species));
         return ledger;
     }
@@ -200,7 +199,7 @@ final class GolemFarmingTests {
         BlockPos at = new BlockPos(8, 1, 7);
         h.setBlock(at, TrialModule.TRIAL_BED.get());
         h.setBlock(at.east(), TrialModule.TRIAL_BED.get());
-        var bed = h.getBlockEntity(at, TrialBedBlockEntity.class);
+        var bed = h.<TrialBedBlockEntity>getBlockEntity(at);
         bed.inventory.setStackInSlot(TrialBedBlockEntity.LEDGER, ledger());
         work(h, Bloodforge.id("breeder"));
         h.succeedWhen(() -> check(h, !bed.untested().isEmpty(), "both parents should be stocked"));
@@ -214,18 +213,18 @@ final class GolemFarmingTests {
         int found = 0;
         for (BlockPos pos : BlockPos.betweenClosed(corner, corner.offset(1, 0, 1))) {
             h.setBlock(pos, PlanterBedModule.BED.get());
-            bed = h.getBlockEntity(pos, PlanterBedBlockEntity.class);
+            bed = h.<PlanterBedBlockEntity>getBlockEntity(pos);
             bed.setSoil(Blocks.FARMLAND.defaultBlockState());
             BlockPos ground = h.absolutePos(pos);
             boolean frame = ((ground.getX() + ground.getZ()) & 1) == 1;
             h.setBlock(pos.above(), CropModule.TIMBER_TRELLIS.get().defaultBlockState().setValue(TrellisBlock.CROSS, frame));
-            if (!frame) producers[found++] = h.getBlockEntity(pos.above(), CropBlockEntity.class);
+            if (!frame) producers[found++] = h.<CropBlockEntity>getBlockEntity(pos.above());
         }
         bed.setPlotMode(BedMode.BREED);
         bed.inventory.setStackInSlot(PlanterBedBlockEntity.OUT_START, seeds(h, "carrot", false, 1));
         BlockPos trial = new BlockPos(2, 1, 8);
         h.setBlock(trial, TrialModule.TRIAL_BED.get());
-        h.getBlockEntity(trial, TrialBedBlockEntity.class).inventory.setStackInSlot(TrialBedBlockEntity.LEDGER, ledger("wheat", "potato", "beetroot"));
+        h.<TrialBedBlockEntity>getBlockEntity(trial).inventory.setStackInSlot(TrialBedBlockEntity.LEDGER, ledger("wheat", "potato", "beetroot"));
         work(h, Bloodforge.id("breeder"));
         h.succeedWhen(() -> {
             check(h, producers[0].hasPlant() && producers[1].hasPlant(), "parents not planted");
@@ -237,8 +236,8 @@ final class GolemFarmingTests {
     private static void featuresLoad(GameTestHelper h) {
         var server = h.getLevel().getServer();
         for (String seal : new String[]{"seal_gardener", "seal_breeder"}) {
-            check(h, server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, Bloodforge.id("infusion/" + seal))).isPresent(), seal + " has no recipe");
-            check(h, h.getLevel().registryAccess().lookupOrThrow(IResearchEntry.REGISTRY_KEY).containsKey(Bloodforge.id(seal)), seal + " has no research");
+            check(h, server.getRecipeManager().byKey(Bloodforge.id("infusion/" + seal)).isPresent(), seal + " has no recipe");
+            check(h, h.getLevel().registryAccess().registryOrThrow(IResearchEntry.REGISTRY_KEY).containsKey(Bloodforge.id(seal)), seal + " has no research");
         }
         BlockPos at = new BlockPos(3, 1, 7);
         Genome wheat = genome(h, "wheat");

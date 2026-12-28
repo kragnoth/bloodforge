@@ -19,7 +19,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "thaumaturge:mind_spider",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 80,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 80
+  },
   "damage": 2
 }

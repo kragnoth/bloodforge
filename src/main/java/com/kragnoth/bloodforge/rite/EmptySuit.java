@@ -9,14 +9,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
-import com.kragnoth.creativearsenal.content.armour.SuitArmorItem;
+import com.kragnoth.creativeengineering.content.armour.SuitArmorItem;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
@@ -39,7 +39,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Fight a whole Arsenal suit, set bonus and all, to seat a Spiritus aspect in its chestplate. */
 public final class EmptySuit extends Duel {
-    private static final Identifier ASPECT = Bloodforge.id("spiritus_aspect");
+    private static final ResourceLocation ASPECT = Bloodforge.id("spiritus_aspect");
     private static final int BLOOD = 5000;
 
     private record Gift(Holder<Attribute> attribute, double amount, Operation operation) {}
@@ -95,7 +95,7 @@ public final class EmptySuit extends Duel {
         var stands = who.level().getEntitiesOfClass(ArmorStand.class, new AABB(circle));
         if (stands.isEmpty()) return false;
         if (!(who instanceof ServerPlayer player) || busy(player, circle)) return true;
-        EmptySuit rite = new EmptySuit(player.level(), circle, stands.getFirst(), crystal.getSpiritusType());
+        EmptySuit rite = new EmptySuit(player.serverLevel(), circle, stands.getFirst(), crystal.getSpiritusType());
         var anima = AnimaHelper.getAnima(player);
         if (peaceful(player.level())) {
             rite.say(player, "peaceful");
@@ -111,7 +111,7 @@ public final class EmptySuit extends Duel {
 
     @Override
     protected void say(ServerPlayer player, String key) {
-        player.sendOverlayMessage(Component.translatable("message.bloodforge.empty_suit." + key));
+        player.displayClientMessage(Component.translatable("message.bloodforge.empty_suit." + key), true);
     }
 
     @Override
@@ -152,7 +152,7 @@ public final class EmptySuit extends Duel {
 
     private void setBonus(Mob foe, @Nullable String suit) {
         if (suit == null) return;
-        var file = level.getServer().getResourceManager().getResource(Identifier.fromNamespaceAndPath("creative_arsenal", "arsenal/armour_sets/" + suit + ".json"));
+        var file = level.getServer().getResourceManager().getResource(ResourceLocation.fromNamespaceAndPath("creativeengineering", "arsenal/armour_sets/" + suit + ".json"));
         if (file.isEmpty()) return;
         try (var reader = file.get().openAsReader()) {
             int n = 0;
@@ -160,7 +160,7 @@ public final class EmptySuit extends Duel {
                 JsonObject bonus = entry.getAsJsonObject();
                 for (JsonElement each : GsonHelper.getAsJsonArray(bonus, "attributes", new JsonArray())) {
                     JsonObject change = each.getAsJsonObject();
-                    var attribute = BuiltInRegistries.ATTRIBUTE.get(Identifier.parse(GsonHelper.getAsString(change, "attribute"))).map(foe::getAttribute);
+                    var attribute = BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse(GsonHelper.getAsString(change, "attribute"))).map(foe::getAttribute);
                     if (attribute.isEmpty()) continue;
                     Operation operation = switch (GsonHelper.getAsString(change, "operation", "add_value")) {
                         case "add_multiplied_base" -> Operation.ADD_MULTIPLIED_BASE;
@@ -171,7 +171,7 @@ public final class EmptySuit extends Duel {
                 }
                 for (JsonElement each : GsonHelper.getAsJsonArray(bonus, "effects", new JsonArray())) {
                     JsonObject effect = each.getAsJsonObject();
-                    BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(GsonHelper.getAsString(effect, "effect"))).ifPresent(type ->
+                    BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(GsonHelper.getAsString(effect, "effect"))).ifPresent(type ->
                             foe.addEffect(new MobEffectInstance(type, MobEffectInstance.INFINITE_DURATION, GsonHelper.getAsInt(effect, "amplifier", 0), false, false)));
                 }
             }
@@ -194,8 +194,11 @@ public final class EmptySuit extends Duel {
     /** One aspect at a time: a new one takes the old one's place. */
     public static void seat(ItemStack chestplate, SpiritusType aspect) {
         var modifiers = ItemAttributeModifiers.builder();
-        for (var entry : chestplate.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
-            if (!entry.modifier().is(ASPECT)) modifiers.add(entry.attribute(), entry.modifier(), entry.slot(), entry.display());
+        // A suit that was never changed keeps its armour in the item, and any modifiers set here would take its place.
+        var set = chestplate.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        if (set.modifiers().isEmpty()) set = chestplate.getItem().getDefaultAttributeModifiers(chestplate);
+        for (var entry : set.modifiers()) {
+            if (!entry.modifier().is(ASPECT)) modifiers.add(entry.attribute(), entry.modifier(), entry.slot());
         }
         Gift gift = gift(aspect);
         modifiers.add(gift.attribute, new AttributeModifier(ASPECT, gift.amount, gift.operation), EquipmentSlotGroup.CHEST);

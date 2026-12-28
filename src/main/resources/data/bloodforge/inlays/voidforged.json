@@ -6,12 +6,14 @@
   ],
   "name": "bloodforge.inlay.voidforged",
   "group": "stride",
-  "material": "#c:plates/voidforged",
+  "material": {
+    "tag": "c:plates/voidforged"
+  },
   "armor": {
     "modifiers": [
       {
         "name": "voidforged_movement_efficiency",
-        "attribute": "minecraft:movement_efficiency",
+        "attribute": "minecraft:generic.movement_efficiency",
         "operation": "addition",
         "value": 0.1
       }

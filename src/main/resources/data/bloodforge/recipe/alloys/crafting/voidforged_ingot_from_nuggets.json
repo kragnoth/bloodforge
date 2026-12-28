@@ -20,7 +20,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:nuggets/voidforged"
+    "#": {
+      "tag": "c:nuggets/voidforged"
+    }
   },
   "pattern": [
     "###",

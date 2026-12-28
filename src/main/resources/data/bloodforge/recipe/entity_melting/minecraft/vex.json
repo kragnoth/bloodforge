@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:vex",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 80,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 80
+  },
   "damage": 2
 }

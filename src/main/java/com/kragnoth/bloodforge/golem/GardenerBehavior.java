@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.FarmlandBlock;
+import net.minecraft.world.level.block.FarmBlock;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -49,7 +49,7 @@ public final class GardenerBehavior extends ErrandBehavior {
 
     @Override
     protected void survey(ServerLevel level, ISealEntity seal, List<BlockPos> cells) {
-        plots = cells.stream().filter(pos -> Plants.isPlant(level, pos) || level.getBlockState(pos).getBlock() instanceof FarmlandBlock).toList();
+        plots = cells.stream().filter(pos -> Plants.isPlant(level, pos) || level.getBlockState(pos).getBlock() instanceof FarmBlock).toList();
         refused.values().removeIf(until -> until < level.getGameTime());
         unfed.values().removeIf(until -> until < level.getGameTime());
     }
@@ -64,7 +64,7 @@ public final class GardenerBehavior extends ErrandBehavior {
         next = null;
         for (int i = 0; i < plots.size(); i++) {
             BlockPos pos = plots.get((start + i) % plots.size());
-            if (level.getBlockState(pos).getBlock() instanceof FarmlandBlock) {
+            if (level.getBlockState(pos).getBlock() instanceof FarmBlock) {
                 if (seal.setting(PLANT) && level.getBlockState(pos.above()).isAir()) plant(level, seal, pos, pos.above(), chosen);
                 continue;
             }

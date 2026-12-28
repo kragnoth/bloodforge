@@ -14,13 +14,14 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus:ingot_cast",
+  "cast": {
+    "item": "hephaestus:ingot_cast"
+  },
   "cooling_time": 100,
   "fluid": {
     "amount": 90,
     "id": "bloodforge:molten_auric_thaumium"
   },
-  "result": {
-    "id": "bloodforge:auric_thaumium_ingot"
-  }
+  "result": "bloodforge:auric_thaumium_ingot",
+  "count": 1
 }

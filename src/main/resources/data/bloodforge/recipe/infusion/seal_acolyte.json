@@ -20,14 +20,28 @@
       "amount": 10
     }
   ],
-  "catalyst": "thaumaturge:seal_use",
+  "catalyst": {
+    "item": "thaumaturge:seal_use"
+  },
   "components": [
-    "neovitae:tabula_robur",
-    "neovitae:rune_blank",
-    "neovitae:tabula_rasa",
-    "minecraft:red_candle",
-    "minecraft:red_wool",
-    "minecraft:glass_bottle"
+    {
+      "item": "neovitae:tabula_robur"
+    },
+    {
+      "item": "neovitae:rune_blank"
+    },
+    {
+      "item": "neovitae:tabula_rasa"
+    },
+    {
+      "item": "minecraft:red_candle"
+    },
+    {
+      "item": "minecraft:red_wool"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
   ],
   "instability": 1,
   "research": {

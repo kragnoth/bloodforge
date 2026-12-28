@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "arsenal.GunItemMixin",
-    "blightworks.GrinderHeadBlockEntityMixin",
     "blightworks.LoamConversionMixin",
     "create.AbstractBellBlockMixin",
     "create.BlazeBurnerBlockEntityMixin",
@@ -23,13 +22,13 @@
     "thaumaturge.InfusionStabilitySurveyMixin",
     "thaumaturge.InstabilityEventsInvoker",
     "thaumaturge.TaintBiomeManagerMixin",
-    "thaumaturge.TaintHelperMixin"
+    "thaumaturge.TaintHelperMixin",
+    "thaumaturge.TaintSproutingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
-    "create.SequencedAssemblyCategoryMixin",
     "creepycrawlies.HallucinationMixin"
   ]
 }

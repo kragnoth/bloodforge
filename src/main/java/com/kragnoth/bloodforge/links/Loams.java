@@ -5,10 +5,9 @@ import com.kragnoth.bloodforge.config.Feature;
 import dev.blightworks.block.loam.LoamKind;
 import dev.blightworks.block.loam.LoamVariantBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.random.Weighted;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -24,6 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 /** Grave soil that raises another mod's monsters in place of the biome's. */
 public final class Loams {
@@ -43,7 +43,7 @@ public final class Loams {
         blocks.register(modBus);
         items.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (!event.getTabKey().identifier().equals(Bloodforge.id("bloodforge"))) return;
+            if (!event.getTabKey().location().equals(Bloodforge.id("bloodforge"))) return;
             for (Loam loam : ALL) if (loam.feature.on()) event.accept(loam.block);
         });
         NeoForge.EVENT_BUS.addListener(Loams::spawns);
@@ -52,15 +52,16 @@ public final class Loams {
     private static void add(DeferredRegister.Blocks blocks, DeferredRegister.Items items, Feature feature, String item, MapColor color, Map<String, Integer> monsters) {
         if (!feature.available()) return;
         var block = blocks.registerBlock(feature.getSerializedName(), props -> new LoamVariantBlock(props, LoamKind.GRAVE),
-                () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_SOIL).mapColor(color).strength(0.5f).randomTicks().isValidSpawn((state, level, pos, type) -> false));
+                BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_SOIL).mapColor(color).strength(0.5f).randomTicks().isValidSpawn((state, level, pos, type) -> false));
         items.registerSimpleBlockItem(block);
         ALL.add(new Loam(feature, item, block, monsters));
     }
 
-    public static void conversions(Map<Item, Block> map) {
+    public static @Nullable Block conversion(ItemStack stack, @Nullable Block theirs) {
         for (Loam loam : ALL) {
-            if (loam.feature.on()) BuiltInRegistries.ITEM.getOptional(Identifier.parse(loam.item)).ifPresent(item -> map.put(item, loam.block.get()));
+            if (loam.feature.on() && BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(loam.item)) return loam.block.get();
         }
+        return theirs;
     }
 
     private static void spawns(LevelEvent.PotentialSpawns event) {
@@ -69,8 +70,8 @@ public final class Loams {
         for (Loam loam : ALL) {
             if (!soil.is(loam.block.get()) || !loam.feature.on()) continue;
             List.copyOf(event.getSpawnerDataList()).forEach(event::removeSpawnerData);
-            loam.monsters.forEach((id, weight) -> BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(id))
-                    .ifPresent(type -> event.addSpawnerData(new Weighted<>(new SpawnerData(type, 1, 1), weight))));
+            loam.monsters.forEach((id, weight) -> BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(id))
+                    .ifPresent(type -> event.addSpawnerData(new SpawnerData(type, weight, 1, 1))));
         }
     }
 }

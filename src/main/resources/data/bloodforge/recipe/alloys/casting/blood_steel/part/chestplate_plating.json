@@ -18,15 +18,15 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus_armory:chestplate_plating_cast",
+  "cast": {
+    "item": "hephaestus_armory:chestplate_plating_cast"
+  },
   "cast_consumed": false,
   "cooling_time": 160,
   "fluid": {
     "amount": 360,
     "id": "bloodforge:molten_blood_steel"
   },
-  "result": {
-    "count": 1,
-    "id": "hephaestus_armory:chestplate_plating"
-  }
+  "result": "hephaestus_armory:chestplate_plating",
+  "count": 1
 }

@@ -13,7 +13,7 @@
       "modid": "thaumaturge"
     }
   ],
-  "type": "hephaestus:alloy",
+  "type": "hephaestus:alloying",
   "inputs": [
     {
       "amount": 90,

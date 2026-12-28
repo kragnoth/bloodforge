@@ -14,13 +14,14 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus:nugget_cast",
+  "cast": {
+    "item": "hephaestus:nugget_cast"
+  },
   "cooling_time": 33,
   "fluid": {
     "amount": 10,
     "id": "bloodforge:molten_auric_thaumium"
   },
-  "result": {
-    "id": "bloodforge:auric_thaumium_nugget"
-  }
+  "result": "bloodforge:auric_thaumium_nugget",
+  "count": 1
 }

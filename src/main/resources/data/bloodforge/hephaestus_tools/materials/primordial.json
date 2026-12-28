@@ -35,7 +35,7 @@
     "enchantability": 18,
     "traits": [
       {
-        "id": "hephaestus_tools:siphoning"
+        "id": "bloodforge:tithing"
       },
       {
         "id": "hephaestus_tools:pierce"
@@ -55,7 +55,7 @@
     "durability": 400,
     "traits": [
       {
-        "id": "hephaestus_tools:siphoning"
+        "id": "bloodforge:tithing"
       }
     ]
   }

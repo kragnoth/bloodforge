@@ -20,7 +20,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "bloodforge:voidforged_ingot"
+    {
+      "item": "bloodforge:voidforged_ingot"
+    }
   ],
   "result": {
     "id": "bloodforge:voidforged_nugget",

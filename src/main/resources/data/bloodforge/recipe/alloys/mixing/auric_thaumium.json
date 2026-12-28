@@ -20,11 +20,16 @@
   "type": "create:mixing",
   "heat_requirement": "superheated",
   "ingredients": [
-    "#c:ingots/thaumium",
-    "#c:ingots/gold",
     {
-      "ingredient": "thaumaturge:purifying",
-      "amount": 250
+      "tag": "c:ingots/thaumium"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "thaumaturge:purifying"
     }
   ],
   "results": [

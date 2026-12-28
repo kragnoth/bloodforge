@@ -23,10 +23,18 @@
   ],
   "type": "create:compacting",
   "ingredients": [
-    "creative_arsenal:rifle_round",
-    "creative_arsenal:rifle_round",
-    "creative_arsenal:rifle_round",
-    "#c:nuggets/voidforged"
+    {
+      "item": "creativeengineering:rifle_round"
+    },
+    {
+      "item": "creativeengineering:rifle_round"
+    },
+    {
+      "item": "creativeengineering:rifle_round"
+    },
+    {
+      "tag": "c:nuggets/voidforged"
+    }
   ],
   "results": [
     {

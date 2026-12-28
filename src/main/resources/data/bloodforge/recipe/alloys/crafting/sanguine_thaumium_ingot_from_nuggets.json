@@ -20,7 +20,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:nuggets/sanguine_thaumium"
+    "#": {
+      "tag": "c:nuggets/sanguine_thaumium"
+    }
   },
   "pattern": [
     "###",

@@ -214,7 +214,6 @@
   "message.bloodforge.empty_suit.crystal": "The Spiritus crystal is gone",
   "block.bloodforge.tainted_loam": "Tainted Loam",
   "block.bloodforge.demon_loam": "Demon Loam",
-  "item.bloodforge.blood_arbor": "Blood Arbor",
   "item.bloodforge.blood_meal": "Blood Meal",
   "item.bloodforge.aura_petal": "Aura Petal",
   "plant.bloodforge.sanguine_lily": "Sanguine Lily",
@@ -226,9 +225,6 @@
   "bloodforge.inlay.primordial": "Primordial Core",
   "bloodforge.configuration.tainted_loam": "Tainted Loam",
   "bloodforge.configuration.demon_loam": "Demon Loam",
-  "bloodforge.configuration.blood_arbor": "Blood Arbor",
-  "bloodforge.configuration.ritual_gears": "Ritual geartrain",
-  "bloodforge.configuration.alloy_forging": "Alloys in Lineshaft's machines",
   "bloodforge.configuration.alloy_inlays": "Alloy inlays",
   "bloodforge.configuration.blood_crops": "Blood crops",
   "bloodforge.configuration.aura_crops": "Aura crops",
@@ -237,8 +233,6 @@
   "bloodforge.configuration.votive_infusion": "Votive infusions",
   "jei.bloodforge.tainted_loam": "Use Tainted Goo on Blightworks loam to turn a patch of it. In the dark it raises tainted creatures. Witherbile turns it back.",
   "jei.bloodforge.demon_loam": "Use a raw Spiritus crystal on Blightworks loam to turn a patch of it. In the dark it raises Daemonia. Witherbile turns it back.",
-  "jei.bloodforge.blood_arbor": "Fits a Grinder Head in the module's place. Kills pay a quarter of their sacrifice into a blood altar within 8 blocks, and leave no loot. With no altar to fill, the loot stays.",
-  "jei.bloodforge.ritual_gears": "Set four glyph rings around a master ritual stone, north, east, south and west, all equally far out. Turn north and south one way, east and west the other way at twice or half the speed. The ritual then costs a fifth less blood.",
   "jei.bloodforge.votive_infusion": "Votive Skulls and racks steady an infusion, in matching pairs across the matrix.",
   "jei.bloodforge.aura_petal": "Grows on the Aura Bloom, a plant bred from Glowcap and Lazuli Bell."
 }

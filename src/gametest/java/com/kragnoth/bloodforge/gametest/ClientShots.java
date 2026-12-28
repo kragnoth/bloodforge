@@ -18,7 +18,6 @@ import com.leclowndu93150.thaumaturge.content.golem.seals.SealHandler;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.OptionsList;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.Direction;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -29,8 +28,9 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
@@ -40,6 +40,7 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -80,8 +81,8 @@ final class ClientShots {
             started = true;
             new File("shots").mkdirs();
             mc.createWorldOpenFlows().createFreshLevel("shots-" + System.currentTimeMillis(),
-                    new LevelSettings("shots", GameType.CREATIVE, new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT),
-                    new WorldOptions(1, false, false), WorldPresets::createFlatWorldDimensions, mc.screen);
+                    new LevelSettings("shots", GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
+                    new WorldOptions(1, false, false), registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).createWorldDimensions(), mc.screen);
             wait = 60;
             return;
         }
@@ -106,7 +107,7 @@ final class ClientShots {
 
     private static void plan(Minecraft mc) {
         List<Item> items = BuiltInRegistries.ITEM.stream().filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(Bloodforge.MOD_ID)).toList();
-        step(1, () -> commands(mc, "gamerule send_command_feedback false", "time set noon", "weather clear", "execute as @p run thaumaturge research all"));
+        step(1, () -> commands(mc, "gamerule sendCommandFeedback false", "time set noon", "weather clear", "execute as @p run thaumaturge research all"));
         if (wanted("items")) items(mc, items);
         if (wanted("jei")) JeiShots.plan(items, ClientShots::step, name -> shot(mc, name));
         if (wanted("world")) world(mc);
@@ -200,13 +201,13 @@ final class ClientShots {
                     ItemStack lantern = new ItemStack(LastLantern.LANTERN.get());
                     if (flame == Flame.VIS) lantern.set(LastLantern.VIS, 100);
                     if (flame == Flame.BLOOD || flame == Flame.FUEL) {
-                        var fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(flame == Flame.BLOOD ? "neovitae:essentia_vitae_source" : "hephaestus:molten_blaze"));
+                        var fluid = BuiltInRegistries.FLUID.get(ResourceLocation.parse(flame == Flame.BLOOD ? "neovitae:essentia_vitae_source" : "hephaestus:molten_blaze"));
                         lantern.set(LastLantern.FLUID, SimpleFluidContent.copyOf(new FluidStack(fluid, 1000)));
                     }
                     lantern.set(LastLantern.FLAME, flame);
                     var player = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst();
                     player.setItemInHand(InteractionHand.MAIN_HAND, lantern);
-                    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(BuiltInRegistries.ITEM.getValue(Bloodforge.id("eldritch_key"))));
+                    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(BuiltInRegistries.ITEM.get(Bloodforge.id("eldritch_key"))));
                 });
                 look(mc, 120.5, GROUND + 1, 0.5, 0, 0);
             });
@@ -236,7 +237,7 @@ final class ClientShots {
             int seal = i;
             step(20, () -> server(mc, level -> {
                 var player = level.getServer().getPlayerList().getPlayers().getFirst();
-                SealGuiOpener.open(player, SealHandler.lookup(level, new SealPos(player.blockPosition().offset(seal * 2, -1, 2), Direction.UP)));
+                SealGuiOpener.open(player, SealHandler.getSealEntity(level, new SealPos(player.blockPosition().offset(seal * 2, -1, 2), Direction.UP)));
             }));
             step(2, () -> shot(mc, "seal_" + seal));
         }
@@ -250,7 +251,7 @@ final class ClientShots {
     private static boolean press(ContainerEventHandler parent) {
         for (var child : parent.children()) {
             if (child instanceof Button button && button.active) {
-                button.onPress(new KeyEvent(257, 0, 0));
+                button.onPress();
                 return true;
             }
             if (child instanceof ContainerEventHandler inner && press(inner)) return true;
@@ -282,12 +283,10 @@ final class ClientShots {
     }
 
     private static void shot(Minecraft mc, String name) {
-        Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> {
-            try (image) {
-                image.writeToFile(new File("shots", name + ".png"));
-            } catch (Exception e) {
-                LOG.error("[shots] " + name, e);
-            }
-        });
+        try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+            image.writeToFile(new File("shots", name + ".png"));
+        } catch (Exception e) {
+            LOG.error("[shots] " + name, e);
+        }
     }
 }

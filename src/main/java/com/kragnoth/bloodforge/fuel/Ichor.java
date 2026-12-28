@@ -26,11 +26,11 @@ public final class Ichor {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Bloodforge.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Bloodforge.MOD_ID);
 
-    private static final DeferredHolder<FluidType, FluidType> TYPE = TYPES.register("ichor", () -> new FluidType(FluidType.Properties.create().density(1100).viscosity(1500).lightLevel(6)));
+    public static final DeferredHolder<FluidType, FluidType> TYPE = TYPES.register("ichor", () -> new FluidType(FluidType.Properties.create().density(1100).viscosity(1500).lightLevel(6)));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> SOURCE = FLUIDS.register("ichor", () -> new BaseFlowingFluid.Source(properties()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING = FLUIDS.register("flowing_ichor", () -> new BaseFlowingFluid.Flowing(properties()));
     private static final DeferredBlock<LiquidBlock> BLOCK = BLOCKS.registerBlock("ichor_block", props -> new LiquidBlock(SOURCE.get(), props),
-            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).lightLevel(state -> 6));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).lightLevel(state -> 6));
     public static final DeferredItem<BucketItem> BUCKET = ITEMS.registerItem("ichor_bucket", props -> new BucketItem(SOURCE.get(), props.craftRemainder(Items.BUCKET).stacksTo(1)));
 
     private Ichor() {}
@@ -45,7 +45,7 @@ public final class Ichor {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey().identifier().equals(Bloodforge.id("bloodforge")) && Feature.ICHOR.on()) event.accept(BUCKET.get());
+            if (event.getTabKey().location().equals(Bloodforge.id("bloodforge")) && Feature.ICHOR.on()) event.accept(BUCKET.get());
         });
     }
 }

@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:pig",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 50,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 50
+  },
   "damage": 2
 }

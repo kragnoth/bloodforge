@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:piglin_brute",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 300,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 300
+  },
   "damage": 2
 }

@@ -6,12 +6,14 @@
   ],
   "name": "bloodforge.inlay.sanguine_thaumium",
   "group": "vitality",
-  "material": "#c:plates/sanguine_thaumium",
+  "material": {
+    "tag": "c:plates/sanguine_thaumium"
+  },
   "armor": {
     "modifiers": [
       {
         "name": "sanguine_thaumium_max_health",
-        "attribute": "minecraft:max_health",
+        "attribute": "minecraft:generic.max_health",
         "operation": "addition",
         "value": 1
       }

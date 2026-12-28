@@ -1,9 +1,9 @@
 package com.kragnoth.bloodforge.mixin.create;
 
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import com.kragnoth.bloodforge.fuel.BurnerBlaze;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,12 +33,12 @@ abstract class BlazeBurnerBlockEntityMixin implements BurnerBlaze.Burner {
     }
 
     @Inject(method = "write", at = @At("TAIL"))
-    private void bloodforge$write(ValueOutput tag, boolean clientPacket, CallbackInfo ci) {
+    private void bloodforge$write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
         bloodforge$tank().write(tag);
     }
 
     @Inject(method = "read", at = @At("TAIL"))
-    private void bloodforge$read(ValueInput tag, boolean clientPacket, CallbackInfo ci) {
+    private void bloodforge$read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
         bloodforge$tank().read(tag);
     }
 

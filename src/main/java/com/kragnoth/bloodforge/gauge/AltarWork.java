@@ -44,13 +44,13 @@ public record AltarWork(Kind kind, int tier, int blood) {
     }
 
     private static boolean isLinkedOrb(ItemStack stack) {
-        return !stack.getOrDefault(NVDataComponents.BINDING, Binding.EMPTY).isEmpty() && stack.typeHolder().getData(NVDataMaps.BLOOD_ORB_STATS) != null;
+        return !stack.getOrDefault(NVDataComponents.BINDING, Binding.EMPTY).isEmpty() && stack.getItemHolder().getData(NVDataMaps.BLOOD_ORB_STATS) != null;
     }
 
     /** The recipe the altar would use, or else the one that needs the lowest tier. */
     private static AraVitaeRecipe find(ServerLevel level, ItemStack stack, int tier) {
         AraVitaeRecipe lowest = null;
-        for (var holder : level.recipeAccess().recipeMap().byType(NVRecipes.ARA_VITAE_TYPE.get())) {
+        for (var holder : level.getRecipeManager().getAllRecipesFor(NVRecipes.ARA_VITAE_TYPE.get())) {
             AraVitaeRecipe recipe = holder.value();
             if (!recipe.getInput().test(stack)) continue;
             if (recipe.getMinTier() <= tier) return recipe;

@@ -18,12 +18,10 @@
     }
   ],
   "type": "hephaestus:casting_basin",
-  "cooling_time": 200,
-  "fluid": {
+  "result": "bloodforge:sanguine_thaumium_block",
+  "input": {
     "amount": 810,
     "id": "bloodforge:molten_sanguine_thaumium"
   },
-  "result": {
-    "id": "bloodforge:sanguine_thaumium_block"
-  }
+  "time": 200
 }

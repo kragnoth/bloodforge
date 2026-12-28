@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:iron_golem",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 400,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 400
+  },
   "damage": 2
 }

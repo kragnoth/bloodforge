@@ -21,12 +21,12 @@ abstract class SpoutBlockEntityMixin implements SpoutCasting.Spout {
 
     @Override
     public FluidStack bloodforge$fluid() {
-        return tank.getPrimaryTank().getFluid().copy();
+        return tank.getPrimaryHandler().getFluid().copy();
     }
 
     @Override
     public void bloodforge$setFluid(FluidStack fluid) {
-        tank.getCapability().setFluid(0, fluid);
+        tank.getPrimaryHandler().setFluid(fluid);
     }
 
     @Inject(method = {"onItemReceived", "whenItemHeld"}, at = @At("HEAD"), cancellable = true)

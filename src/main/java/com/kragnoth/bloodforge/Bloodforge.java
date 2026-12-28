@@ -1,7 +1,6 @@
 package com.kragnoth.bloodforge;
 
 import com.kragnoth.bloodforge.links.Garden;
-import com.kragnoth.bloodforge.links.BloodArbor;
 import com.kragnoth.bloodforge.links.Loams;
 import com.kragnoth.bloodforge.casting.Quenching;
 import com.kragnoth.bloodforge.casting.Slates;
@@ -22,7 +21,7 @@ import com.kragnoth.bloodforge.metal.Traits;
 import com.kragnoth.bloodforge.rite.Confession;
 import com.kragnoth.bloodforge.rite.EmptySuit;
 import com.kragnoth.bloodforge.wing.EldritchWing;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
@@ -79,9 +78,6 @@ public class Bloodforge {
         if (Feature.TAINTED_LOAM.available() || Feature.DEMON_LOAM.available()) {
             Loams.register(modBus);
         }
-        if (Feature.BLOOD_ARBOR.available()) {
-            BloodArbor.register(modBus);
-        }
         if (Feature.BLOOD_CROPS.available() || Feature.AURA_CROPS.available()) {
             Garden.register(modBus);
         }
@@ -99,7 +95,7 @@ public class Bloodforge {
         }
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 }

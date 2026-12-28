@@ -1,0 +1,6 @@
+{
+  "parent": "neoforge:item/bucket",
+  "apply_fluid_luminosity": false,
+  "fluid": "bloodforge:molten_sanguine_thaumium",
+  "loader": "neoforge:fluid_container"
+}

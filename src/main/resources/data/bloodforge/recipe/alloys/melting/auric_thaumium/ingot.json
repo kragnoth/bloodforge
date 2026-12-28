@@ -18,7 +18,9 @@
     "amount": 50,
     "id": "minecraft:lava"
   },
-  "ingredient": "#c:ingots/auric_thaumium",
+  "ingredient": {
+    "tag": "c:ingots/auric_thaumium"
+  },
   "result": {
     "amount": 90,
     "id": "bloodforge:molten_auric_thaumium"

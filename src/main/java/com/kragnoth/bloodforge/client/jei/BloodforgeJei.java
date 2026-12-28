@@ -4,24 +4,23 @@ import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.line.StepKind;
 import com.kragnoth.bloodforge.line.StepRecipe;
-import com.simibubi.create.foundation.recipe.CreateRecipeAccess;
 import com.titammods.compat.jei.TitamModsJEIPlugin;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.recipe.types.IRecipeHolderType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.gui.builder.IIngredientAcceptor;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.extensions.vanilla.smithing.ISmithingCategoryExtension;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import com.kragnoth.bloodforge.metal.PlatingRecipe;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.neoforged.fml.ModList;
 
 import java.util.List;
@@ -29,7 +28,7 @@ import java.util.List;
 @JeiPlugin
 public class BloodforgeJei implements IModPlugin {
     @Override
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return Bloodforge.id("jei");
     }
 
@@ -50,9 +49,7 @@ public class BloodforgeJei implements IModPlugin {
         info(registration, Feature.EMPTY_SUIT, "empty_suit", "neovitae:raw_crystal_shard", "neovitae:spiritus_ruina_shard", "neovitae:spiritus_nihilum_shard", "neovitae:spiritus_invictus_shard", "neovitae:spiritus_vindicta_shard");
         info(registration, Feature.TAINTED_LOAM, "tainted_loam", "bloodforge:tainted_loam");
         info(registration, Feature.DEMON_LOAM, "demon_loam", "bloodforge:demon_loam");
-        info(registration, Feature.BLOOD_ARBOR, "blood_arbor", "bloodforge:blood_arbor");
         info(registration, Feature.AURA_CROPS, "aura_petal", "bloodforge:aura_petal");
-        info(registration, Feature.RITUAL_GEARS, "ritual_gears", "lineshaft:glyph_ring", "neovitae:master_ritual_stone");
         info(registration, Feature.VOTIVE_INFUSION, "votive_infusion", "tarbound:votive_skull", "tarbound:votive_rack");
         info(registration, Feature.TOLLING_HOUR, "tolling_hour", "create:peculiar_bell", "neovitae:master_ritual_stone");
         info(registration, Feature.ELDRITCH_WING, "eldritch_wing", "bloodforge:eldritch_key");
@@ -72,43 +69,43 @@ public class BloodforgeJei implements IModPlugin {
     private static void info(IRecipeRegistration registration, Feature feature, String key, String... items) {
         if (!feature.on()) return;
         for (String id : items) {
-            BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).ifPresent(item -> registration.addIngredientInfo(item, Component.translatable("jei.bloodforge." + key)));
+            BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id)).ifPresent(item -> registration.addIngredientInfo(item, Component.translatable("jei.bloodforge." + key)));
         }
     }
 
     private static final class Plating implements ISmithingCategoryExtension<PlatingRecipe> {
         @Override
         public <T extends IIngredientAcceptor<T>> void setTemplate(PlatingRecipe recipe, T slot) {
-            recipe.templateIngredient().ifPresent(slot::add);
+            slot.addIngredients(recipe.template());
         }
 
         @Override
         public <T extends IIngredientAcceptor<T>> void setBase(PlatingRecipe recipe, T slot) {
-            slot.add(recipe.baseIngredient());
+            slot.addIngredients(recipe.base());
         }
 
         @Override
         public <T extends IIngredientAcceptor<T>> void setAddition(PlatingRecipe recipe, T slot) {
-            recipe.additionIngredient().ifPresent(slot::add);
+            slot.addIngredients(recipe.addition());
         }
 
         @Override
         public <T extends IIngredientAcceptor<T>> void setOutput(PlatingRecipe recipe, T slot) {
-            recipe.baseIngredient().items().forEach(suit -> slot.add(recipe.plated(new ItemStack(suit))));
+            for (ItemStack suit : recipe.base().getItems()) slot.addItemStack(recipe.plated(suit));
         }
     }
 
     private static final class Casting {
         static void stations(IRecipeCatalystRegistration registration) {
-            var spout = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("create", "spout"));
-            registration.addCraftingStation(TitamModsJEIPlugin.CASTING_TABLE_TYPE, spout);
-            registration.addCraftingStation(TitamModsJEIPlugin.CASTING_BASIN_TYPE, spout);
+            var spout = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "spout"));
+            registration.addRecipeCatalysts(TitamModsJEIPlugin.CASTING_TABLE_TYPE, spout);
+            registration.addRecipeCatalysts(TitamModsJEIPlugin.CASTING_BASIN_TYPE, spout);
         }
     }
 
     private static final class Steps {
-        private static IRecipeHolderType<StepRecipe> type(StepKind kind) {
-            return IRecipeHolderType.create(kind.getType());
+        private static RecipeType<RecipeHolder<StepRecipe>> type(StepKind kind) {
+            return RecipeType.createFromVanilla(kind.recipeType());
         }
 
         static void categories(IRecipeCategoryRegistration registration) {
@@ -121,14 +118,14 @@ public class BloodforgeJei implements IModPlugin {
         static void recipes(IRecipeRegistration registration) {
             for (StepKind kind : StepKind.values()) {
                 if (!kind.feature.on()) continue;
-                List<RecipeHolder<StepRecipe>> recipes = List.copyOf(CreateRecipeAccess.<SingleRecipeInput, StepRecipe>clientByType(kind.getType()));
+                List<RecipeHolder<StepRecipe>> recipes = Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(kind.recipeType());
                 registration.addRecipes(type(kind), recipes);
             }
         }
 
         static void stations(IRecipeCatalystRegistration registration) {
             for (StepKind kind : StepKind.values()) {
-                if (kind.feature.on()) registration.addCraftingStation(type(kind), StepCategory.station(kind));
+                if (kind.feature.on()) registration.addRecipeCatalysts(type(kind), StepCategory.station(kind));
             }
         }
     }

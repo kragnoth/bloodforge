@@ -1,12 +1,12 @@
 package com.kragnoth.bloodforge.golem;
 
 import com.kragnoth.bloodforge.config.Feature;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 
 /** Registers every seal whenever Thaumaturge is there, resting where the mod it works for is missing. */
 public final class Seals {
-    static final Identifier THAUMATURGE_TAB = Identifier.fromNamespaceAndPath("thaumaturge", "thaumaturge");
+    static final ResourceLocation THAUMATURGE_TAB = ResourceLocation.fromNamespaceAndPath("thaumaturge", "thaumaturge");
 
     private Seals() {}
 

@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:silverfish",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 30,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 30
+  },
   "damage": 2
 }

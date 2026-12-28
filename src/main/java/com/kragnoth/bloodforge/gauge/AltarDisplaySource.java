@@ -42,7 +42,7 @@ public abstract class AltarDisplaySource extends PercentOrProgressBarDisplaySour
     protected abstract float level(AraVitaeTile altar, ServerLevel level);
 
     protected String format(DisplayLinkContext context) {
-        return formats.get(Math.clamp(context.sourceConfig().getIntOr("Mode", 0), 0, formats.size() - 1));
+        return formats.get(Math.clamp(context.sourceConfig().getInt("Mode"), 0, formats.size() - 1));
     }
 
     // Switched off, the sources stay registered but blank: a link drops a source that's gone, and its settings with it.

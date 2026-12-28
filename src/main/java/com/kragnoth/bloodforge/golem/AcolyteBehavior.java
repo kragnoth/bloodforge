@@ -106,7 +106,7 @@ final class AcolyteBehavior extends ErrandBehavior {
     private @Nullable Offering offering(ServerLevel level, AraVitaeTile altar, List<Order> orders) {
         Map<Item, Long> stock = new HashMap<>();
         for (Order order : orders) stock.computeIfAbsent(order.result, item -> stocked(level, item));
-        var recipes = level.recipeAccess().recipeMap().byType(NVRecipes.ARA_VITAE_TYPE.get());
+        var recipes = level.getRecipeManager().getAllRecipesFor(NVRecipes.ARA_VITAE_TYPE.get());
         return orders.stream()
                 .filter(order -> order.limit == 0 || stock.get(order.result) < order.limit)
                 .sorted(Comparator.comparingLong(order -> stock.get(order.result)))
@@ -145,7 +145,7 @@ final class AcolyteBehavior extends ErrandBehavior {
     }
 
     private static @Nullable AraVitaeRecipe recipe(ServerLevel level, AraVitaeTile altar, ItemStack stack) {
-        return level.recipeAccess().getRecipeFor(NVRecipes.ARA_VITAE_TYPE.get(), new AraVitaeInput(stack, altar.getTier()), level)
+        return level.getRecipeManager().getRecipeFor(NVRecipes.ARA_VITAE_TYPE.get(), new AraVitaeInput(stack, altar.getTier()), level)
                 .map(RecipeHolder::value).orElse(null);
     }
 

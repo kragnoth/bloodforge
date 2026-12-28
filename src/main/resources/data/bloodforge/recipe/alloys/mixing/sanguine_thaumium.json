@@ -24,15 +24,21 @@
   "type": "create:mixing",
   "heat_requirement": "superheated",
   "ingredients": [
-    "#c:ingots/thaumium",
-    "#c:ingots/thaumium",
     {
-      "ingredient": "neovitae:essentia_vitae_source",
-      "amount": 1000
+      "tag": "c:ingots/thaumium"
     },
     {
-      "ingredient": "hephaestus:molten_amethyst",
-      "amount": 90
+      "tag": "c:ingots/thaumium"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "neovitae:essentia_vitae_source"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 90,
+      "fluid": "hephaestus:molten_amethyst"
     }
   ],
   "results": [

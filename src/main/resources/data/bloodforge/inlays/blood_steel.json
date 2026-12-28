@@ -5,12 +5,14 @@
   ],
   "name": "bloodforge.inlay.blood_steel",
   "group": "edge",
-  "material": "#c:plates/blood_steel",
+  "material": {
+    "tag": "c:plates/blood_steel"
+  },
   "tool": {
     "modifiers": [
       {
         "name": "blood_steel_attack_damage",
-        "attribute": "minecraft:attack_damage",
+        "attribute": "minecraft:generic.attack_damage",
         "operation": "multiply_total",
         "value": 0.08
       }

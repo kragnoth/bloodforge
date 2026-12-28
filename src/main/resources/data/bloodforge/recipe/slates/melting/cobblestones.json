@@ -6,7 +6,9 @@
     }
   ],
   "type": "hephaestus:melting",
-  "ingredient": "#c:cobblestones",
+  "ingredient": {
+    "tag": "c:cobblestones"
+  },
   "fuel": {
     "id": "minecraft:lava",
     "amount": 50

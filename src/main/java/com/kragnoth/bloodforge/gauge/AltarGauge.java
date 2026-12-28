@@ -13,7 +13,7 @@ public final class AltarGauge {
     private AltarGauge() {}
 
     public static void tooltip(AraVitaeTile altar, AltarWork work, List<Component> tooltip) {
-        CreateLang.builder().add(altar.getBlockState().getBlock().getName()).forGoggles(tooltip);
+        tooltip.add(Component.literal("    ").append(altar.getBlockState().getBlock().getName()));
         line(tooltip, ChatFormatting.GRAY, "tier", Component.literal(String.valueOf(altar.getTier())).withStyle(ChatFormatting.GOLD));
         line(tooltip, ChatFormatting.GRAY, "blood", number(altar.getMainTank()).withStyle(ChatFormatting.GOLD),
                 number(altar.getMainCapacity()).withStyle(ChatFormatting.DARK_GRAY));
@@ -35,6 +35,6 @@ public final class AltarGauge {
     }
 
     private static void line(List<Component> tooltip, ChatFormatting style, String key, Object... args) {
-        CreateLang.builder().add(Component.translatable("bloodforge.altar_gauge." + key, args)).style(style).forGoggles(tooltip, 1);
+        tooltip.add(Component.literal("     ").append(Component.translatable("bloodforge.altar_gauge." + key, args).withStyle(style)));
     }
 }

@@ -11,8 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -26,9 +25,8 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 import java.util.Map;
 import java.util.UUID;
@@ -45,24 +43,20 @@ final class LanternTests {
     }
 
     private static void check(GameTestHelper h, boolean ok, String message) {
-        h.assertTrue(ok, Component.literal(message));
+        h.assertTrue(ok, message);
     }
 
     private static ServerPlayer bearer(GameTestHelper h) {
         ServerPlayer player = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "bearer"));
         h.getLevel().addNewPlayer(player);
-        player.snapTo(h.absoluteVec(new Vec3(5.5, 1, 5.5)));
+        player.moveTo(h.absoluteVec(new Vec3(5.5, 1, 5.5)));
         player.setItemInHand(InteractionHand.MAIN_HAND, LastLantern.LANTERN.toStack());
         return player;
     }
 
     private static int pour(ServerPlayer player, String fluid, int amount) {
-        var tank = ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND).getCapability(Capabilities.Fluid.ITEM);
-        try (Transaction tx = Transaction.openRoot()) {
-            int filled = tank.insert(FluidResource.of(BuiltInRegistries.FLUID.getValue(Identifier.parse(fluid))), amount, tx);
-            tx.commit();
-            return filled;
-        }
+        var tank = player.getMainHandItem().getCapability(Capabilities.FluidHandler.ITEM);
+        return tank.fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(fluid)), amount), FluidAction.EXECUTE);
     }
 
     private static void fillsAndBurns(GameTestHelper h) {
@@ -102,7 +96,7 @@ final class LanternTests {
         player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
 
         BlockPos burner = new BlockPos(3, 1, 3);
-        var block = BuiltInRegistries.BLOCK.getValue(Identifier.parse("create:blaze_burner")).defaultBlockState();
+        var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:blaze_burner")).defaultBlockState();
         h.setBlock(burner, block.setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.KINDLED));
         BlockPos at = h.absolutePos(burner);
         CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, at, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
@@ -117,8 +111,8 @@ final class LanternTests {
         ItemStack stack = player.getMainHandItem();
         stack.set(LastLantern.BURNT_OUT, Flame.BLOOD);
         BlockPos at = new BlockPos(3, 1, 3);
-        h.setBlock(at, BuiltInRegistries.BLOCK.getValue(Identifier.parse("neovitae:ara_vitae")));
-        var altar = h.getBlockEntity(at, AraVitaeTile.class);
+        h.setBlock(at, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("neovitae:ara_vitae")));
+        var altar = h.<AraVitaeTile>getBlockEntity(at);
         BlockPos pos = h.absolutePos(at);
         var click = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
         CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, click);
@@ -133,7 +127,7 @@ final class LanternTests {
 
     private static void recipe(GameTestHelper h) {
         var recipes = h.getLevel().getServer().getRecipeManager().getRecipes();
-        long found = recipes.stream().filter(r -> r.id().identifier().getPath().startsWith("last_lantern/")).count();
+        long found = recipes.stream().filter(r -> r.id().getPath().startsWith("last_lantern/")).count();
         check(h, found == 2, "recipes loaded: " + found);
         h.succeed();
     }

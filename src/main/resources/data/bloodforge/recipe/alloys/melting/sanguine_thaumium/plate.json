@@ -22,7 +22,9 @@
     "amount": 50,
     "id": "minecraft:lava"
   },
-  "ingredient": "#c:plates/sanguine_thaumium",
+  "ingredient": {
+    "tag": "c:plates/sanguine_thaumium"
+  },
   "result": {
     "amount": 90,
     "id": "bloodforge:molten_sanguine_thaumium"

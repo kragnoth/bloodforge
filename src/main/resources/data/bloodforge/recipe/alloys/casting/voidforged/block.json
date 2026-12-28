@@ -18,12 +18,10 @@
     }
   ],
   "type": "hephaestus:casting_basin",
-  "cooling_time": 200,
-  "fluid": {
+  "result": "bloodforge:voidforged_block",
+  "input": {
     "amount": 810,
     "id": "bloodforge:molten_voidforged"
   },
-  "result": {
-    "id": "bloodforge:voidforged_block"
-  }
+  "time": 200
 }

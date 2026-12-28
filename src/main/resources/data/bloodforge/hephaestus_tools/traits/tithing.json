@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "max_level": 3,
+  "effects": [
+    {
+      "type": "bloodforge:tithe",
+      "per_damage": [
+        4.0,
+        6.0,
+        8.0
+      ]
+    }
+  ]
+}

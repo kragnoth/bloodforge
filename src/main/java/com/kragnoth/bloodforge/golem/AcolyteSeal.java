@@ -22,7 +22,7 @@ final class AcolyteSeal {
         items.register(modBus);
         seals.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey().identifier().equals(Seals.THAUMATURGE_TAB) && Feature.ACOLYTE_SEAL.on()) event.accept(placer.get());
+            if (event.getTabKey().location().equals(Seals.THAUMATURGE_TAB) && Feature.ACOLYTE_SEAL.on()) event.accept(placer.get());
         });
     }
 }

@@ -15,12 +15,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.zombie.Husk;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
@@ -159,8 +158,8 @@ public abstract class Duel {
     }
 
     protected Mob empty(ServerPlayer player, Component name, ItemStack[] armour, ItemStack weapon, double health, double damage) {
-        Husk body = EntityType.HUSK.create(level, EntitySpawnReason.TRIGGERED);
-        body.snapTo(circle.getX() + 0.5, circle.getY(), circle.getZ() + 0.5, player.getYRot() + 180, 0);
+        Husk body = EntityType.HUSK.create(level);
+        body.moveTo(circle.getX() + 0.5, circle.getY(), circle.getZ() + 0.5, player.getYRot() + 180, 0);
         body.getPersistentData().putBoolean(FOE, true);
         body.setBaby(false);
         body.setCanPickUpLoot(false);

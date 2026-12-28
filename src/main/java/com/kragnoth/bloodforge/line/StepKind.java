@@ -3,9 +3,14 @@ package com.kragnoth.bloodforge.line;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
-import net.minecraft.resources.Identifier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
@@ -17,20 +22,20 @@ public enum StepKind implements IRecipeTypeInfo {
     HELLFIRE_GATE(Feature.HELLFIRE_GATE, "neovitae:hellfire_forge"),
     PEDESTAL(Feature.PEDESTAL_STATION, "thaumaturge:pedestal_arcane");
 
-    static final Identifier BLOOD = Identifier.fromNamespaceAndPath("neovitae", "blood");
+    static final ResourceLocation BLOOD = ResourceLocation.fromNamespaceAndPath("neovitae", "blood");
     private static final Set<String> SPIRITUS = Set.of("raw", "ruina", "nihilum", "invictus", "vindicta");
 
     public final Feature feature;
     /** The item JEI shows for this step. */
-    public final Identifier station;
+    public final ResourceLocation station;
     private final RecipeType<StepRecipe> type;
     private final RecipeSerializer<StepRecipe> serializer;
 
     StepKind(Feature feature, String station) {
         this.feature = feature;
-        this.station = Identifier.parse(station);
+        this.station = ResourceLocation.parse(station);
         this.type = RecipeType.simple(getId());
-        this.serializer = new RecipeSerializer<>(ProcessingRecipe.<StepParams, StepRecipe>codec(params -> new StepRecipe(this, params), StepParams.CODEC).validate(this::check),
+        this.serializer = new Serializer(ProcessingRecipe.<StepParams, StepRecipe>codec(params -> new StepRecipe(this, params), StepParams.CODEC).validate(this::check),
                 ProcessingRecipe.<StepParams, StepRecipe>streamCodec(params -> new StepRecipe(this, params), StepParams.STREAM_CODEC));
     }
 
@@ -49,17 +54,25 @@ public enum StepKind implements IRecipeTypeInfo {
     }
 
     @Override
-    public Identifier getId() {
+    public ResourceLocation getId() {
         return Bloodforge.id(name().toLowerCase(Locale.ROOT));
     }
 
-    @Override
-    public RecipeSerializer<StepRecipe> getSerializer() {
-        return serializer;
+    public RecipeType<StepRecipe> recipeType() {
+        return type;
     }
 
     @Override
-    public RecipeType<StepRecipe> getType() {
-        return type;
+    @SuppressWarnings("unchecked")
+    public <T extends RecipeSerializer<?>> T getSerializer() {
+        return (T) serializer;
     }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <I extends RecipeInput, R extends Recipe<I>> RecipeType<R> getType() {
+        return (RecipeType<R>) (RecipeType<?>) type;
+    }
+
+    private record Serializer(MapCodec<StepRecipe> codec, StreamCodec<RegistryFriendlyByteBuf, StepRecipe> streamCodec) implements RecipeSerializer<StepRecipe> {}
 }

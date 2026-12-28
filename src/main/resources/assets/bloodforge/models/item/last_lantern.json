@@ -1,0 +1,29 @@
+{
+  "parent": "bloodforge:item/last_lantern_none",
+  "overrides": [
+    {
+      "predicate": {
+        "bloodforge:lantern_flame": 0.25
+      },
+      "model": "bloodforge:item/last_lantern_blood"
+    },
+    {
+      "predicate": {
+        "bloodforge:lantern_flame": 0.5
+      },
+      "model": "bloodforge:item/last_lantern_vis"
+    },
+    {
+      "predicate": {
+        "bloodforge:lantern_flame": 0.75
+      },
+      "model": "bloodforge:item/last_lantern_fuel"
+    },
+    {
+      "predicate": {
+        "bloodforge:lantern_flame": 1.0
+      },
+      "model": "bloodforge:item/last_lantern_out"
+    }
+  ]
+}

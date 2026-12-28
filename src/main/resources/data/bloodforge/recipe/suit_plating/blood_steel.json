@@ -18,8 +18,14 @@
     }
   ],
   "type": "bloodforge:suit_plating",
-  "template": "hephaestus:plate_cast",
-  "base": "#bloodforge:platable_suits",
-  "addition": "#c:plates/blood_steel",
+  "template": {
+    "item": "hephaestus:plate_cast"
+  },
+  "base": {
+    "tag": "bloodforge:platable_suits"
+  },
+  "addition": {
+    "tag": "c:plates/blood_steel"
+  },
   "alloy": "blood_steel"
 }

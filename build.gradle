@@ -7,7 +7,7 @@ version = "${minecraft_version}-${mod_version}"
 group = 'com.kragnoth.bloodforge'
 base { archivesName = mod_id }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories { mavenCentral() }
 
@@ -34,7 +34,7 @@ neoForge {
             sourceSet = sourceSets.gametest
             gameDirectory = project.file('run/' + (project.findProperty('pack') ?: 'tests'))
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            programArguments.addAll '--tests', project.findProperty('only') ?: 'bloodforge:*'
+            systemProperty 'bloodforge.tests.only', project.findProperty('only') ?: '*'
             jvmArgument "-Xmx${project.findProperty('memory') ?: '3G'}"
         }
         // tools/client_shots.sh: a hidden, silent client that photographs everything. Mods go in run/client/mods.
@@ -51,6 +51,8 @@ neoForge {
 }
 
 dependencies {
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+    gametestCompileOnly 'org.jspecify:jspecify:1.0.0'
     compileOnly fileTree(dir: 'libs', include: '*.jar')
     gametestCompileOnly fileTree(dir: 'libs', include: '*.jar')
 }

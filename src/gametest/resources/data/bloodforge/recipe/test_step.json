@@ -1,6 +1,6 @@
 {
   "type": "bloodforge:chalk_circle",
-  "ingredients": ["minecraft:gold_ingot"],
+  "ingredients": [{"item": "minecraft:gold_ingot"}],
   "results": [{"id": "minecraft:emerald"}],
   "price": {"neovitae:blood": 100}
 }

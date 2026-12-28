@@ -20,7 +20,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:nuggets/primordial"
+    "#": {
+      "tag": "c:nuggets/primordial"
+    }
   },
   "pattern": [
     "###",

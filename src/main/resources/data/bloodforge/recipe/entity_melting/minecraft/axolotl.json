@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:axolotl",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 60,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 60
+  },
   "damage": 2
 }

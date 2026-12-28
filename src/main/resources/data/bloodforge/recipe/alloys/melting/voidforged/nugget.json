@@ -22,7 +22,9 @@
     "amount": 50,
     "id": "hephaestus:molten_blaze"
   },
-  "ingredient": "#c:nuggets/voidforged",
+  "ingredient": {
+    "tag": "c:nuggets/voidforged"
+  },
   "result": {
     "amount": 10,
     "id": "bloodforge:molten_voidforged"

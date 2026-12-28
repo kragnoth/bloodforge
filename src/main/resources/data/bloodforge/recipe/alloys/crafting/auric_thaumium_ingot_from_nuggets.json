@@ -16,7 +16,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:nuggets/auric_thaumium"
+    "#": {
+      "tag": "c:nuggets/auric_thaumium"
+    }
   },
   "pattern": [
     "###",

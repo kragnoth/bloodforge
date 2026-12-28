@@ -19,7 +19,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "thaumaturge:brainy_zombie",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 120,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 120
+  },
   "damage": 2
 }

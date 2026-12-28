@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:guardian",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 200,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 200
+  },
   "damage": 2
 }

@@ -15,7 +15,9 @@
   ],
   "type": "hephaestus:entity_melting",
   "entity": "minecraft:tadpole",
-  "result_id": "neovitae:essentia_vitae_source",
-  "result_amount": 10,
+  "result": {
+    "id": "neovitae:essentia_vitae_source",
+    "amount": 10
+  },
   "damage": 2
 }

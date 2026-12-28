@@ -17,8 +17,7 @@ import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -43,12 +42,12 @@ final class LineTests {
     }
 
     private static Block block(String id) {
-        return BuiltInRegistries.BLOCK.getValue(Identifier.parse(id));
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
     }
 
     private static DepotBlockEntity depot(GameTestHelper h, BlockPos at, Item item) {
         h.setBlock(at, block("create:depot"));
-        var depot = h.getBlockEntity(at, DepotBlockEntity.class);
+        var depot = h.<DepotBlockEntity>getBlockEntity(at);
         depot.setHeldItem(new ItemStack(item));
         return depot;
     }
@@ -57,12 +56,12 @@ final class LineTests {
         UUID owner = UUID.randomUUID();
         AnimaHelper.getAnima(owner).add(AnimaTicket.create(blood), 1_000_000);
         h.setBlock(depot.above(), block("neovitae:alchemy_array"));
-        h.getBlockEntity(depot.above(), AlchemyArrayBlockEntity.class).setOwnerBinding(new Binding(owner, "tester"));
+        h.<AlchemyArrayBlockEntity>getBlockEntity(depot.above()).setOwnerBinding(new Binding(owner, "tester"));
         return owner;
     }
 
     private static void check(GameTestHelper h, boolean ok, String message) {
-        h.assertTrue(ok, Component.literal(message));
+        h.assertTrue(ok, message);
     }
 
     private static void everyStep(GameTestHelper h) {
@@ -71,8 +70,8 @@ final class LineTests {
         UUID owner = circle(h, DEPOT, 1500);
 
         h.setBlock(second.above(2), block("neovitae:hellfire_forge"));
-        var forge = h.getBlockEntity(second.above(2), HellfireForgeBlockEntity.class);
-        ItemStack gem = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("neovitae:spiritus_gem_petty")));
+        var forge = h.<HellfireForgeBlockEntity>getBlockEntity(second.above(2));
+        ItemStack gem = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("neovitae:spiritus_gem_petty")));
         SpiritusHelper.fillSpiritus(gem, SpiritusType.RAW, 50, true);
         double filled = SpiritusHelper.getSpiritus(gem, SpiritusType.RAW);
         forge.inv.setStackInSlot(HellfireForgeBlockEntity.GEM_SLOT, gem);
@@ -84,7 +83,7 @@ final class LineTests {
         for (String name : new String[]{"lux", "tenebrae"}) {
             BlockPos at = third.offset(x++, 2, 2);
             h.setBlock(at, block("thaumaturge:jar_normal"));
-            var aspect = Aspects.resolve(h.getLevel(), ResourceKey.create(IAspect.REGISTRY_KEY, Identifier.fromNamespaceAndPath("thaumaturge", name)));
+            var aspect = Aspects.resolve(h.getLevel(), ResourceKey.create(IAspect.REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath("thaumaturge", name)));
             int left = h.getLevel().getCapability(AspectCapabilities.CONTAINER, h.absolutePos(at), null).fill(aspect, 10);
             check(h, left == 0, "jar didn't take " + name);
         }
@@ -115,7 +114,7 @@ final class LineTests {
         h.setBlock(DEPOT.north(), block("thaumaturge:pedestal_arcane"));
         BlockPos at = DEPOT.offset(2, 0, 2);
         h.setBlock(at, block("thaumaturge:jar_normal"));
-        var lux = Essentia.aspect(h.getLevel(), Identifier.fromNamespaceAndPath("thaumaturge", "lux"));
+        var lux = Essentia.aspect(h.getLevel(), ResourceLocation.fromNamespaceAndPath("thaumaturge", "lux"));
         var jar = h.getLevel().getCapability(AspectCapabilities.CONTAINER, h.absolutePos(at), null);
         jar.fill(lux, 3);
         h.runAfterDelay(90, () -> {

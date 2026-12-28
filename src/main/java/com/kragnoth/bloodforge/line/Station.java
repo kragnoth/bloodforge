@@ -5,7 +5,6 @@ import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackH
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
-import com.simibubi.create.foundation.recipe.CreateRecipeAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -50,10 +49,10 @@ abstract class Station {
     protected abstract void working(ServerLevel level);
 
     @Nullable StepRecipe recipe(ItemStack stack) {
-        var assembly = SequencedAssemblyRecipe.getRecipe(level, stack, kind.getType(), StepRecipe.class);
-        if (assembly.isPresent()) return assembly.get();
+        var assembly = SequencedAssemblyRecipe.getRecipe(level, stack, kind.recipeType(), StepRecipe.class);
+        if (assembly.isPresent()) return assembly.get().value();
         SingleRecipeInput input = new SingleRecipeInput(stack);
-        for (var holder : CreateRecipeAccess.<SingleRecipeInput, StepRecipe>byType(level, kind.getType())) {
+        for (var holder : level.getRecipeManager().getAllRecipesFor(kind.recipeType())) {
             if (holder.value().matches(input, level)) return holder.value();
         }
         return null;

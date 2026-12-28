@@ -11,8 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.ProblemReporter;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.storage.TagValueInput;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,20 +38,20 @@ final class AltarGaugeTests {
     }
 
     private static Block block(String id) {
-        return BuiltInRegistries.BLOCK.getValue(Identifier.parse(id));
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
     }
 
     private static Item item(String id) {
-        return BuiltInRegistries.ITEM.getValue(Identifier.parse(id));
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
     }
 
     private static void check(GameTestHelper h, boolean ok, String message) {
-        h.assertTrue(ok, Component.literal(message));
+        h.assertTrue(ok, message);
     }
 
     private static AraVitaeTile altar(GameTestHelper h, int blood, Item item) {
         h.setBlock(ALTAR, block("neovitae:ara_vitae"));
-        var altar = h.getBlockEntity(ALTAR, AraVitaeTile.class);
+        var altar = h.<AraVitaeTile>getBlockEntity(ALTAR);
         // The first look at the structure settles the altar's modifiers.
         for (int i = 0; i < 100; i++) AraVitaeTile.tick(h.getLevel(), altar.getBlockPos(), altar.getBlockState(), altar);
         altar.addSacrificeEV(blood, true);
@@ -65,7 +63,7 @@ final class AltarGaugeTests {
     private static String goggles(GameTestHelper h, AraVitaeTile altar) {
         var registries = h.getLevel().registryAccess();
         var seen = new AraVitaeTile(altar.getBlockPos(), altar.getBlockState());
-        seen.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, altar.getUpdateTag(registries)));
+        seen.loadWithComponents(altar.getUpdateTag(registries), registries);
         List<Component> lines = new ArrayList<>();
         boolean shown = ((IHaveGoggleInformation) seen).addToGoggleTooltip(lines, false);
         check(h, shown != lines.isEmpty(), "shown: " + shown + " with " + lines.size() + " lines");
@@ -138,17 +136,17 @@ final class AltarGaugeTests {
     private static DisplayLinkBlockEntity link(GameTestHelper h, BlockPos sign) {
         h.setBlock(sign, Blocks.OAK_SIGN);
         h.setBlock(ALTAR.above(), block("create:display_link").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
-        var link = h.getBlockEntity(ALTAR.above(), DisplayLinkBlockEntity.class);
+        var link = h.<DisplayLinkBlockEntity>getBlockEntity(ALTAR.above());
         link.target(h.absolutePos(sign));
         return link;
     }
 
     private static String shown(GameTestHelper h, DisplayLinkBlockEntity link, BlockPos sign, String source, int mode) {
-        link.activeSource = DisplaySource.get(Identifier.fromNamespaceAndPath("bloodforge", source));
+        link.activeSource = DisplaySource.get(ResourceLocation.fromNamespaceAndPath("bloodforge", source));
         link.getSourceConfig().putInt("Mode", mode);
         link.updateGatheredData();
         check(h, link.activeSource != null, source + " was dropped");
-        return h.getBlockEntity(sign, SignBlockEntity.class).getFrontText().getMessage(0, false).getString();
+        return h.<SignBlockEntity>getBlockEntity(sign).getFrontText().getMessage(0, false).getString();
     }
 
     private static void displays(GameTestHelper h) {

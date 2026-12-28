@@ -1,11 +1,10 @@
 package com.kragnoth.bloodforge.fuel;
 
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import com.kragnoth.bloodforge.config.Feature;
 import com.simibubi.create.AllBlockEntityTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.EventPriority;
@@ -13,10 +12,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** Lets Blaze Burners take molten blaze. Newer Creates burn fluids themselves and only need the data map; older ones get a tank here. */
+/** Lets Blaze Burners take molten blaze. */
 public final class BurnerBlaze {
     /** Heats as long as one Blaze Cake. */
     private static final int DOSE = 500;
@@ -32,45 +30,39 @@ public final class BurnerBlaze {
 
     public static void register(IEventBus modBus) {
         modBus.addListener(EventPriority.LOWEST, (RegisterCapabilitiesEvent event) ->
-            event.registerBlockEntity(Capabilities.Fluid.BLOCK, AllBlockEntityTypes.HEATER.get(), (burner, side) -> Feature.BURNER_BLAZE.on() ? ((Burner) burner).bloodforge$tank() : null));
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AllBlockEntityTypes.HEATER.get(), (burner, side) -> Feature.BURNER_BLAZE.on() ? ((Burner) burner).bloodforge$tank() : null));
     }
 
-    public static final class Tank extends FluidStacksResourceHandler {
+    public static final class Tank extends FluidTank {
         private final BlockEntity burner;
 
         public Tank(BlockEntity burner) {
-            super(1, 2 * DOSE);
+            super(2 * DOSE, fluid -> BuiltInRegistries.FLUID.getKey(fluid.getFluid()).equals(blaze()));
             this.burner = burner;
         }
 
-        private static Identifier blaze() {
-            return Identifier.fromNamespaceAndPath("hephaestus", "molten_blaze");
+        private static ResourceLocation blaze() {
+            return ResourceLocation.fromNamespaceAndPath("hephaestus", "molten_blaze");
         }
 
         @Override
-        public boolean isValid(int index, FluidResource fluid) {
-            return BuiltInRegistries.FLUID.getKey(fluid.getFluid()).equals(blaze());
-        }
-
-        @Override
-        protected void onContentsChanged(int index, FluidStack before) {
+        protected void onContentsChanged() {
             burner.setChanged();
         }
 
-        public void write(ValueOutput tag) {
-            if (getAmountAsInt(0) > 0) tag.putInt(KEPT, getAmountAsInt(0));
+        public void write(CompoundTag tag) {
+            if (getFluidAmount() > 0) tag.putInt(KEPT, getFluidAmount());
         }
 
-        public void read(ValueInput tag) {
-            int kept = tag.getIntOr(KEPT, 0);
-            stacks.set(0, kept > 0 ? new FluidStack(BuiltInRegistries.FLUID.getValue(blaze()), kept) : FluidStack.EMPTY);
+        public void read(CompoundTag tag) {
+            int kept = tag.getInt(KEPT);
+            fluid = kept > 0 ? new FluidStack(BuiltInRegistries.FLUID.get(blaze()), kept) : FluidStack.EMPTY;
         }
 
         public void burn() {
-            int held = getAmountAsInt(0);
-            if (held < DOSE || !Feature.BURNER_BLAZE.on()) return;
-            var cake = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("create", "blaze_cake")));
-            if (((Burner) burner).bloodforge$burn(cake)) set(0, getResource(0), held - DOSE);
+            if (getFluidAmount() < DOSE || !Feature.BURNER_BLAZE.on()) return;
+            var cake = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "blaze_cake")));
+            if (((Burner) burner).bloodforge$burn(cake)) drain(DOSE, FluidAction.EXECUTE);
         }
     }
 }

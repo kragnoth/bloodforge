@@ -22,15 +22,15 @@
     }
   ],
   "type": "hephaestus:casting_table",
-  "cast": "hephaestus_tools:large_blade_cast",
+  "cast": {
+    "item": "hephaestus_tools:large_blade_cast"
+  },
   "cast_consumed": false,
   "cooling_time": 240,
   "fluid": {
     "amount": 720,
     "id": "bloodforge:molten_primordial"
   },
-  "result": {
-    "count": 1,
-    "id": "hephaestus_tools:large_blade"
-  }
+  "result": "hephaestus_tools:large_blade",
+  "count": 1
 }

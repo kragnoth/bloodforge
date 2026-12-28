@@ -23,11 +23,16 @@
   ],
   "type": "create:mixing",
   "ingredients": [
-    "minecraft:bone_meal",
-    "minecraft:bone_meal",
     {
-      "ingredient": "neovitae:essentia_vitae_source",
-      "amount": 100
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "neovitae:essentia_vitae_source"
     }
   ],
   "results": [

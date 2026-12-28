@@ -23,9 +23,15 @@
   ],
   "type": "create:compacting",
   "ingredients": [
-    "creative_arsenal:heavy_round",
-    "creative_arsenal:heavy_round",
-    "#c:nuggets/sanguine_thaumium"
+    {
+      "item": "creativeengineering:heavy_round"
+    },
+    {
+      "item": "creativeengineering:heavy_round"
+    },
+    {
+      "tag": "c:nuggets/sanguine_thaumium"
+    }
   ],
   "results": [
     {

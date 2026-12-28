@@ -9,7 +9,7 @@ import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackH
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.logistics.depot.DepotBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.titammods.common.recipe.HephaestusRecipeCache;
+import com.titammods.recipe.HephaestusRecipeCache;
 import com.titammods.setup.ModBlockEntities;
 import com.titammods.setup.ModRecipes.CastingTableRecipe;
 import net.minecraft.core.BlockPos;
@@ -22,8 +22,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -46,13 +45,8 @@ public final class SpoutCasting {
             if (blood > 0) return blood;
         }
         if (!Feature.SPOUT_CASTING.on()) return 0;
-        var mould = level.getCapability(Capabilities.Fluid.BLOCK, pos, Direction.UP);
-        if (mould == null) return 0;
-        try (Transaction tx = Transaction.openRoot()) {
-            int filled = mould.insert(FluidResource.of(fluid), fluid.getAmount(), tx);
-            if (!simulate) tx.commit();
-            return filled;
-        }
+        var mould = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP);
+        return mould == null ? 0 : mould.fill(fluid.copy(), simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE);
     }
 
     public interface Spout {
@@ -64,7 +58,7 @@ public final class SpoutCasting {
     /** Only moulds that aren't used up; metal casts away the rest at a casting table. */
     private static @Nullable CastingTableRecipe recipe(Level level, ItemStack mould, FluidStack fluid) {
         CastingTableRecipe recipe = HephaestusRecipeCache.table(level, mould, fluid.getFluid());
-        return recipe != null && recipe.cast().isPresent() && !recipe.castConsumed() ? recipe : null;
+        return recipe != null && !recipe.cast().isEmpty() && !recipe.castConsumed() ? recipe : null;
     }
 
     /** Null leaves the item to the spout's own recipes. */
@@ -77,7 +71,7 @@ public final class SpoutCasting {
         CastingTableRecipe recipe = fluid.isEmpty() ? null : recipe(level, item.stack, fluid);
         if (recipe == null) return null;
         // The mould never runs out, so the last cast has to be taken away first.
-        if (!depot.isOutputEmpty() || recipe.fluidAmount() > fluid.getAmount()) return ProcessingResult.HOLD;
+        if (!depot.isOutputEmpty() || recipe.fluid().getAmount() > fluid.getAmount()) return ProcessingResult.HOLD;
         if (spout.processingTicks == -1) {
             spout.processingTicks = SpoutBlockEntity.FILLING_TIME;
             spout.notifyUpdate();
@@ -88,7 +82,7 @@ public final class SpoutCasting {
         cast.stack = recipe.result().copy();
         cast.clearFanProcessingData();
         handler.handleProcessingOnItem(item, TransportedResult.convertToAndLeaveHeld(List.of(cast), item.copy()));
-        fluid.shrink(recipe.fluidAmount());
+        fluid.shrink(recipe.fluid().getAmount());
         ((Spout) spout).bloodforge$setFluid(fluid);
         spout.sendSplash = true;
         spout.notifyUpdate();

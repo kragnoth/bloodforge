@@ -22,7 +22,9 @@
     "amount": 50,
     "id": "hephaestus:molten_blaze"
   },
-  "ingredient": "#c:storage_blocks/primordial",
+  "ingredient": {
+    "tag": "c:storage_blocks/primordial"
+  },
   "result": {
     "amount": 810,
     "id": "bloodforge:molten_primordial"

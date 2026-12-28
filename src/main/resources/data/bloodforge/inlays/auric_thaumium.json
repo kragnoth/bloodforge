@@ -5,12 +5,14 @@
   ],
   "name": "bloodforge.inlay.auric_thaumium",
   "group": "gilt",
-  "material": "#c:plates/auric_thaumium",
+  "material": {
+    "tag": "c:plates/auric_thaumium"
+  },
   "bauble": {
     "modifiers": [
       {
         "name": "auric_thaumium_luck",
-        "attribute": "minecraft:luck",
+        "attribute": "minecraft:generic.luck",
         "operation": "addition",
         "value": 0.5
       }

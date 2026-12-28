@@ -13,7 +13,7 @@
       "modid": "neovitae"
     }
   ],
-  "type": "hephaestus:alloy",
+  "type": "hephaestus:alloying",
   "inputs": [
     {
       "amount": 180,

@@ -22,7 +22,9 @@
     }
   ],
   "type": "create:sequenced_assembly",
-  "ingredient": "bloodforge:lantern_frame",
+  "ingredient": {
+    "item": "bloodforge:lantern_frame"
+  },
   "loops": 4,
   "transitional_item": {
     "id": "bloodforge:unfinished_last_lantern"
@@ -36,8 +38,12 @@
     {
       "type": "create:deploying",
       "ingredients": [
-        "bloodforge:unfinished_last_lantern",
-        "creativeengineering:steel_rod"
+        {
+          "item": "bloodforge:unfinished_last_lantern"
+        },
+        {
+          "item": "creativeengineering:steel_rod"
+        }
       ],
       "results": [
         {
@@ -48,8 +54,12 @@
     {
       "type": "create:deploying",
       "ingredients": [
-        "bloodforge:unfinished_last_lantern",
-        "creative_arsenal:rivet"
+        {
+          "item": "bloodforge:unfinished_last_lantern"
+        },
+        {
+          "item": "creativeengineering:rivet"
+        }
       ],
       "results": [
         {
@@ -60,8 +70,12 @@
     {
       "type": "create:deploying",
       "ingredients": [
-        "bloodforge:unfinished_last_lantern",
-        "#c:glass_panes"
+        {
+          "item": "bloodforge:unfinished_last_lantern"
+        },
+        {
+          "tag": "c:glass_panes"
+        }
       ],
       "results": [
         {
@@ -72,7 +86,9 @@
     {
       "type": "bloodforge:chalk_circle",
       "ingredients": [
-        "bloodforge:unfinished_last_lantern"
+        {
+          "item": "bloodforge:unfinished_last_lantern"
+        }
       ],
       "results": [
         {
@@ -86,7 +102,9 @@
     {
       "type": "bloodforge:hellfire_gate",
       "ingredients": [
-        "bloodforge:unfinished_last_lantern"
+        {
+          "item": "bloodforge:unfinished_last_lantern"
+        }
       ],
       "results": [
         {
@@ -100,7 +118,9 @@
     {
       "type": "bloodforge:pedestal",
       "ingredients": [
-        "bloodforge:unfinished_last_lantern"
+        {
+          "item": "bloodforge:unfinished_last_lantern"
+        }
       ],
       "results": [
         {

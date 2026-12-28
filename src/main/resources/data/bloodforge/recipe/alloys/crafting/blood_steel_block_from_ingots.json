@@ -16,7 +16,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:ingots/blood_steel"
+    "#": {
+      "tag": "c:ingots/blood_steel"
+    }
   },
   "pattern": [
     "###",

@@ -16,7 +16,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": "#c:nuggets/blood_steel"
+    "#": {
+      "tag": "c:nuggets/blood_steel"
+    }
   },
   "pattern": [
     "###",

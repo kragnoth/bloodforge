@@ -16,7 +16,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "bloodforge:auric_thaumium_block"
+    {
+      "item": "bloodforge:auric_thaumium_block"
+    }
   ],
   "result": {
     "id": "bloodforge:auric_thaumium_ingot",
