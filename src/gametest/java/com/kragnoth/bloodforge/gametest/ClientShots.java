@@ -110,14 +110,26 @@ final class ClientShots {
         step(1, () -> commands(mc, "gamerule sendCommandFeedback false", "time set noon", "weather clear", "execute as @p run thaumaturge research all"));
         if (wanted("items")) items(mc, items);
         if (wanted("jei")) JeiShots.plan(items, ClientShots::step, name -> shot(mc, name));
+        if (ONLY.contains("steps")) JeiShots.steps(ClientShots::step, name -> shot(mc, name));
         if (wanted("world")) world(mc);
         if (wanted("hand")) hand(mc);
         if (wanted("screens")) screens(mc);
+        if (wanted("advancements")) advancements(mc);
         step(20, () -> mc.setScreen(null));
         step(Integer.MAX_VALUE, () -> {
             LOG.info("[shots] done");
             Runtime.getRuntime().halt(0);
         });
+    }
+
+    private static void advancements(Minecraft mc) {
+        step(40, () -> commands(mc, "advancement grant @p from bloodforge:root", "advancement grant @p only bloodforge:metal/blood_steel"));
+        step(20, () -> {
+            var tree = mc.player.connection.getAdvancements();
+            tree.setSelectedTab(tree.get(Bloodforge.id("root")), true);
+            mc.setScreen(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(tree));
+        });
+        step(5, () -> shot(mc, "advancements"));
     }
 
     private static void items(Minecraft mc, List<Item> items) {
@@ -194,7 +206,10 @@ final class ClientShots {
 
     private static void hand(Minecraft mc) {
         step(5, () -> mc.setScreen(null));
-        step(20, () -> mc.options.hideGui = false);
+        step(20, () -> {
+            mc.options.hideGui = false;
+            commands(mc, "gamemode creative @p");
+        });
         for (Flame flame : Flame.values()) {
             step(30, () -> {
                 mc.getSingleplayerServer().execute(() -> {

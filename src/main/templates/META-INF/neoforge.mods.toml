@@ -15,7 +15,7 @@ config="bloodforge.mixins.json"
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
-versionRange="[${neo_version},)"
+versionRange="[21.1.220,)"
 ordering="NONE"
 side="BOTH"
 
@@ -36,7 +36,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="neovitae"
 type="optional"
-versionRange="[1.1.60,)"
+versionRange="[1.1.53,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -50,7 +50,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="cultivar"
 type="optional"
-versionRange="[0.2.22,)"
+versionRange="[0.2.21,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -85,7 +85,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="hallmarked"
 type="optional"
-versionRange="[1.23.5,)"
+versionRange="[1.23.3,)"
 ordering="AFTER"
 side="BOTH"
 
