@@ -302,5 +302,7 @@
   "advancement.bloodforge.lantern.lit": "Keep the Light On",
   "advancement.bloodforge.lantern.lit.desc": "Light the lantern with blood, vis or fuel",
   "advancement.bloodforge.lantern.saved": "Not Today",
-  "advancement.bloodforge.lantern.saved.desc": "Let the lantern take a fatal blow for you"
+  "advancement.bloodforge.lantern.saved.desc": "Let the lantern take a fatal blow for you",
+  "block.bloodforge.last_lantern": "The Last Lantern",
+  "bloodforge.configuration.held_lantern": "3D held lantern"
 }

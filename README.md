@@ -70,6 +70,8 @@ Cast a frame from molten Voidforged, then run it four times through steel rod, r
 - **Vis:** shows what Goggles of Revealing show, and stops fibres, new taint seeds and the tainted biome from spreading within 24 blocks. Crawlers can still leave fibres where they walk. Use the lantern to draw vis from the aura.
 - **Fuel** (diesel, biodiesel, kerosene, gasoline): the brightest light, and no monsters spawn naturally within 48 blocks.
 
+With Amendments installed, it's held up in 3D and glows with what it burns.
+
 A lit lantern stops one fatal blow. It loses its filling and goes out until lit again at its own source: a blood altar with 1,000 blood, an arcane pedestal with 8 Lux in jars nearby, or a lit Blaze Burner.
 
 ## Metalwork

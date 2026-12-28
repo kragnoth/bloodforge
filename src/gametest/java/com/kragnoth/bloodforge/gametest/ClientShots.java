@@ -223,7 +223,22 @@ final class ClientShots {
                 look(mc, 120.5, GROUND + 1, 0.5, 0, 0);
             });
             step(2, () -> shot(mc, "lantern_" + flame.name().toLowerCase()));
+            step(10, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            step(2, () -> shot(mc, "lantern_" + flame.name().toLowerCase() + "_worn"));
+            step(2, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         }
+        step(30, () -> {
+            commands(mc, "time set midnight", "item replace entity @p weapon.offhand with air");
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            mc.getSingleplayerServer().execute(() -> {
+                ItemStack lantern = new ItemStack(LastLantern.LANTERN.get());
+                lantern.set(LastLantern.VIS, 100);
+                lantern.set(LastLantern.FLAME, Flame.VIS);
+                mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, lantern);
+            });
+        });
+        step(2, () -> shot(mc, "lantern_night"));
+        step(2, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         step(5, () -> {
             commands(mc, "clear @p");
         });

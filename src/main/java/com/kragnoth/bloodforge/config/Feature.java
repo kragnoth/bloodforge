@@ -43,7 +43,8 @@ public enum Feature implements StringRepresentable {
     WARP_BUGS("More bugs on your screen for each stage of warp.", "creepycrawlies", "thaumaturge"),
     SEEP_FILLER("Tarbound's Weeping Seep makes cheap materials of the linked mods.", "tarbound"),
     VOTIVE_INFUSION("Tarbound's Votive Skulls and racks steady infusions.", "tarbound", "thaumaturge"),
-    LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
+    LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge"),
+    HELD_LANTERN("Amendments holds the Last Lantern up in 3D, like its other lanterns. Takes a restart.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge", "amendments");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
     public static final ModConfigSpec SPEC;

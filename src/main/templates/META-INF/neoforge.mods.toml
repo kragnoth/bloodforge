@@ -109,3 +109,10 @@ type="optional"
 versionRange="[2.0,)"
 ordering="AFTER"
 side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="amendments"
+type="optional"
+versionRange="[26.1.2-3.1.1,)"
+ordering="AFTER"
+side="CLIENT"

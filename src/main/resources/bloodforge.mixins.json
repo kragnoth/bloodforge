@@ -30,6 +30,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "amendments.ItemHoldingAnimationsManagerMixin",
+    "amendments.LanternRendererExtensionMixin",
     "create.SequencedAssemblyCategoryMixin",
     "creepycrawlies.HallucinationMixin"
   ]

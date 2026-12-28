@@ -89,6 +89,8 @@ public final class LastLantern {
     static final DeferredBlock<LanternGlow> GLOW = BLOCKS.registerBlock("lantern_glow", LanternGlow::new,
             props -> props.replaceable().noCollision().noLootTable().air().lightLevel(state -> state.getValue(LanternGlow.LEVEL)));
 
+    static final DeferredBlock<HeldLantern> HELD = BLOCKS.registerBlock("last_lantern", HeldLantern::new, props -> props.noLootTable().noOcclusion());
+
     private static final int REVEAL_RANGE = 24;
     private static final int DEMON_RANGE = 16;
     private static final int TAINT_RANGE = 24;

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.0-beta.3
+- With Amendments, the Last Lantern is held up in 3D and glows with what it burns.
+
 ## 1.0.0-beta.2
 - 31 advancements in their own tab. Each follows the switch and the mods of its feature.
 - An advancement trigger for datapacks, `bloodforge:deed`, for rites and machine work that leave no item behind.
