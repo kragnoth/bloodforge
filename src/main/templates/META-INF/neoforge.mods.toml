@@ -7,7 +7,10 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-description="Ties Hephaestus, NeoVitae and Thaumaturge together, starting with blood from mobs melted in the smeltery."
+description="Links between Hephaestus, NeoVitae, Thaumaturge and Cog & Cultivar. Every feature can be switched off on its own."
+
+[[mixins]]
+config="bloodforge.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId="neoforge"
@@ -41,5 +44,12 @@ side="BOTH"
 modId="thaumaturge"
 type="optional"
 versionRange="[1.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="cultivar"
+type="optional"
+versionRange="[0.2.30,)"
 ordering="AFTER"
 side="BOTH"

@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "gardener_seal"
+    }
+  ],
+  "category": "thaumaturge:golemancy",
+  "name": "research.bloodforge.seal_gardener.title",
+  "parents": [
+    "thaumaturge:seal_harvest"
+  ],
+  "column": -5,
+  "row": 8,
+  "icons": [
+    "bloodforge:seal_gardener"
+  ],
+  "stages": [
+    {
+      "text": "research.bloodforge.seal_gardener.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:golemancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.bloodforge.seal_gardener.stage_1",
+      "recipes": [
+        "bloodforge:infusion/seal_gardener"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

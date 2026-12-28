@@ -1,11 +1,28 @@
 package com.kragnoth.bloodforge;
 
+import com.kragnoth.bloodforge.config.Feature;
+import com.kragnoth.bloodforge.config.FeatureCondition;
+import com.kragnoth.bloodforge.golem.GolemFarming;
 import net.minecraft.resources.Identifier;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(Bloodforge.MOD_ID)
 public class Bloodforge {
     public static final String MOD_ID = "bloodforge";
+
+    public Bloodforge(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.COMMON, Feature.SPEC);
+        modBus.addListener((RegisterEvent event) ->
+                event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, id("feature"), () -> FeatureCondition.CODEC));
+        if (Feature.GARDENER_SEAL.available()) {
+            GolemFarming.register(modBus);
+        }
+    }
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);

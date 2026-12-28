@@ -1,0 +1,148 @@
+package com.kragnoth.bloodforge.golem;
+
+import com.kragnoth.bloodforge.config.Feature;
+import com.kragnoth.cultivar.api.genetics.Genome;
+import com.kragnoth.cultivar.api.plant.Plant;
+import com.kragnoth.cultivar.content.core.lookup.FertilizerLookup;
+import com.kragnoth.cultivar.content.crop.CropBlockEntity;
+import com.kragnoth.cultivar.content.crop.CultivarSeedItem;
+import com.kragnoth.cultivar.content.crop.plant.PlantCore;
+import com.kragnoth.cultivar.content.field.FieldCropBlockEntity;
+import com.kragnoth.cultivar.content.field.FieldPlanting;
+import com.leclowndu93150.thaumaturge.api.golems.seals.ISealEntity;
+import com.leclowndu93150.thaumaturge.api.golems.seals.SealSetting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FarmlandBlock;
+import org.jspecify.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+
+public final class GardenerBehavior extends ErrandBehavior {
+    static final SealSetting WEED = new SealSetting("weed", "gui.bloodforge.seal.weed", true);
+    static final SealSetting FERTILIZE = new SealSetting("fertilize", "gui.bloodforge.seal.fertilize", true);
+    static final SealSetting PLANT = new SealSetting("plant", "gui.bloodforge.seal.plant", true);
+
+    private static final int CARRY = 8;
+    private static final int PLANT_JOBS = 8;
+    private static final int RETRY_TICKS = 1200;
+    private static final String FERTILIZER = "fertilizer";
+
+    private final Map<BlockPos, Long> refused = new HashMap<>();
+    private List<BlockPos> plots = List.of();
+    private int planted;
+
+    public GardenerBehavior() {
+        super(Feature.GARDENER_SEAL);
+    }
+
+    @Override
+    protected void survey(ServerLevel level, List<BlockPos> cells) {
+        plots = cells.stream().filter(pos -> Plants.isPlant(level, pos) || level.getBlockState(pos).getBlock() instanceof FarmlandBlock).toList();
+        refused.values().removeIf(until -> until < level.getGameTime());
+    }
+
+    @Override
+    protected void plan(ServerLevel level, ISealEntity seal) {
+        Predicate<ResourceKey<Plant>> chosen = chosen(level, seal);
+        boolean hungry = false;
+        planted = 0;
+        for (BlockPos pos : plots) {
+            if (level.getBlockState(pos).getBlock() instanceof FarmlandBlock) {
+                if (seal.setting(PLANT) && level.getBlockState(pos.above()).isAir()) plant(level, seal, pos.above(), chosen);
+                continue;
+            }
+            var plant = plantAt(level, pos);
+            if (plant == null || Plants.isMachineRun(level, pos.below())) continue;
+            if (level.getBlockEntity(pos) instanceof CropBlockEntity crop) {
+                if (crop.isSegment()) continue;
+                if (crop.hasWeed()) {
+                    if (seal.setting(WEED)) weed(seal, pos);
+                    continue;
+                }
+                if (crop.isCross()) continue;
+                if (!crop.hasPlant()) {
+                    if (seal.setting(PLANT)) plant(level, seal, pos, chosen);
+                    continue;
+                }
+            }
+            if (seal.setting(FERTILIZE) && canGrow(level, pos)) {
+                hungry = true;
+                fertilize(seal, pos);
+            }
+        }
+        if (hungry) {
+            fetch(seal, FERTILIZER, supplies.any(stack -> FertilizerLookup.forItem(level, stack).isPresent()), CARRY);
+        }
+    }
+
+    private static @Nullable PlantCore plantAt(ServerLevel level, BlockPos pos) {
+        return switch (level.getBlockEntity(pos)) {
+            case CropBlockEntity crop -> crop.plant();
+            case FieldCropBlockEntity crop -> crop.rootPos().equals(pos) ? crop.plant() : null;
+            case null, default -> null;
+        };
+    }
+
+    private boolean canGrow(ServerLevel level, BlockPos pos) {
+        var plant = plantAt(level, pos);
+        return plant != null && plant.hasPlant() && !plant.isMature() && refused.getOrDefault(pos, 0L) <= level.getGameTime();
+    }
+
+    private void weed(ISealEntity seal, BlockPos at) {
+        errand(seal, "weed/" + at.asLong(), at, golem -> true, (level, golem) -> {
+            if (level.getBlockEntity(at) instanceof CropBlockEntity crop) crop.clearWeeds(drop -> Block.popResource(level, at, drop));
+        });
+    }
+
+    private void fertilize(ISealEntity seal, BlockPos at) {
+        deliver(seal, FERTILIZER, at, (level, stack) -> {
+            var plant = plantAt(level, at);
+            var fertilizer = FertilizerLookup.forItem(level, stack);
+            if (plant == null || fertilizer.isEmpty() || !plant.fertilize(fertilizer.get(), false)) {
+                refused.put(at, level.getGameTime() + RETRY_TICKS);
+                return stack;
+            }
+            level.levelEvent(1505, at, 0);
+            return stack.copyWithCount(stack.getCount() - 1);
+        });
+    }
+
+    /** The best seed that suits the soil, and never the last of its kind. */
+    private void plant(ServerLevel level, ISealEntity seal, BlockPos at, Predicate<ResourceKey<Plant>> chosen) {
+        if (planted++ >= PLANT_JOBS) return;
+        String purpose = "plant/" + at.asLong();
+        boolean trellis = level.getBlockEntity(at) instanceof CropBlockEntity;
+        fetch(seal, purpose, supplies.best(seed -> seed.species() != null && chosen.test(seed.species())
+                && supplies.count(seed.species()) > 1
+                && (trellis || seed.stack().getItem() instanceof CultivarSeedItem)
+                && FieldPlanting.soilAccepts(level, at, Plants.genome(seed.stack(), level))), 1);
+        deliver(seal, purpose, at, GardenerBehavior::sow);
+    }
+
+    private static ItemStack sow(ServerLevel level, BlockPos at, ItemStack stack) {
+        Genome genome = Plants.genome(stack, level);
+        boolean sown = genome != null && (level.getBlockEntity(at) instanceof CropBlockEntity crop ? crop.plant(genome, stack)
+                : FieldPlanting.tryPlant(level, at.below(), stack.copy(), null) == FieldPlanting.Result.PLANTED);
+        return sown ? stack.copyWithCount(stack.getCount() - 1) : stack;
+    }
+
+    private void deliver(ISealEntity seal, String purpose, BlockPos at, Sowing sowing) {
+        deliver(seal, purpose, at, (Delivery) (level, stack) -> sowing.sow(level, at, stack));
+    }
+
+    private interface Sowing {
+        ItemStack sow(ServerLevel level, BlockPos at, ItemStack stack);
+    }
+
+    @Override
+    protected boolean isOurs(ServerLevel level, ItemStack stack) {
+        return super.isOurs(level, stack) || FertilizerLookup.forItem(level, stack).isPresent();
+    }
+}

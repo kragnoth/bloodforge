@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "breeder_seal"
+    }
+  ],
+  "category": "thaumaturge:golemancy",
+  "name": "research.bloodforge.seal_breeder.title",
+  "parents": [
+    "thaumaturge:seal_harvest"
+  ],
+  "column": -4,
+  "row": 8,
+  "icons": [
+    "bloodforge:seal_breeder"
+  ],
+  "stages": [
+    {
+      "text": "research.bloodforge.seal_breeder.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:golemancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.bloodforge.seal_breeder.stage_1",
+      "recipes": [
+        "bloodforge:infusion/seal_breeder"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

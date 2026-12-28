@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.kragnoth.bloodforge.mixin",
+  "plugin": "com.kragnoth.bloodforge.mixin.BloodforgeMixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "cultivar.CropUtilsMixin",
+    "cultivar.HarvestBehaviorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "gardener_seal"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 10
+    }
+  ],
+  "catalyst": "thaumaturge:seal_harvest",
+  "components": [
+    "cultivar:pruning_shears",
+    "minecraft:iron_hoe",
+    "cultivar:seed_meal",
+    "cultivar:timber_trellis",
+    "minecraft:bone_meal",
+    "minecraft:clay_ball"
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "bloodforge:seal_gardener"
+  },
+  "result": {
+    "id": "bloodforge:seal_gardener"
+  }
+}

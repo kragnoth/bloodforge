@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "breeder_seal"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 10
+    }
+  ],
+  "catalyst": "thaumaturge:seal_harvest",
+  "components": [
+    "cultivar:botanical_ledger",
+    "cultivar:seed_satchel",
+    "create:precision_mechanism",
+    "cultivar:iron_trellis",
+    "cultivar:seed_meal",
+    "minecraft:amethyst_shard"
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "bloodforge:seal_breeder"
+  },
+  "result": {
+    "id": "bloodforge:seal_breeder"
+  }
+}

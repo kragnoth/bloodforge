@@ -1,0 +1,58 @@
+package com.kragnoth.bloodforge.config;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.util.StringRepresentable;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+import java.util.List;
+import java.util.Locale;
+
+public enum Feature implements StringRepresentable {
+    MOB_MELTING("Mobs melted in a Hephaestus smeltery give Essentia Vitae.", "hephaestus", "neovitae"),
+    GOLEM_HARVEST("The Harvest seal works Cog & Cultivar crops on farmland and trellises.", "thaumaturge", "cultivar"),
+    GARDENER_SEAL("The Gardener seal: golems weed, fertilize and plant Cog & Cultivar crops.", "thaumaturge", "cultivar"),
+    BREEDER_SEAL("The Breeder seal: golems run Assayers, Trial Beds and breeding Planter Beds.", "thaumaturge", "cultivar");
+
+    public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
+    public static final ModConfigSpec SPEC;
+
+    static {
+        var builder = new ModConfigSpec.Builder();
+        builder.comment("Each feature on its own. One whose mods are missing stays off whatever is set here.",
+                "Recipes and research follow after a restart or /reload.").push("features");
+        for (Feature feature : values()) {
+            feature.enabled = builder.comment(feature.about, "Needs: " + String.join(", ", feature.mods))
+                    .translation("bloodforge.configuration." + feature.getSerializedName())
+                    .define(feature.getSerializedName(), true);
+        }
+        builder.pop();
+        SPEC = builder.build();
+    }
+
+    private final String about;
+    private final List<String> mods;
+    private ModConfigSpec.BooleanValue enabled;
+
+    Feature(String about, String... mods) {
+        this.about = about;
+        this.mods = List.of(mods);
+    }
+
+    public boolean available() {
+        return mods.stream().allMatch(ModList.get()::isLoaded);
+    }
+
+    public boolean on() {
+        return available() && (SPEC.isLoaded() ? enabled.get() : enabled.getDefault());
+    }
+
+    public void set(boolean on) {
+        enabled.set(on);
+    }
+
+    @Override
+    public String getSerializedName() {
+        return name().toLowerCase(Locale.ROOT);
+    }
+}

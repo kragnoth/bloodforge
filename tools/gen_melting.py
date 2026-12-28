@@ -10,6 +10,7 @@ THAUMATURGE = {
     "taintacle": 75, "taintacle_small": 40, "taint_swarm": 25,
 }
 DATA = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data"
+FEATURE = {"type": "bloodforge:feature", "feature": "mob_melting"}
 OUT = DATA / "bloodforge/recipe/entity_melting"
 
 
@@ -25,7 +26,7 @@ def write(path, value):
 def melt(entity, ev, *mods):
     ns, name = entity.split(":")
     write(OUT / ns / f"{name}.json", {
-        "neoforge:conditions": loaded("hephaestus", "neovitae", *mods),
+        "neoforge:conditions": [FEATURE] + loaded("hephaestus", "neovitae", *mods),
         "type": "hephaestus:entity_melting",
         "entity": entity,
         "result_id": "neovitae:essentia_vitae_source",
@@ -41,6 +42,6 @@ for entity, value in json.load(open(sys.argv[1]))["values"].items():
 for name, ev in THAUMATURGE.items():
     melt("thaumaturge:" + name, ev, "thaumaturge")
 write(DATA / "neovitae/data_maps/entity_type/entity_sacrifice_value.json", {
-    "neoforge:conditions": loaded("neovitae", "thaumaturge"),
+    "neoforge:conditions": [FEATURE] + loaded("neovitae", "thaumaturge"),
     "values": {"thaumaturge:" + n: {"ev_per_damage": ev} for n, ev in THAUMATURGE.items()},
 })

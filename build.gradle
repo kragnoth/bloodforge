@@ -34,7 +34,7 @@ neoForge {
             sourceSet = sourceSets.gametest
             gameDirectory = project.file('run/' + (project.findProperty('pack') ?: 'tests'))
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            programArguments.addAll '--tests', 'bloodforge:*'
+            programArguments.addAll '--tests', project.findProperty('only') ?: 'bloodforge:*'
             jvmArgument '-Xmx3G'
         }
     }
