@@ -4,6 +4,7 @@ import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
 import com.kragnoth.bloodforge.golem.GolemFarming;
 import com.kragnoth.bloodforge.golem.RestingSeals;
+import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
 import com.kragnoth.bloodforge.metal.Alloys;
 import com.kragnoth.bloodforge.metal.Traits;
@@ -31,6 +32,9 @@ public class Bloodforge {
         }
         if (ModList.get().isLoaded("hephaestus")) {
             Alloys.register(modBus);
+        }
+        if (Feature.LAST_LANTERN.available()) {
+            LastLantern.register(modBus);
         }
         if (ModList.get().isLoaded("hephaestus_tools")) {
             Traits.register(modBus);

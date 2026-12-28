@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "bloodforge:lantern_flame",
+    "cases": [
+      {
+        "when": "blood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "bloodforge:item/last_lantern_blood"
+        }
+      },
+      {
+        "when": "vis",
+        "model": {
+          "type": "minecraft:model",
+          "model": "bloodforge:item/last_lantern_vis"
+        }
+      },
+      {
+        "when": "fuel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "bloodforge:item/last_lantern_fuel"
+        }
+      },
+      {
+        "when": "out",
+        "model": {
+          "type": "minecraft:model",
+          "model": "bloodforge:item/last_lantern_out"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "bloodforge:item/last_lantern_none"
+    }
+  }
+}

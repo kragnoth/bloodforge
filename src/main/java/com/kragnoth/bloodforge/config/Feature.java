@@ -16,7 +16,8 @@ public enum Feature implements StringRepresentable {
     BREEDER_SEAL("The Breeder seal: golems run Assayers, Trial Beds and breeding Planter Beds.", "thaumaturge", "cultivar"),
     CHALK_CIRCLES("A chalk circle drawn over a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
     HELLFIRE_GATE("A Hellfire Forge above a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
-    PEDESTAL_STATION("An arcane pedestal beside a belt or depot is a step in Create's assembly lines.", "create", "thaumaturge");
+    PEDESTAL_STATION("An arcane pedestal beside a belt or depot is a step in Create's assembly lines.", "create", "thaumaturge"),
+    LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
     public static final ModConfigSpec SPEC;

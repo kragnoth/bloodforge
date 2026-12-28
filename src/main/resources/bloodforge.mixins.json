@@ -6,7 +6,9 @@
   "mixins": [
     "create.BlockEntityBehaviourMixin",
     "cultivar.CropUtilsMixin",
-    "cultivar.HarvestBehaviorMixin"
+    "cultivar.HarvestBehaviorMixin",
+    "thaumaturge.GogglesAccessMixin",
+    "thaumaturge.TaintHelperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

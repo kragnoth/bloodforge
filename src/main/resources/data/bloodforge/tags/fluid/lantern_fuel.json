@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#creativeengineering:engine_fuels/diesel",
+      "required": false
+    },
+    {
+      "id": "#creativeengineering:engine_fuels/biodiesel",
+      "required": false
+    },
+    {
+      "id": "#creativeengineering:engine_fuels/kerosene",
+      "required": false
+    },
+    {
+      "id": "#creativeengineering:engine_fuels/gasoline",
+      "required": false
+    }
+  ]
+}

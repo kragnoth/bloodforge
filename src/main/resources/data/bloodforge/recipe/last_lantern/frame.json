@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "last_lantern"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    }
+  ],
+  "type": "hephaestus:casting_basin",
+  "cooling_time": 200,
+  "fluid": {
+    "id": "bloodforge:molten_voidforged",
+    "amount": 270
+  },
+  "result": {
+    "id": "bloodforge:lantern_frame"
+  }
+}

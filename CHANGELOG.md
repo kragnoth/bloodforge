@@ -8,3 +8,4 @@
 - A switch for every feature.
 - Chalk circles, Hellfire Forges and arcane pedestals are steps in Create's assembly lines.
 - Five alloys, with tool parts, armour platings and traits: Blood Steel, Sanguine Thaumium, Auric Thaumium, Voidforged and Primordial.
+- The Last Lantern, built in one assembly line through all six mods.

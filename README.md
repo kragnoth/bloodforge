@@ -16,7 +16,7 @@ Both new seals use the Seed Vaults, chests and barrels in their area (block tag 
 
 ## Planned
 - Links to Creative Engineering and Creative Arsenal
-- The Last Lantern, built in one long assembly line through all of the mods
+- Casting onto belts, blood quenching, and rites that join the magic mods
 
 ## Changing the rates
 Recipes are data files, so a datapack can override them:
@@ -56,3 +56,12 @@ Each takes one item in `ingredients` and up to four `results`, as in Create's pr
 | Primordial | Voidforged, Sanguine Thaumium, netherite, liquid experience | feeds your network and the aura, pierces | fireproof |
 
 Made in a Hephaestus smeltery. Create's superheated mixer makes the first three as well.
+
+## The Last Lantern
+Cast a frame from molten Voidforged, then run it four times through steel rod, rivet, glass pane, chalk circle, Hellfire Forge and pedestal. It works in either hand or on a Curios belt, and burns one thing at a time:
+
+- **Blood:** outlines mobs within 24 blocks and drives NeoVitae's demons off. 2,000 mB lasts 40 minutes.
+- **Vis:** shows what Goggles of Revealing show, and stops taint spreading within 24 blocks. Use the lantern to draw vis from the aura.
+- **Fuel** (diesel, biodiesel, kerosene, gasoline): the brightest light, and no monsters spawn naturally within 48 blocks.
+
+A lit lantern stops one fatal blow. It loses its filling and goes out until lit again at its own source: a blood altar with 1,000 blood, an arcane pedestal with 8 Lux in jars nearby, or a lit Blaze Burner.
