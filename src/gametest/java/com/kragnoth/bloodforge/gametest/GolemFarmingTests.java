@@ -10,7 +10,6 @@ import com.kragnoth.cultivar.content.assay.AssayingEngineBlockEntity;
 import com.kragnoth.cultivar.content.bed.BedMode;
 import com.kragnoth.cultivar.content.bed.PlanterBedBlockEntity;
 import com.kragnoth.cultivar.content.bed.PlanterBedModule;
-import com.kragnoth.cultivar.content.core.CoreModule;
 import com.kragnoth.cultivar.content.crop.CropBlockEntity;
 import com.kragnoth.cultivar.content.crop.CropModule;
 import com.kragnoth.cultivar.content.crop.CultivarSeedItem;
@@ -24,35 +23,34 @@ import com.leclowndu93150.thaumaturge.api.golems.GolemHelper;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealPos;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.content.golem.CropUtils;
-import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealHandler;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.leclowndu93150.thaumaturge.registry.TTGolemParts;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-final class GolemFarmingTests {
-    private static final BlockPos CHEST = new BlockPos(2, 1, 2);
+import static com.kragnoth.bloodforge.gametest.Golems.CHEST;
+import static com.kragnoth.bloodforge.gametest.Golems.check;
+import static com.kragnoth.bloodforge.gametest.Golems.chest;
+import static com.kragnoth.bloodforge.gametest.Golems.count;
+import static com.kragnoth.bloodforge.gametest.Golems.work;
 
+final class GolemFarmingTests {
     private GolemFarmingTests() {}
 
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
@@ -84,45 +82,6 @@ final class GolemFarmingTests {
         h.setBlock(pos.below(), Blocks.FARMLAND);
         h.setBlock(pos, CropModule.TIMBER_TRELLIS.get());
         return h.getBlockEntity(pos, CropBlockEntity.class);
-    }
-
-    private static void work(GameTestHelper h, Identifier seal) {
-        work(h, seal, new BlockPos(5, 0, 5));
-    }
-
-    private static void work(GameTestHelper h, Identifier seal, BlockPos where) {
-        var level = h.getLevel();
-        var player = FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("farmer".getBytes()), "farmer"));
-        SealPos pos = new SealPos(h.absolutePos(where), Direction.UP);
-        SealHandler.place(level, pos, seal, GolemHelper.sealType(seal).orElseThrow(), player);
-        SealHandler.lookup(level, pos).setArea(new BlockPos(6, 4, 6));
-        var golem = TTEntities.THAUMATURGE_GOLEM.get().create(level, EntitySpawnReason.MOB_SUMMONED);
-        BlockPos at = h.absolutePos(where.above());
-        golem.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
-        golem.setValidSpawn();
-        golem.setOwner(player);
-        golem.setProperties(GolemProperties.createDefault().withHead(TTGolemParts.HEAD_SMART.get()).withArms(TTGolemParts.ARMS_FINE.get()));
-        golem.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.MOB_SUMMONED, null);
-        level.addFreshEntity(golem);
-    }
-
-    private static ChestBlockEntity chest(GameTestHelper h, ItemStack... stacks) {
-        h.setBlock(CHEST, Blocks.CHEST);
-        ChestBlockEntity chest = h.getBlockEntity(CHEST, ChestBlockEntity.class);
-        for (int i = 0; i < stacks.length; i++) chest.setItem(i, stacks[i]);
-        return chest;
-    }
-
-    private static int count(ChestBlockEntity chest, ItemStack kind) {
-        int total = 0;
-        for (int i = 0; i < chest.getContainerSize(); i++) {
-            if (ItemStack.isSameItemSameComponents(chest.getItem(i), kind)) total += chest.getItem(i).getCount();
-        }
-        return total;
-    }
-
-    private static void check(GameTestHelper h, boolean ok, String message) {
-        h.assertTrue(ok, Component.literal(message));
     }
 
     private static void harvestsInPlace(GameTestHelper h) {

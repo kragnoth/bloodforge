@@ -28,6 +28,8 @@ public final class BloodforgeTests {
     static {
         TESTS.put("loads", GameTestHelper::succeed);
         if (Feature.MOB_MELTING.available()) MeltingTests.add(TESTS);
+        if (ModList.get().isLoaded("thaumaturge")) SealTests.add(TESTS);
+        if (Feature.ACOLYTE_SEAL.available()) AcolyteTests.add(TESTS);
         if (Feature.GARDENER_SEAL.available()) GolemFarmingTests.add(TESTS);
         if (Feature.CHALK_CIRCLES.available() && Feature.PEDESTAL_STATION.available()) LineTests.add(TESTS);
         if (Feature.CONFESSION_CIRCLE.available() && Feature.TOLLING_HOUR.available()) RiteTests.add(TESTS);

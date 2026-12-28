@@ -12,7 +12,9 @@ Every feature needs only the mods it links, and has its own switch in `config/bl
 - *Gardener seal:* golems pull weeds, spread fertilizer, and plant empty trellises and farmland with the best seed that suits the soil. The last seed of a kind is kept.
 - *Breeder seal:* golems take unknown seeds to the Assayers, stock Trial Beds with the parents of crosses their Ledger is missing, copy notes between Ledgers, and in a Planter Bed plot set to Breed plant the parents of a known cross around its frames. Children go back to the store, also from grafting frames standing on their own.
 
-Both new seals use the Seed Vaults, chests and barrels in their area (block tag `bloodforge:golem_supplies`). Seeds in the seal's filter are left out of planting and breeding; switch the filter to a whitelist to plant or breed only those.
+Both seals use the Seed Vaults, chests and barrels in their area (block tag `bloodforge:golem_supplies`). Seeds in the seal's filter are left out of planting and breeding; switch the filter to a whitelist to plant or breed only those.
+
+**Golem acolytes.** With an *Acolyte seal*, golems (smart head, fine arms) run the blood altars in its area out of the chests and barrels there. The filter lists the results you want, each with the number to keep in store (`*` for no limit). Golems only start what the altar has the tier and blood to finish, never reach into a working altar, and take listed results out before the altar turns them into something else.
 
 ## Planned
 - Links to Creative Engineering and Creative Arsenal

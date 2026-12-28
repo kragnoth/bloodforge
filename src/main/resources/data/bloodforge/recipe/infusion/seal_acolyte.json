@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "acolyte_seal"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 10
+    }
+  ],
+  "catalyst": "thaumaturge:seal_use",
+  "components": [
+    "neovitae:tabula_robur",
+    "neovitae:rune_blank",
+    "neovitae:tabula_rasa",
+    "minecraft:red_candle",
+    "minecraft:red_wool",
+    "minecraft:glass_bottle"
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "bloodforge:seal_acolyte"
+  },
+  "result": {
+    "id": "bloodforge:seal_acolyte"
+  }
+}

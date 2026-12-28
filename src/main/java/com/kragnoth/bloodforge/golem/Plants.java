@@ -9,14 +9,23 @@ import com.kragnoth.cultivar.content.bed.PlanterBedBlockEntity;
 import com.kragnoth.cultivar.content.bed.SeedQuality;
 import com.kragnoth.cultivar.content.crop.TrellisBlock;
 import com.kragnoth.cultivar.content.trial.TrialBedBlockEntity;
+import com.kragnoth.cultivar.content.vault.SeedVaultBlockEntity;
 import com.leclowndu93150.thaumaturge.api.golems.IGolemAPI;
+import com.leclowndu93150.thaumaturge.api.golems.seals.ISealEntity;
 import com.leclowndu93150.thaumaturge.content.golem.GolemInteractionHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.function.Predicate;
 
 public final class Plants {
     private Plants() {}
@@ -56,5 +65,26 @@ public final class Plants {
     static double score(ItemStack stack, Level level) {
         Genome genome = genome(stack, level);
         return genome == null ? 0 : SeedQuality.score(genome);
+    }
+
+    /** The vault's contents as golems may use them, or null where there's no Seed Vault. */
+    static @Nullable ResourceHandler<ItemResource> vault(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof SeedVaultBlockEntity vault ? vault.automation : null;
+    }
+
+    static int vaultVersion(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof SeedVaultBlockEntity vault ? vault.storage.version() : -1;
+    }
+
+    /** The species in the seal's filter: true for all when it's empty, turned around when it's a blacklist. */
+    static Predicate<ResourceKey<Plant>> chosen(ServerLevel level, ISealEntity seal) {
+        return seal.filter().<Predicate<ResourceKey<Plant>>>map(filter -> {
+            Set<ResourceKey<Plant>> listed = new HashSet<>();
+            for (ItemStack stack : filter.stacks()) {
+                ResourceKey<Plant> species = species(stack, level);
+                if (species != null) listed.add(species);
+            }
+            return listed.isEmpty() ? species -> true : species -> listed.contains(species) != filter.isBlacklist();
+        }).orElse(species -> true);
     }
 }

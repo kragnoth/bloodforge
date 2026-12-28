@@ -12,8 +12,7 @@ import com.kragnoth.bloodforge.fuel.BurnerBlaze;
 import com.kragnoth.bloodforge.fuel.Ichor;
 import com.kragnoth.bloodforge.fuel.PurifyingPipe;
 import com.kragnoth.bloodforge.gauge.AltarDisplaySource;
-import com.kragnoth.bloodforge.golem.GolemFarming;
-import com.kragnoth.bloodforge.golem.RestingSeals;
+import com.kragnoth.bloodforge.golem.Seals;
 import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
 import com.kragnoth.bloodforge.metal.AlloyRounds;
@@ -40,10 +39,8 @@ public class Bloodforge {
         container.registerConfig(ModConfig.Type.COMMON, Feature.SPEC);
         modBus.addListener((RegisterEvent event) ->
                 event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, id("feature"), () -> FeatureCondition.CODEC));
-        if (Feature.GARDENER_SEAL.available()) {
-            GolemFarming.register(modBus);
-        } else if (ModList.get().isLoaded("thaumaturge")) {
-            RestingSeals.register(modBus);
+        if (ModList.get().isLoaded("thaumaturge")) {
+            Seals.register(modBus);
         }
         if (ModList.get().isLoaded("hephaestus")) {
             Alloys.register(modBus);

@@ -1,7 +1,6 @@
 package com.kragnoth.bloodforge.golem;
 
 import com.kragnoth.bloodforge.config.Feature;
-import com.kragnoth.cultivar.api.plant.Plant;
 import com.leclowndu93150.thaumaturge.api.golems.GolemHelper;
 import com.leclowndu93150.thaumaturge.api.golems.IGolemAPI;
 import com.leclowndu93150.thaumaturge.api.golems.seals.ISealBehavior;
@@ -10,7 +9,6 @@ import com.leclowndu93150.thaumaturge.api.golems.seals.SealArea;
 import com.leclowndu93150.thaumaturge.api.golems.tasks.Task;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -186,9 +184,9 @@ abstract class ErrandBehavior implements ISealBehavior {
         return LOADS.values().stream().anyMatch(load -> load.owner == this && load.purpose.equals(purpose));
     }
 
-    /** One of this seal's golems has it in hand. */
-    protected boolean isInHand(Predicate<ItemStack> kind) {
-        return LOADS.values().stream().anyMatch(load -> load.owner == this && kind.test(load.kind));
+    /** How many of this seal's golems have it in hand. */
+    protected long inHand(Predicate<ItemStack> kind) {
+        return LOADS.values().stream().filter(load -> load.owner == this && kind.test(load.kind)).count();
     }
 
     protected boolean isUnderWay(String purpose) {
@@ -286,18 +284,6 @@ abstract class ErrandBehavior implements ISealBehavior {
     protected static void give(ServerLevel level, IGolemAPI golem, ItemStack stack) {
         ItemStack rest = stack.isEmpty() ? stack : golem.hands().hold(stack);
         if (!rest.isEmpty()) Block.popResource(level, golem.asEntity().blockPosition(), rest);
-    }
-
-    /** The species in the seal's filter: true for all when it's empty, turned around when it's a blacklist. */
-    protected static Predicate<ResourceKey<Plant>> chosen(ServerLevel level, ISealEntity seal) {
-        return seal.filter().<Predicate<ResourceKey<Plant>>>map(filter -> {
-            Set<ResourceKey<Plant>> listed = new HashSet<>();
-            for (ItemStack stack : filter.stacks()) {
-                ResourceKey<Plant> species = Plants.species(stack, level);
-                if (species != null) listed.add(species);
-            }
-            return listed.isEmpty() ? species -> true : species -> listed.contains(species) != filter.isBlacklist();
-        }).orElse(species -> true);
     }
 
     @Override

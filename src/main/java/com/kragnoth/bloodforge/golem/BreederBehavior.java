@@ -319,9 +319,9 @@ public final class BreederBehavior extends ErrandBehavior {
     private boolean worthBreeding(ServerLevel level, ISealEntity seal, List<PlanterBedBlockEntity> plot, Mutation cross, LedgerItem.Data known) {
         var child = key(cross.child());
         boolean asked = seal.filter().filter(filter -> !filter.isBlacklist() && filter.stacks().stream().anyMatch(is(level, child))).isPresent();
-        if (supplies.count(child) >= ENOUGH || !asked && !knows(known, cross) || !chosen(level, seal).test(child)) return false;
+        if (supplies.count(child) >= ENOUGH || !asked && !knows(known, cross) || !Plants.chosen(level, seal).test(child)) return false;
         for (var parent : List.of(key(cross.parentA()), key(cross.parentB()))) {
-            if (supplies.count(parent) == 0 && !isInHand(is(level, parent)) && plot.stream().noneMatch(bed -> parent.equals(growing(level, bed.getBlockPos().above())))) return false;
+            if (supplies.count(parent) == 0 && inHand(is(level, parent)) == 0 && plot.stream().noneMatch(bed -> parent.equals(growing(level, bed.getBlockPos().above())))) return false;
         }
         return plot.stream().filter(bed -> isFrameSquare(bed.getBlockPos())).anyMatch(bed ->
                 level.getBlockEntity(bed.getBlockPos().above()) instanceof CropBlockEntity crop

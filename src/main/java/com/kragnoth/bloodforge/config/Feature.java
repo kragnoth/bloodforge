@@ -14,6 +14,7 @@ public enum Feature implements StringRepresentable {
     GOLEM_HARVEST("The Harvest seal works Cog & Cultivar crops on farmland and trellises.", "thaumaturge", "cultivar"),
     GARDENER_SEAL("The Gardener seal: golems weed, fertilize and plant Cog & Cultivar crops.", "thaumaturge", "cultivar"),
     BREEDER_SEAL("The Breeder seal: golems run Assayers, Trial Beds and breeding Planter Beds.", "thaumaturge", "cultivar"),
+    ACOLYTE_SEAL("The Acolyte seal: golems serve blood altars.", "neovitae", "thaumaturge"),
     CHALK_CIRCLES("A chalk circle drawn over a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
     HELLFIRE_GATE("A Hellfire Forge above a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
     PEDESTAL_STATION("An arcane pedestal beside a belt or depot is a step in Create's assembly lines.", "create", "thaumaturge"),

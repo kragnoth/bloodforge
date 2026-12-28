@@ -56,7 +56,7 @@ public final class GardenerBehavior extends ErrandBehavior {
 
     @Override
     protected void plan(ServerLevel level, ISealEntity seal) {
-        Predicate<ResourceKey<Plant>> chosen = chosen(level, seal);
+        Predicate<ResourceKey<Plant>> chosen = Plants.chosen(level, seal);
         boolean hungry = false;
         planted = 0;
         searches = 0;

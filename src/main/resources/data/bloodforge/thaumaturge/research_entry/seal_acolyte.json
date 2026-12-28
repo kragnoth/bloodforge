@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "acolyte_seal"
+    }
+  ],
+  "category": "thaumaturge:golemancy",
+  "name": "research.bloodforge.seal_acolyte.title",
+  "parents": [
+    "thaumaturge:seal_use"
+  ],
+  "column": -3,
+  "row": 8,
+  "icons": [
+    "bloodforge:seal_acolyte"
+  ],
+  "stages": [
+    {
+      "text": "research.bloodforge.seal_acolyte.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:golemancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.bloodforge.seal_acolyte.stage_1",
+      "recipes": [
+        "bloodforge:infusion/seal_acolyte"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

@@ -23,6 +23,16 @@ SEALS = {
         "mark": [".ab....ab.", "abb....abb", ".b1....1b.", "..11..11..", "...1221...", "....22....", "...2332...",
                  "...3443...", "....33....", ".........."],
     },
+    "acolyte": {
+        "column": -3,
+        "from": "seal_use",
+        "aspects": {"victus": 20, "humanus": 10, "sensus": 10},
+        "components": ["neovitae:tabula_robur", "neovitae:rune_blank", "neovitae:tabula_rasa", "minecraft:red_candle",
+                       "minecraft:red_wool", "minecraft:glass_bottle"],
+        "notes": {"victus": 4, "humanus": 3, "instrumentum": 2},
+        "mark": ["....de....", "...deef...", "...eeff...", "....ff....", ".1......2.", ".11222233.", "..122233..",
+                 "....23....", "...2334...", "..223344.."],
+    },
 }
 
 
@@ -34,12 +44,13 @@ def write(path, value):
 
 GOLD = {"1": (255, 240, 110), "2": (240, 196, 62), "3": (205, 140, 38), "4": (138, 86, 26)}
 LEAF = {"a": (124, 214, 92), "b": (66, 160, 64), "c": (36, 104, 48)}
+BLOOD = {"d": (232, 84, 76), "e": (184, 28, 36), "f": (112, 10, 24)}
 
 
 def icon(blank, mark):
-    """Thaumaturge's blank seal, stamped in its gold with Cog & Cultivar's green."""
+    """Thaumaturge's blank seal, stamped in its gold with Cog & Cultivar's green or NeoVitae's red."""
     image = blank.convert("RGBA")
-    colours = GOLD | LEAF
+    colours = GOLD | LEAF | BLOOD
     for y, row in enumerate(mark):
         for x, cell in enumerate(row):
             if cell in colours:
@@ -50,6 +61,7 @@ def icon(blank, mark):
 for name, seal in SEALS.items():
     item = f"bloodforge:seal_{name}"
     conditions = [{"type": "bloodforge:feature", "feature": f"{name}_seal"}]
+    parent = f"thaumaturge:{seal.get('from', 'seal_harvest')}"
     text = f"research.bloodforge.seal_{name}"
     write(f"assets/bloodforge/items/seal_{name}.json", {"model": {"type": "minecraft:model", "model": f"bloodforge:item/seal_{name}"}})
     write(f"assets/bloodforge/models/item/seal_{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"bloodforge:item/seal_{name}"}})
@@ -60,7 +72,7 @@ for name, seal in SEALS.items():
         "neoforge:conditions": conditions,
         "type": "thaumaturge:infusion",
         "aspects": [{"aspect": f"thaumaturge:{a}", "amount": n} for a, n in seal["aspects"].items()],
-        "catalyst": "thaumaturge:seal_harvest",
+        "catalyst": parent,
         "components": seal["components"],
         "instability": 1,
         "research": {"entry": item},
@@ -70,7 +82,7 @@ for name, seal in SEALS.items():
         "neoforge:conditions": conditions,
         "category": "thaumaturge:golemancy",
         "name": f"{text}.title",
-        "parents": ["thaumaturge:seal_harvest"],
+        "parents": [parent],
         "column": seal["column"],
         "row": 8,
         "icons": [item],

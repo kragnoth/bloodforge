@@ -2,7 +2,6 @@ package com.kragnoth.bloodforge.golem;
 
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.cultivar.api.plant.Plant;
-import com.kragnoth.cultivar.content.vault.SeedVaultBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -13,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -29,6 +29,8 @@ import java.util.function.Predicate;
 /** What's in the Seed Vaults and tagged containers golems take from and bring back to. */
 final class Supplies {
     static final TagKey<Block> CONTAINERS = TagKey.create(Registries.BLOCK, Bloodforge.id("golem_supplies"));
+    /** Seeds and Seed Vaults are looked up only with Cog & Cultivar around. */
+    private static final boolean SEEDS = ModList.get().isLoaded("cultivar");
 
     record Find(BlockPos pos, ItemStack stack, long count, @Nullable ResourceKey<Plant> species, double score) {}
 
@@ -57,12 +59,16 @@ final class Supplies {
     }
 
     static boolean isStore(ServerLevel level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof SeedVaultBlockEntity || level.getBlockState(pos).is(CONTAINERS);
+        return vault(level, pos) != null || level.getBlockState(pos).is(CONTAINERS);
     }
 
     private static @Nullable ResourceHandler<ItemResource> at(ServerLevel level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof SeedVaultBlockEntity vault ? vault.automation
-                : level.getCapability(Capabilities.Item.BLOCK, pos, null);
+        var vault = vault(level, pos);
+        return vault != null ? vault : level.getCapability(Capabilities.Item.BLOCK, pos, null);
+    }
+
+    private static @Nullable ResourceHandler<ItemResource> vault(ServerLevel level, BlockPos pos) {
+        return SEEDS ? Plants.vault(level, pos) : null;
     }
 
     /** Best seeds first. */
@@ -70,8 +76,8 @@ final class Supplies {
         contents.clear();
         seeds.clear();
         for (BlockPos pos : stores) {
-            if (level.getBlockEntity(pos) instanceof SeedVaultBlockEntity vault) {
-                int version = vault.storage.version();
+            if (vault(level, pos) != null) {
+                int version = Plants.vaultVersion(level, pos);
                 contents.addAll(vaults.compute(pos, (key, shelf) ->
                         shelf != null && shelf.version == version ? shelf : new Shelf(version, read(pos))).finds);
             } else {
@@ -91,7 +97,7 @@ final class Supplies {
             ItemResource held = items.getResource(slot);
             if (held.isEmpty()) continue;
             ItemStack stack = held.toStack(1);
-            var species = Plants.species(stack, level);
+            var species = SEEDS ? Plants.species(stack, level) : null;
             finds.add(new Find(pos, stack, items.getAmountAsLong(slot), species, species == null ? 0 : Plants.score(stack, level)));
         }
         return finds;
@@ -123,6 +129,10 @@ final class Supplies {
 
     long count(ResourceKey<Plant> species) {
         return seeds.getOrDefault(species, 0L);
+    }
+
+    long count(Predicate<ItemStack> wanted) {
+        return contents.stream().filter(find -> wanted.test(find.stack)).mapToLong(Find::count).sum();
     }
 
     static ItemStack take(ServerLevel level, BlockPos pos, ItemStack kind, int amount) {

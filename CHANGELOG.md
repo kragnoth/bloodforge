@@ -19,3 +19,4 @@
 - Aspects and Thaumonomicon pages for the alloys, and JEI pages for everything that happens in the world.
 - Alloy rounds for Arsenal guns.
 - Links to Blightworks, Tarbound, Lineshaft, Hallmarked and Creepy Crawlies, and two magic crops for Cog & Cultivar.
+- Acolyte seal: golems serve blood altars.
