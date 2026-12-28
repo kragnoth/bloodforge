@@ -77,7 +77,7 @@ final class AlloyTests {
 
         var drops = new ArrayList<ItemEntity>();
         ToolEffects.modifyKillDrops(player, zombie, gear("hephaestus_tools:sword", "voidforged"), drops);
-        check(h, drops.size() == 1 && SpiritusHelper.getSpiritus(drops.getFirst().getItem(), SpiritusType.RAW) == 3, "reaping drops " + drops);
+        check(h, drops.size() == 1 && SpiritusHelper.getSpiritus(drops.getFirst().getItem(), SpiritusType.RAW) == Math.round(zombie.getMaxHealth() * 1.5) / 10.0, "reaping drops " + drops);
 
         var chest = armor("sanguine_thaumium");
         double[] saved = {0};
