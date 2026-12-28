@@ -5,6 +5,7 @@ import com.kragnoth.cultivar.api.CultivarRegistries;
 import com.kragnoth.cultivar.api.condition.GrowthCondition;
 import com.kragnoth.cultivar.api.plant.Mutation;
 import com.kragnoth.cultivar.api.plant.Plant;
+import com.kragnoth.cultivar.core.transfer.SlotInventory;
 import com.kragnoth.cultivar.content.assay.AssayingEngineBlockEntity;
 import com.kragnoth.cultivar.content.bed.BedMode;
 import com.kragnoth.cultivar.content.bed.PlanterBedBlockEntity;
@@ -66,12 +67,12 @@ public final class BreederBehavior extends ErrandBehavior {
     }
 
     @Override
-    protected void survey(ServerLevel level, List<BlockPos> cells) {
+    protected void survey(ServerLevel level, ISealEntity seal, List<BlockPos> cells) {
         assayers = leaders(level, cells, AssayingEngineBlockEntity.class, AssayingEngineBlockEntity::unit);
         trials = leaders(level, cells, TrialBedBlockEntity.class, TrialBedBlockEntity::plot);
         beds = leaders(level, cells, PlanterBedBlockEntity.class, PlanterBedBlockEntity::cachedNetwork);
         for (BlockPos pos : cells) {
-            if (level.getBlockEntity(pos) instanceof CropBlockEntity crop && crop.isCross() && !isOnMachine(level, pos)) frames.add(pos);
+            if (level.getBlockEntity(pos) instanceof CropBlockEntity crop && crop.isCross() && !isOnMachine(level, pos) && frames.add(pos)) seal.markChanged(level);
         }
         goals.keySet().retainAll(beds);
     }
@@ -121,9 +122,14 @@ public final class BreederBehavior extends ErrandBehavior {
         }
         if (queued >= BATCH * engine.unit().size() / 2) return;
         String purpose = "assay/" + at.asLong();
-        fetch(seal, purpose, supplies.any(AssayingEngineBlockEntity::isAssayable), BATCH);
+        fetch(seal, purpose, () -> supplies.any(stack -> AssayingEngineBlockEntity.isAssayable(stack) && engine.unit().stream()
+                .anyMatch(member -> fits(member.inventory, AssayingEngineBlockEntity.SEED_IN, stack))), BATCH, 0);
         deliver(seal, purpose, at, (world, stack) ->
                 world.getBlockEntity(at) instanceof AssayingEngineBlockEntity unit ? unit.insertIntoUnit(stack) : stack);
+    }
+
+    private static boolean fits(SlotInventory inventory, int slot, ItemStack stack) {
+        return inventory.insertItem(slot, stack.copyWithCount(1), true).isEmpty();
     }
 
     // Finding new crosses
@@ -147,15 +153,25 @@ public final class BreederBehavior extends ErrandBehavior {
             var a = key(cross.parentA());
             var b = key(cross.parentB());
             if (knows(data, cross) || !obtainable(stocked, a) || !obtainable(stocked, b)) continue;
+            int more = (wanted.contains(a) ? 0 : 1) + (wanted.contains(b) || a.equals(b) ? 0 : 1);
+            if (wanted.size() + more > plot.size() * TrialBedBlockEntity.SEED_SLOTS) continue;
             wanted.add(a);
             wanted.add(b);
-            if (wanted.size() >= plot.size() * TrialBedBlockEntity.SEED_SLOTS) break;
         }
         for (var species : wanted) {
             if (stocked.getOrDefault(species, 0) >= TRIAL_SEEDS / 2) continue;
             String purpose = "trial/" + species.identifier() + "/" + at.asLong();
-            var find = supplies.worst(seed -> species.equals(seed.species()) && isReady(seed.stack()));
-            fetch(seal, purpose, find, (int) Math.min(TRIAL_SEEDS, supplies.count(species) - 1));
+            if (!isUnderWay(purpose)) {
+                var find = supplies.worst(seed -> species.equals(seed.species()) && isReady(seed.stack()));
+                if (find == null) continue;
+                if (plot.stream().noneMatch(member -> fitsTrial(member, find.stack()))) {
+                    clearTrial(level, seal, plot, wanted);
+                    continue;
+                }
+                fetch(seal, purpose, () -> find, TRIAL_SEEDS, 1);
+            } else {
+                fetch(seal, purpose, () -> null, TRIAL_SEEDS, 1);
+            }
             deliver(seal, purpose, at, (world, stack) -> {
                 if (!(world.getBlockEntity(at) instanceof TrialBedBlockEntity target)) return stack;
                 ItemStack rest = stack;
@@ -166,6 +182,23 @@ public final class BreederBehavior extends ErrandBehavior {
                 }
                 return rest;
             });
+        }
+    }
+
+    private static boolean fitsTrial(TrialBedBlockEntity bed, ItemStack stack) {
+        for (int slot = 0; slot < TrialBedBlockEntity.SEED_SLOTS; slot++) {
+            if (fits(bed.inventory, slot, stack)) return true;
+        }
+        return false;
+    }
+
+    /** Makes room by taking out seeds no trial needs any more. */
+    private void clearTrial(ServerLevel level, ISealEntity seal, List<TrialBedBlockEntity> plot, Set<ResourceKey<Plant>> wanted) {
+        for (var member : plot) {
+            for (int slot = 0; slot < TrialBedBlockEntity.SEED_SLOTS; slot++) {
+                var species = Plants.species(member.inventory.getStackInSlot(slot), level);
+                if (species != null && !wanted.contains(species)) collect(seal, member.getBlockPos(), slot);
+            }
         }
     }
 
@@ -225,7 +258,7 @@ public final class BreederBehavior extends ErrandBehavior {
         }
     }
 
-    private static void touch(com.kragnoth.cultivar.core.transfer.SlotInventory inventory, int slot) {
+    private static void touch(SlotInventory inventory, int slot) {
         inventory.setStackInSlot(slot, inventory.getStackInSlot(slot));
     }
 
@@ -237,6 +270,7 @@ public final class BreederBehavior extends ErrandBehavior {
             return;
         }
         var plot = first.cachedNetwork();
+        if (!claim(level, plot.stream().map(BlockEntity::getBlockPos).min(Comparator.comparingLong(BlockPos::asLong)).orElse(at))) return;
         for (var bed : plot) {
             for (int slot = PlanterBedBlockEntity.OUT_START; slot < PlanterBedBlockEntity.SLOTS; slot++) {
                 if (Plants.species(bed.inventory.getStackInSlot(slot), level) != null) collect(seal, bed.getBlockPos(), slot);
@@ -256,18 +290,18 @@ public final class BreederBehavior extends ErrandBehavior {
             }
             goals.put(at, goal);
         }
+        // The bed plants from its own stock too, so only the parents may stay in it.
+        for (var bed : plot) {
+            for (int slot = PlanterBedBlockEntity.SEEDS; slot < PlanterBedBlockEntity.SEED_SLOTS; slot++) {
+                var species = Plants.species(bed.inventory.getStackInSlot(slot), level);
+                if (species != null && !species.equals(key(goal.parentA())) && !species.equals(key(goal.parentB()))) collect(seal, bed.getBlockPos(), slot);
+            }
+        }
         for (var bed : plot) {
             BlockPos ground = bed.getBlockPos();
             if (isFrameSquare(ground)) continue;
             // Diagonals take turns, so every frame has both parents beside it.
-            place(level, seal, bed, (ground.getX() & 1) == 0 ? key(goal.parentA()) : key(goal.parentB()));
-        }
-        var parents = Set.of(key(goal.parentA()), key(goal.parentB()));
-        for (var bed : plot) {
-            for (int slot = PlanterBedBlockEntity.SEEDS; slot < PlanterBedBlockEntity.SEED_SLOTS; slot++) {
-                var species = Plants.species(bed.inventory.getStackInSlot(slot), level);
-                if (species != null && !parents.contains(species)) collect(seal, bed.getBlockPos(), slot);
-            }
+            place(level, seal, plot, bed, (ground.getX() & 1) == 0 ? key(goal.parentA()) : key(goal.parentB()));
         }
     }
 
@@ -278,10 +312,10 @@ public final class BreederBehavior extends ErrandBehavior {
     /** Known or asked for by the seal's filter, still short in store, both parents at hand, and possible on this plot. */
     private boolean worthBreeding(ServerLevel level, ISealEntity seal, List<PlanterBedBlockEntity> plot, Mutation cross, LedgerItem.Data known) {
         var child = key(cross.child());
-        boolean asked = seal.filter().filter(filter -> filter.stacks().stream().anyMatch(is(level, child))).isPresent();
+        boolean asked = seal.filter().filter(filter -> !filter.isBlacklist() && filter.stacks().stream().anyMatch(is(level, child))).isPresent();
         if (supplies.count(child) >= ENOUGH || !asked && !knows(known, cross) || !chosen(level, seal).test(child)) return false;
         for (var parent : List.of(key(cross.parentA()), key(cross.parentB()))) {
-            if (supplies.count(parent) == 0 && plot.stream().noneMatch(bed -> parent.equals(growing(level, bed.getBlockPos().above())))) return false;
+            if (supplies.count(parent) == 0 && !isInHand(is(level, parent)) && plot.stream().noneMatch(bed -> parent.equals(growing(level, bed.getBlockPos().above())))) return false;
         }
         return plot.stream().filter(bed -> isFrameSquare(bed.getBlockPos())).anyMatch(bed ->
                 level.getBlockEntity(bed.getBlockPos().above()) instanceof CropBlockEntity crop
@@ -293,17 +327,24 @@ public final class BreederBehavior extends ErrandBehavior {
                 ? crop.genome().species().unwrapKey().orElse(null) : null;
     }
 
-    private void place(ServerLevel level, ISealEntity seal, PlanterBedBlockEntity bed, ResourceKey<Plant> parent) {
+    private void place(ServerLevel level, ISealEntity seal, List<PlanterBedBlockEntity> plot, PlanterBedBlockEntity bed, ResourceKey<Plant> parent) {
         BlockPos at = bed.getBlockPos().above();
         if (!(level.getBlockEntity(at) instanceof CropBlockEntity crop) || crop.isSegment() || crop.isCross() || parent.equals(growing(level, at))) return;
-        var seed = supplies.best(find -> parent.equals(find.species()));
-        if (seed == null) return;
+        String purpose = "breed/" + parent.identifier() + "/" + at.asLong();
         if (crop.hasPlant()) {
-            lift(seal, at, false);
+            if (supplies.count(parent) == 0) return;
+            boolean stocked = false;
+            for (var member : plot) {
+                for (int slot = PlanterBedBlockEntity.SEEDS; slot < PlanterBedBlockEntity.SEED_SLOTS; slot++) {
+                    if (member.inventory.getStackInSlot(slot).isEmpty()) continue;
+                    stocked = true;
+                    collect(seal, member.getBlockPos(), slot);
+                }
+            }
+            if (!stocked) lift(seal, at, false);
             return;
         }
-        String purpose = "breed/" + parent.identifier() + "/" + at.asLong();
-        fetch(seal, purpose, seed, 1);
+        fetch(seal, purpose, () -> supplies.best(find -> parent.equals(find.species())), 1, 0);
         deliver(seal, purpose, at, (world, stack) -> {
             var genome = Plants.genome(stack, world);
             boolean planted = genome != null && world.getBlockEntity(at) instanceof CropBlockEntity spot && spot.plant(genome, stack);
@@ -312,17 +353,19 @@ public final class BreederBehavior extends ErrandBehavior {
     }
 
     private void collectFromFrames(ServerLevel level, ISealEntity seal) {
-        frames.removeIf(pos -> level.isLoaded(pos) && (!(level.getBlockEntity(pos) instanceof CropBlockEntity crop)
+        boolean changed = frames.removeIf(pos -> level.isLoaded(pos) && (!(level.getBlockEntity(pos) instanceof CropBlockEntity crop)
                 || !crop.isCross() && !crop.hasPlant() || isOnMachine(level, pos)));
+        if (changed) seal.markChanged(level);
         for (BlockPos pos : frames) {
-            if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof CropBlockEntity crop && !crop.isCross() && !supplies.isEmpty()) lift(seal, pos, true);
+            if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof CropBlockEntity crop && !crop.isCross()) lift(seal, pos, true);
         }
     }
 
     /** Takes the plant out as a seed, and crosses the trellis again if it was a frame. */
     private void lift(ISealEntity seal, BlockPos at, boolean frame) {
+        if (!canLift(supplies.level(), at)) return;
         errand(seal, "lift/" + at.asLong(), at, ErrandBehavior::isFree, (level, golem) -> {
-            if (!(level.getBlockEntity(at) instanceof CropBlockEntity crop) || !crop.hasPlant() || crop.isCross()) return;
+            if (!canLift(level, at) || !(level.getBlockEntity(at) instanceof CropBlockEntity crop)) return;
             ItemStack seed = crop.seedStack();
             crop.uproot();
             if (frame) level.setBlock(at, level.getBlockState(at).setValue(TrellisBlock.CROSS, true), Block.UPDATE_ALL);
@@ -330,25 +373,38 @@ public final class BreederBehavior extends ErrandBehavior {
         });
     }
 
+    private boolean canLift(ServerLevel level, BlockPos at) {
+        return level.getBlockEntity(at) instanceof CropBlockEntity crop && crop.hasPlant() && !crop.isCross() && supplies.hasRoom(crop.seedStack());
+    }
+
     private void stockUp(ISealEntity seal, BlockPos at, List<PlanterBedBlockEntity> plot, int slot, Predicate<ItemStack> kind) {
         if (plot.stream().anyMatch(bed -> !bed.inventory.getStackInSlot(slot).isEmpty())) return;
         String purpose = "bed" + slot + "/" + at.asLong();
-        fetch(seal, purpose, supplies.any(kind), BATCH);
+        fetch(seal, purpose, () -> supplies.any(kind), BATCH, 0);
         deliver(seal, purpose, at, (level, stack) ->
                 level.getBlockEntity(at) instanceof PlanterBedBlockEntity bed ? bed.inventory.insertItem(slot, stack, false) : stack);
     }
 
-    /** Seeds in a machine's slot go back to the store. */
+    /** Seeds in a machine's slot go back to the store, if it has room for them. */
     private void collect(ISealEntity seal, BlockPos at, int slot) {
-        if (supplies.isEmpty()) return;
+        SlotInventory now = inventory(supplies.level(), at);
+        if (now == null) return;
+        ItemStack kind = now.getStackInSlot(slot).copy();
+        if (kind.isEmpty() || !supplies.hasRoom(kind)) return;
         errand(seal, "collect/" + at.asLong() + "/" + slot, at, ErrandBehavior::isFree, (level, golem) -> {
-            var inventory = switch (level.getBlockEntity(at)) {
-                case AssayingEngineBlockEntity engine -> engine.inventory;
-                case PlanterBedBlockEntity bed -> bed.inventory;
-                case null, default -> null;
-            };
-            if (inventory != null) bringBack(level, golem, inventory.extractItem(slot, 64, false));
+            SlotInventory inventory = inventory(level, at);
+            if (inventory == null || !ItemStack.isSameItemSameComponents(inventory.getStackInSlot(slot), kind) || !supplies.hasRoom(kind)) return;
+            bringBack(level, golem, inventory.extractItem(slot, golem.hands().room(kind), false));
         });
+    }
+
+    private static @Nullable SlotInventory inventory(ServerLevel level, BlockPos at) {
+        return switch (level.getBlockEntity(at)) {
+            case AssayingEngineBlockEntity engine -> engine.inventory;
+            case PlanterBedBlockEntity bed -> bed.inventory;
+            case TrialBedBlockEntity bed -> bed.inventory;
+            case null, default -> null;
+        };
     }
 
     private static Predicate<ItemStack> is(ServerLevel level, ResourceKey<Plant> species) {
@@ -361,11 +417,5 @@ public final class BreederBehavior extends ErrandBehavior {
 
     private static boolean knows(LedgerItem.Data data, Mutation cross) {
         return data.knows(key(cross.parentA())) && data.knows(key(cross.parentB())) && data.knows(key(cross.child()));
-    }
-
-    @Override
-    protected boolean isOurs(ServerLevel level, ItemStack stack) {
-        return super.isOurs(level, stack) || FertilizerLookup.forItem(level, stack).isPresent()
-                || stack.getItem() instanceof BlockItem item && item.getBlock() instanceof TrellisBlock;
     }
 }

@@ -39,7 +39,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
@@ -55,6 +58,8 @@ final class GolemFarmingTests {
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("golem_harvests_in_place", GolemFarmingTests::harvestsInPlace);
         tests.put("golem_gardener", GolemFarmingTests::gardener);
+        tests.put("golem_seals_share_a_double_chest", GolemFarmingTests::sharesDoubleChest);
+        tests.put("golem_leaves_what_has_no_room", GolemFarmingTests::leavesWithoutRoom);
         tests.put("golem_breeder_assays", GolemFarmingTests::assays);
         tests.put("golem_breeder_stocks_trials", GolemFarmingTests::stocksTrials);
         tests.put("golem_breeder_breeds", GolemFarmingTests::breeds);
@@ -80,13 +85,17 @@ final class GolemFarmingTests {
     }
 
     private static void work(GameTestHelper h, Identifier seal) {
+        work(h, seal, new BlockPos(5, 0, 5));
+    }
+
+    private static void work(GameTestHelper h, Identifier seal, BlockPos where) {
         var level = h.getLevel();
         var player = FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("farmer".getBytes()), "farmer"));
-        SealPos pos = new SealPos(h.absolutePos(new BlockPos(5, 0, 5)), Direction.UP);
+        SealPos pos = new SealPos(h.absolutePos(where), Direction.UP);
         SealHandler.place(level, pos, seal, GolemHelper.sealType(seal).orElseThrow(), player);
         SealHandler.lookup(level, pos).setArea(new BlockPos(6, 4, 6));
         var golem = TTEntities.THAUMATURGE_GOLEM.get().create(level, EntitySpawnReason.MOB_SUMMONED);
-        BlockPos at = h.absolutePos(new BlockPos(5, 1, 5));
+        BlockPos at = h.absolutePos(where.above());
         golem.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
         golem.setValidSpawn();
         golem.setOwner(player);
@@ -144,6 +153,38 @@ final class GolemFarmingTests {
             check(h, count(chest, seeds(h, "wheat", true, 1)) == 1, "the last seed should stay");
             check(h, weedy.stage() > 0, "never fertilized");
         });
+    }
+
+    /** Two seals over one double chest with two seeds and two empty trellises: one seed is planted, one stays, nobody dithers. */
+    private static void sharesDoubleChest(GameTestHelper h) {
+        var chest = chest(h, seeds(h, "wheat", true, 2));
+        h.setBlock(CHEST, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.TYPE, ChestType.LEFT));
+        h.setBlock(CHEST.east(), Blocks.CHEST.defaultBlockState().setValue(ChestBlock.TYPE, ChestType.RIGHT));
+        chest.setItem(0, seeds(h, "wheat", true, 2));
+        var one = trellis(h, new BlockPos(3, 1, 7));
+        var two = trellis(h, new BlockPos(8, 1, 7));
+        work(h, Bloodforge.id("gardener"));
+        work(h, Bloodforge.id("breeder"), new BlockPos(6, 0, 5));
+        h.runAfterDelay(500, () -> {
+            check(h, one.hasPlant() != two.hasPlant(), "planted: " + one.hasPlant() + ", " + two.hasPlant());
+            check(h, count(chest, seeds(h, "wheat", true, 1)) == 1, "the last seed should stay");
+            h.succeed();
+        });
+    }
+
+    private static void leavesWithoutRoom(GameTestHelper h) {
+        var chest = chest(h);
+        for (int i = 0; i < chest.getContainerSize(); i++) chest.setItem(i, new ItemStack(Items.STONE, 64));
+        BlockPos at = new BlockPos(8, 1, 7);
+        h.setBlock(at, AssayModule.ENGINE.get());
+        var engine = h.getBlockEntity(at, AssayingEngineBlockEntity.class);
+        engine.inventory.setStackInSlot(AssayingEngineBlockEntity.SEED_OUT, seeds(h, "wheat", true, 3));
+        work(h, Bloodforge.id("breeder"));
+        h.runAfterDelay(200, () -> {
+            check(h, engine.inventory.getStackInSlot(AssayingEngineBlockEntity.SEED_OUT).getCount() == 3, "taken with nowhere to put it");
+            chest.setItem(0, ItemStack.EMPTY);
+        });
+        h.runAfterDelay(201, () -> h.succeedWhen(() -> check(h, count(chest, seeds(h, "wheat", true, 1)) == 3, "not stored yet")));
     }
 
     private static void assays(GameTestHelper h) {

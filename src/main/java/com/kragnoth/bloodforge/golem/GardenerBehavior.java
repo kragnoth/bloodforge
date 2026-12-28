@@ -32,18 +32,20 @@ public final class GardenerBehavior extends ErrandBehavior {
     private static final int CARRY = 8;
     private static final int PLANT_JOBS = 8;
     private static final int RETRY_TICKS = 1200;
+    private static final int NO_SEED_TICKS = 200;
     private static final String FERTILIZER = "fertilizer";
 
     private final Map<BlockPos, Long> refused = new HashMap<>();
     private List<BlockPos> plots = List.of();
     private int planted;
+    private int searches;
 
     public GardenerBehavior() {
         super(Feature.GARDENER_SEAL);
     }
 
     @Override
-    protected void survey(ServerLevel level, List<BlockPos> cells) {
+    protected void survey(ServerLevel level, ISealEntity seal, List<BlockPos> cells) {
         plots = cells.stream().filter(pos -> Plants.isPlant(level, pos) || level.getBlockState(pos).getBlock() instanceof FarmlandBlock).toList();
         refused.values().removeIf(until -> until < level.getGameTime());
     }
@@ -53,6 +55,7 @@ public final class GardenerBehavior extends ErrandBehavior {
         Predicate<ResourceKey<Plant>> chosen = chosen(level, seal);
         boolean hungry = false;
         planted = 0;
+        searches = 0;
         for (BlockPos pos : plots) {
             if (level.getBlockState(pos).getBlock() instanceof FarmlandBlock) {
                 if (seal.setting(PLANT) && level.getBlockState(pos.above()).isAir()) plant(level, seal, pos.above(), chosen);
@@ -78,7 +81,7 @@ public final class GardenerBehavior extends ErrandBehavior {
             }
         }
         if (hungry) {
-            fetch(seal, FERTILIZER, supplies.any(stack -> FertilizerLookup.forItem(level, stack).isPresent()), CARRY);
+            fetch(seal, FERTILIZER, () -> supplies.any(stack -> FertilizerLookup.forItem(level, stack).isPresent()), CARRY, 0);
         }
     }
 
@@ -116,13 +119,23 @@ public final class GardenerBehavior extends ErrandBehavior {
 
     /** The best seed that suits the soil, and never the last of its kind. */
     private void plant(ServerLevel level, ISealEntity seal, BlockPos at, Predicate<ResourceKey<Plant>> chosen) {
-        if (planted++ >= PLANT_JOBS) return;
         String purpose = "plant/" + at.asLong();
-        boolean trellis = level.getBlockEntity(at) instanceof CropBlockEntity;
-        fetch(seal, purpose, supplies.best(seed -> seed.species() != null && chosen.test(seed.species())
-                && supplies.count(seed.species()) > 1
-                && (trellis || seed.stack().getItem() instanceof CultivarSeedItem)
-                && FieldPlanting.soilAccepts(level, at, Plants.genome(seed.stack(), level))), 1);
+        Supplies.Find find = null;
+        if (!isUnderWay(purpose)) {
+            if (planted >= PLANT_JOBS || refused.getOrDefault(at, 0L) > level.getGameTime() || searches++ >= PLANT_JOBS) return;
+            boolean trellis = level.getBlockEntity(at) instanceof CropBlockEntity;
+            find = supplies.best(seed -> seed.species() != null && chosen.test(seed.species())
+                    && supplies.count(seed.species()) > 1
+                    && (trellis || seed.stack().getItem() instanceof CultivarSeedItem)
+                    && FieldPlanting.soilAccepts(level, at, Plants.genome(seed.stack(), level)));
+            if (find == null) {
+                refused.put(at, level.getGameTime() + NO_SEED_TICKS);
+                return;
+            }
+        }
+        planted++;
+        Supplies.Find seed = find;
+        fetch(seal, purpose, () -> seed, 1, 1);
         deliver(seal, purpose, at, GardenerBehavior::sow);
     }
 
@@ -139,10 +152,5 @@ public final class GardenerBehavior extends ErrandBehavior {
 
     private interface Sowing {
         ItemStack sow(ServerLevel level, BlockPos at, ItemStack stack);
-    }
-
-    @Override
-    protected boolean isOurs(ServerLevel level, ItemStack stack) {
-        return super.isOurs(level, stack) || FertilizerLookup.forItem(level, stack).isPresent();
     }
 }

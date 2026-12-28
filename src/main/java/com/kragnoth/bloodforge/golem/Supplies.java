@@ -10,6 +10,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -33,10 +36,22 @@ final class Supplies {
     private final List<BlockPos> stores;
     private final List<Find> contents = new ArrayList<>();
     private final Map<ResourceKey<Plant>, Long> seeds = new HashMap<>();
+    private final Map<BlockPos, Shelf> vaults = new HashMap<>();
 
-    Supplies(ServerLevel level, List<BlockPos> stores) {
+    private record Shelf(int version, List<Find> finds) {}
+
+    Supplies(ServerLevel level, List<BlockPos> cells) {
         this.level = level;
-        this.stores = stores;
+        this.stores = new ArrayList<>();
+        for (BlockPos pos : cells) {
+            if (isStore(level, pos) && !stores.contains(otherHalf(level.getBlockState(pos), pos))) stores.add(pos);
+        }
+    }
+
+    /** Both halves of a double chest open the same inventory. */
+    private static @Nullable BlockPos otherHalf(BlockState state, BlockPos pos) {
+        return state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE
+                ? pos.relative(ChestBlock.getConnectedDirection(state)) : null;
     }
 
     static boolean isStore(ServerLevel level, BlockPos pos) {
@@ -48,21 +63,36 @@ final class Supplies {
                 : level.getCapability(Capabilities.Item.BLOCK, pos, null);
     }
 
+    /** Best seeds first. */
     void refresh() {
         contents.clear();
         seeds.clear();
         for (BlockPos pos : stores) {
-            var items = at(level, pos);
-            for (int slot = 0; items != null && slot < items.size(); slot++) {
-                ItemResource held = items.getResource(slot);
-                if (held.isEmpty()) continue;
-                ItemStack stack = held.toStack(1);
-                long count = items.getAmountAsLong(slot);
-                var species = Plants.species(stack, level);
-                contents.add(new Find(pos, stack, count, species, species == null ? 0 : Plants.score(stack, level)));
-                if (species != null) seeds.merge(species, count, Long::sum);
+            if (level.getBlockEntity(pos) instanceof SeedVaultBlockEntity vault) {
+                int version = vault.storage.version();
+                contents.addAll(vaults.compute(pos, (key, shelf) ->
+                        shelf != null && shelf.version == version ? shelf : new Shelf(version, read(pos))).finds);
+            } else {
+                contents.addAll(read(pos));
             }
         }
+        contents.sort(Comparator.comparingDouble(Find::score).reversed());
+        for (Find find : contents) {
+            if (find.species != null) seeds.merge(find.species, find.count, Long::sum);
+        }
+    }
+
+    private List<Find> read(BlockPos pos) {
+        List<Find> finds = new ArrayList<>();
+        var items = at(level, pos);
+        for (int slot = 0; items != null && slot < items.size(); slot++) {
+            ItemResource held = items.getResource(slot);
+            if (held.isEmpty()) continue;
+            ItemStack stack = held.toStack(1);
+            var species = Plants.species(stack, level);
+            finds.add(new Find(pos, stack, items.getAmountAsLong(slot), species, species == null ? 0 : Plants.score(stack, level)));
+        }
+        return finds;
     }
 
     ServerLevel level() {
@@ -73,16 +103,16 @@ final class Supplies {
         return stores;
     }
 
-    boolean isEmpty() {
-        return stores.isEmpty();
+    boolean hasRoom(ItemStack stack) {
+        return stores.stream().anyMatch(pos -> hasRoom(level, pos, stack));
     }
 
     @Nullable Find best(Predicate<Find> wanted) {
-        return contents.stream().filter(wanted).max(Comparator.comparingDouble(Find::score)).orElse(null);
+        return contents.stream().filter(wanted).findFirst().orElse(null);
     }
 
     @Nullable Find worst(Predicate<Find> wanted) {
-        return contents.stream().filter(wanted).min(Comparator.comparingDouble(Find::score)).orElse(null);
+        return contents.stream().filter(wanted).reduce((better, worse) -> worse).orElse(null);
     }
 
     @Nullable Find any(Predicate<ItemStack> wanted) {

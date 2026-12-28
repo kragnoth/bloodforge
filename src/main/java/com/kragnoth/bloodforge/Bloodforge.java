@@ -3,6 +3,7 @@ package com.kragnoth.bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
 import com.kragnoth.bloodforge.golem.GolemFarming;
+import com.kragnoth.bloodforge.golem.RestingSeals;
 import com.kragnoth.bloodforge.line.Stations;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -23,6 +24,8 @@ public class Bloodforge {
                 event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, id("feature"), () -> FeatureCondition.CODEC));
         if (Feature.GARDENER_SEAL.available()) {
             GolemFarming.register(modBus);
+        } else if (ModList.get().isLoaded("thaumaturge")) {
+            RestingSeals.register(modBus);
         }
         if (ModList.get().isLoaded("create")) {
             Stations.register(modBus);

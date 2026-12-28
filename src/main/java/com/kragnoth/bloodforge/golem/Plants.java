@@ -1,6 +1,7 @@
 package com.kragnoth.bloodforge.golem;
 
 import com.kragnoth.bloodforge.config.Feature;
+import com.kragnoth.cultivar.content.bed.BedMode;
 import com.kragnoth.cultivar.api.crop.PlantHolder;
 import com.kragnoth.cultivar.api.genetics.Genome;
 import com.kragnoth.cultivar.api.plant.Plant;
@@ -34,7 +35,7 @@ public final class Plants {
     static boolean isMachineRun(Level level, BlockPos soil) {
         return switch (level.getBlockEntity(soil)) {
             case TrialBedBlockEntity ignored -> true;
-            case PlanterBedBlockEntity bed -> bed.getSpeed() != 0;
+            case PlanterBedBlockEntity bed -> bed.getSpeed() != 0 || bed.plotMode() == BedMode.BREED;
             case null, default -> false;
         };
     }
