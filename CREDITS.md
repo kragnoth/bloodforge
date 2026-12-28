@@ -4,7 +4,7 @@ Bloodforge's own code and data are MIT. Some art is built from the mods it links
 
 - **Control Seals** (`seal_gardener`, `seal_breeder`, `seal_acolyte`): Thaumaturge's blank seal by Leclowndu93150, with new markings. Thaumaturge's art belongs to its authors and isn't covered by Bloodforge's MIT license.
 - **Alloys** (ingots, nuggets, plates and blocks): shapes from Creative Engineering's steel, Hephaestus's steel, Thaumaturge's thaumium and void metal, NeoVitae's hellforged and Create's sturdy sheet, recoloured and blended by `tools/gen_alloy_assets.py`. Each shape remains under its own mod's license.
-- **The Last Lantern**: modelled after NeoVitae's blood lantern, with colours from Creative Engineering's steel rod and the flame from Create's Blaze Burner, by `tools/gen_lantern.py`.
+- **The Last Lantern**: modelled after NeoVitae's blood lantern, with colours from Creative Engineering's steel rod and the flame from Create's Blaze Burner, by `tools/gen_lantern.py`. The held one is Minecraft's own lantern, recoloured.
 - **Seared and unfinished tabulae**: NeoVitae's Tabula Rasa, recoloured by `tools/gen_slates.py`.
 - **Eldritch key**: NeoVitae's standard key with Thaumaturge's eldritch eye, by `tools/gen_wing.py`. The rooms are built from Thaumaturge's blocks.
 - **Ichor**: NeoVitae's Essentia Vitae, recoloured by `tools/gen_extras.py`.

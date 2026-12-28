@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "flame=blood": {
+      "model": "bloodforge:block/last_lantern_blood"
+    },
+    "flame=vis": {
+      "model": "bloodforge:block/last_lantern_vis"
+    },
+    "flame=fuel": {
+      "model": "bloodforge:block/last_lantern_fuel"
+    },
+    "flame=none": {
+      "model": "bloodforge:block/last_lantern_none"
+    },
+    "flame=out": {
+      "model": "bloodforge:block/last_lantern_out"
+    }
+  }
+}

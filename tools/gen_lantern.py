@@ -1,8 +1,9 @@
 """Draws the Last Lantern after NeoVitae's blood lantern, with Creative Engineering's steel and Create's blaze flame, and writes its data.
+The held one is Minecraft's own lantern, recoloured, from the jars in build/moddev/artifacts.
 
 Usage: python3 tools/gen_lantern.py [--mc 1.21.1] [libs folder]"""
-import json
-from gen_alloy_assets import ARSENAL, ASSETS, C, DATA, E, EDGE, GOLD, VOID, art, light, picture, ramp, save
+import io, json, zipfile
+from gen_alloy_assets import OLD, ROOT, ARSENAL, ASSETS, C, DATA, E, EDGE, GOLD, VOID, art, light, picture, ramp, save
 from PIL import Image
 
 rod, fire = art(E, "item/steel_rod"), art(C, "block/blaze_burner_flame")
@@ -71,6 +72,48 @@ def model(name):
 save(ASSETS / "items/last_lantern.json", {"model": {
     "type": "minecraft:select", "property": "minecraft:component", "component": "bloodforge:lantern_flame",
     "cases": [{"when": name, "model": model(name)} for name in FLAMES if name != "none"], "fallback": model("none")}})
+LANTERN = "assets/minecraft/textures/block/lantern.png"
+with next(z for z in map(zipfile.ZipFile, sorted((ROOT / "build/moddev/artifacts").glob("*.jar"))) if LANTERN in z.namelist()) as z:
+    vanilla = Image.open(io.BytesIO(z.read(LANTERN))).convert("RGBA")
+    shape = json.loads(z.read("assets/minecraft/models/block/template_lantern.json"))["elements"]
+# Glowing panes just outside the glass, for the lit ones.
+pane = {"uv": [1, 3, 5, 8], "texture": "#lantern"}
+glow = {"shade": False, **({"neoforge_data": {"block_light": 15, "sky_light": 15}} if OLD else {"light_emission": 15})}
+panes = [{"from": [6, 1, 4.98], "to": [10, 6, 11.02], **glow, "faces": {"north": pane, "south": pane}},
+         {"from": [4.98, 1, 6], "to": [11.02, 6, 10], **glow, "faces": {"west": pane, "east": pane}}]
+
+
+def held(colors):
+    """Purple metal with a teal rim, steel posts and gold corners around the flame."""
+    out = vanilla.copy()
+    for top in range(0, vanilla.height, 16):
+        for y in range(16):
+            for x in range(16):
+                pixel = vanilla.getpixel((x, top + y))
+                if not pixel[3]:
+                    continue
+                side = x < 6 and y < 9
+                if side and y in (2, 8) and x in (0, 5):
+                    new = ramp(GOLD, 0.7)
+                elif side and y in (1, 2):
+                    new = ramp(EDGE, 0.85 if x in (2, 3) else 0.5)
+                elif side and 2 < y < 8 and x in (0, 5):
+                    new = steel[-2] if x == 0 else steel[len(steel) // 2]
+                elif side and 2 < y < 8:
+                    new = ramp(colors, (light(pixel) - 0.42) / 0.55)
+                else:
+                    new = ramp(VOID, 0.4 + (light(pixel) - 0.15) * 2.4)
+                out.putpixel((x, top + y), (*new, 255))
+    return out
+
+
+for name, colors in FLAMES.items():
+    path = ASSETS / f"textures/block/last_lantern_{name}.png"
+    picture(path, held(colors))
+    save(path.with_name(path.name + ".mcmeta"), {"animation": {"frametime": 8}})
+    save(ASSETS / f"models/block/last_lantern_{name}.json", {"parent": "minecraft:block/template_lantern", **({"render_type": "minecraft:cutout"} if OLD else {}),
+                                                             "textures": {"lantern": f"bloodforge:block/last_lantern_{name}"}, **({"elements": shape + panes} if name in ("blood", "vis", "fuel") else {})})
+save(ASSETS / "blockstates/last_lantern.json", {"variants": {f"flame={name}": {"model": f"bloodforge:block/last_lantern_{name}"} for name in FLAMES}})
 save(ASSETS / "blockstates/lantern_glow.json", {"variants": {"": {"model": "minecraft:block/air"}}})
 
 ON = [{"type": "bloodforge:feature", "feature": "last_lantern"}]
@@ -106,6 +149,8 @@ path.write_text(json.dumps(json.loads(path.read_text()) | {
     "item.bloodforge.lantern_frame": "Lantern Frame",
     "item.bloodforge.unfinished_last_lantern": "Unfinished Last Lantern",
     "bloodforge.configuration.last_lantern": "The Last Lantern",
+    "block.bloodforge.last_lantern": "The Last Lantern",
+    "bloodforge.configuration.held_lantern": "3D held lantern",
     "tooltip.bloodforge.lantern.empty": "Fill it with blood or refined fuel, or use it to draw vis from the aura",
     "tooltip.bloodforge.lantern.blood": "Burning blood: about %s min",
     "tooltip.bloodforge.lantern.vis": "Burning vis: about %s min",
