@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "gardener_seal"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "bloodforge:seal_gardener"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.golems.gardener"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.golems.gardener.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bloodforge:seal_gardener"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

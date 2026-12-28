@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "mob_melting"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "hephaestus:smeltery_controller"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.metal.melted_mob"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.metal.melted_mob.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "bloodforge:deed",
+      "conditions": {
+        "deed": "melted_mob"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

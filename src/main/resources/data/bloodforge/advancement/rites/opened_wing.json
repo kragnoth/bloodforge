@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "eldritch_wing"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "bloodforge:eldritch_key"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.rites.opened_wing"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.rites.opened_wing.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "bloodforge:deed",
+      "conditions": {
+        "deed": "opened_wing"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

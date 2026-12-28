@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.casting;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.kragnoth.bloodforge.config.Feature;
 import com.simibubi.create.api.behaviour.spouting.BlockSpoutingBehaviour;
 import com.simibubi.create.content.fluids.spout.SpoutBlockEntity;
@@ -46,7 +47,10 @@ public final class SpoutCasting {
         }
         if (!Feature.SPOUT_CASTING.on()) return 0;
         var mould = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP);
-        return mould == null ? 0 : mould.fill(fluid.copy(), simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE);
+        if (mould == null) return 0;
+        int filled = mould.fill(fluid.copy(), simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE);
+        if (!simulate && filled > 0) Deeds.near(level, pos, "spout_cast");
+        return filled;
     }
 
     public interface Spout {
@@ -86,6 +90,7 @@ public final class SpoutCasting {
         ((Spout) spout).bloodforge$setFluid(fluid);
         spout.sendSplash = true;
         spout.notifyUpdate();
+        Deeds.near(level, spout.getBlockPos(), "spout_cast");
         level.playSound(null, handler.getPos(), SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
         return ProcessingResult.HOLD;
     }

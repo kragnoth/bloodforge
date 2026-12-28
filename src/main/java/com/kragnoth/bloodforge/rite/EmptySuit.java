@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.rite;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.common.item.SpiritusCrystalItem;
@@ -187,6 +188,7 @@ public final class EmptySuit extends Duel {
             return false;
         }
         seat(stand.getItemBySlot(WORN[1]), aspect);
+        Deeds.done(player, "beat_suit");
         say(player, "done");
         return false;
     }

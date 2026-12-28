@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "parent": "bloodforge:metal/sanguine_thaumium",
+  "display": {
+    "icon": {
+      "id": "bloodforge:voidforged_ingot"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.metal.voidforged"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.metal.voidforged.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bloodforge:voidforged_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

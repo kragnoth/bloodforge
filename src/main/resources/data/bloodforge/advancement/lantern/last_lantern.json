@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "last_lantern"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "bloodforge:last_lantern"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.lantern.last_lantern"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.lantern.last_lantern.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bloodforge:last_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

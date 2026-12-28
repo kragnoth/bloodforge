@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "parent": "bloodforge:metal/voidforged",
+  "display": {
+    "icon": {
+      "id": "bloodforge:primordial_ingot"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.metal.primordial"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.metal.primordial.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bloodforge:primordial_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ]
+}

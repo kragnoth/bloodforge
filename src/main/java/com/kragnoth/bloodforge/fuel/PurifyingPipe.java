@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.fuel;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.kragnoth.bloodforge.config.Feature;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
@@ -24,6 +25,7 @@ public final class PurifyingPipe {
                         var data = player.getPersistentData();
                         if (level.getGameTime() < data.getLong("bloodforge_purified")) continue;
                         data.putLong("bloodforge_purified", level.getGameTime() + EVERY);
+                        if (WarpHelper.getWarp(player).get(WarpType.TEMPORARY) > 0) Deeds.done(player, "eased_warp");
                         WarpHelper.addWarp(player, -1, WarpType.TEMPORARY);
                     }
                 })));

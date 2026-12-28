@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "last_lantern"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    }
+  ],
+  "parent": "bloodforge:lantern/last_lantern",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.lantern.lit"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.lantern.lit.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "bloodforge:deed",
+      "conditions": {
+        "deed": "lit_lantern"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

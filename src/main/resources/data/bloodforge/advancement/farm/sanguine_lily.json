@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "blood_crops"
+    }
+  ],
+  "parent": "bloodforge:root",
+  "display": {
+    "icon": {
+      "id": "neovitae:raw_spiritus_crystal"
+    },
+    "title": {
+      "translate": "advancement.bloodforge.farm.sanguine_lily"
+    },
+    "description": {
+      "translate": "advancement.bloodforge.farm.sanguine_lily.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "cultivar:learned_plant",
+      "conditions": {
+        "plant": "bloodforge:sanguine_lily"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

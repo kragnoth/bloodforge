@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.rite;
 
+import com.kragnoth.bloodforge.Deeds;
 import com.breakinblocks.neovitae.client.particle.ColoredParticleOptions;
 import com.breakinblocks.neovitae.common.NVSounds;
 import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
@@ -29,6 +30,7 @@ public final class SanguineInfusion {
                         pos.getZ() + 0.5 + (matrix.getZ() - pos.getZ()) * t, 1, 0, 0, 0, 0);
             }
             level.playSound(null, matrix, NVSounds.ALCHEMY_ARRAY_CRAFT.get(), SoundSource.BLOCKS, 0.5f, 0.7f);
+            Deeds.near(level, matrix, "soothed_infusion");
             return true;
         }
         return false;

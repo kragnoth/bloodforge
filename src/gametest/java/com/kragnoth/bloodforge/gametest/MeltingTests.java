@@ -31,7 +31,7 @@ final class MeltingTests {
 
     /** One second in a real smeltery's melting module. */
     @SuppressWarnings("removal")
-    private static FluidStack melt(GameTestHelper h, String id) {
+    static FluidStack melt(GameTestHelper h, String id) {
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(id));
         LivingEntity mob = (LivingEntity) type.create(h.getLevel());
         mob.moveTo(h.absolutePos(BlockPos.ZERO).above(), 0, 0);

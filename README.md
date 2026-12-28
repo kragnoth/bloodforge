@@ -16,6 +16,9 @@ Both seals use the Seed Vaults, chests and barrels in their area (block tag `blo
 
 **Golem acolytes.** With an *Acolyte seal*, golems (smart head, fine arms) run the blood altars in its area out of the chests and barrels there. The filter lists the results you want, each with the number to keep in store (`*` for no limit). Golems only start what the altar has the tier and blood to finish, never reach into a working altar, and take listed results out before the altar turns them into something else.
 
+## Advancements
+A tab of its own with 29 advancements. Datapacks can use the trigger `bloodforge:deed` too, with `"conditions": {"deed": "..."}`: `melted_mob`, `spout_cast`, `quenched`, `soothed_infusion`, `rang_on_beat`, `beat_shadow`, `beat_suit`, `eased_warp`, `opened_wing`, `lit_lantern` or `saved_by_lantern`. Machines and rituals credit everyone within 16 blocks.
+
 ## Changing the rates
 Recipes are data files, so a datapack can override them:
 ```json
