@@ -1,0 +1,20 @@
+{
+  "requires_mods": [
+    "hephaestus",
+    "neovitae",
+    "thaumaturge"
+  ],
+  "name": "bloodforge.inlay.primordial",
+  "group": "primordial",
+  "material": "#c:plates/primordial",
+  "tool": {
+    "modifiers": [
+      {
+        "name": "primordial_attack_speed",
+        "attribute": "minecraft:attack_speed",
+        "operation": "multiply_base",
+        "value": 0.06
+      }
+    ]
+  }
+}

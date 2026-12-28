@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "aura_crops"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cultivar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "stages": 4,
+  "growth_chance": 0.3,
+  "growth_bonus": 0.02,
+  "spread_chance": 0.05,
+  "products": [
+    {
+      "item": "bloodforge:aura_petal",
+      "min": 1,
+      "max": 1,
+      "chance": 0.35
+    }
+  ],
+  "requirements": [
+    {
+      "type": "cultivar:light",
+      "min": 10,
+      "max": 15,
+      "tolerance": 0.5
+    },
+    {
+      "type": "cultivar:nutrients",
+      "value": "medium",
+      "comparison": "at_least",
+      "tolerance": 0.1
+    }
+  ],
+  "render": {
+    "textures": [
+      "bloodforge:block/aura_bloom_stage0",
+      "bloodforge:block/aura_bloom_stage1",
+      "bloodforge:block/aura_bloom_stage2",
+      "bloodforge:block/aura_bloom_stage3"
+    ],
+    "shape": "cross"
+  },
+  "seed_color": "#6fcac9"
+}

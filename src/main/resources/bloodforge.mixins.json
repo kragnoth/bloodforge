@@ -5,18 +5,22 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "arsenal.GunItemMixin",
+    "blightworks.GrinderHeadBlockEntityMixin",
+    "blightworks.LoamConversionMixin",
     "create.AbstractBellBlockMixin",
     "create.BlazeBurnerBlockEntityMixin",
     "create.BlockEntityBehaviourMixin",
     "create.SpoutBlockEntityMixin",
     "cultivar.CropUtilsMixin",
     "cultivar.HarvestBehaviorMixin",
+    "hallmarked.DataStoreMixin",
     "hephaestus.ArsenalTableMenuMixin",
     "hephaestus.ToolAssemblyMixin",
     "neovitae.AraVitaeTileMixin",
     "neovitae.MasterRitualStoneMixin",
     "thaumaturge.GogglesAccessMixin",
     "thaumaturge.InfusionMatrixMixin",
+    "thaumaturge.InfusionStabilitySurveyMixin",
     "thaumaturge.InstabilityEventsInvoker",
     "thaumaturge.TaintBiomeManagerMixin",
     "thaumaturge.TaintHelperMixin"
@@ -25,6 +29,7 @@
     "defaultRequire": 1
   },
   "client": [
-    "create.SequencedAssemblyCategoryMixin"
+    "create.SequencedAssemblyCategoryMixin",
+    "creepycrawlies.HallucinationMixin"
   ]
 }

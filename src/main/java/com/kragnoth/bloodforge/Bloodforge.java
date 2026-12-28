@@ -1,5 +1,8 @@
 package com.kragnoth.bloodforge;
 
+import com.kragnoth.bloodforge.links.Garden;
+import com.kragnoth.bloodforge.links.BloodArbor;
+import com.kragnoth.bloodforge.links.Loams;
 import com.kragnoth.bloodforge.casting.Quenching;
 import com.kragnoth.bloodforge.casting.Slates;
 import com.kragnoth.bloodforge.casting.SpoutCasting;
@@ -75,6 +78,15 @@ public class Bloodforge {
         }
         if (Feature.ALLOY_ROUNDS.available()) {
             AlloyRounds.register(modBus);
+        }
+        if (Feature.TAINTED_LOAM.available() || Feature.DEMON_LOAM.available()) {
+            Loams.register(modBus);
+        }
+        if (Feature.BLOOD_ARBOR.available()) {
+            BloodArbor.register(modBus);
+        }
+        if (Feature.BLOOD_CROPS.available() || Feature.AURA_CROPS.available()) {
+            Garden.register(modBus);
         }
         if (Feature.LAST_LANTERN.available()) {
             LastLantern.register(modBus);

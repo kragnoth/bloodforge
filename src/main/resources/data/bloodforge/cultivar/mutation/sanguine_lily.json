@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "blood_crops"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cultivar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "parent_a": "cultivar:madder_root",
+  "parent_b": "cultivar:bonecap",
+  "child": "bloodforge:sanguine_lily",
+  "chance": 0.12
+}

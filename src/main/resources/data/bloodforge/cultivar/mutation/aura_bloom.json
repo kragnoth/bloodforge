@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "aura_crops"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cultivar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "parent_a": "cultivar:glowcap",
+  "parent_b": "cultivar:lazuli_bell",
+  "child": "bloodforge:aura_bloom",
+  "chance": 0.12
+}

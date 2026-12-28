@@ -97,3 +97,17 @@ The alloys also have aspects and a Thaumonomicon page each, under Alchemy.
 
 ## Alloy rounds
 Pistol, magnum, rifle and heavy rounds for Creative Arsenal, made on the Arsenal's own assembly lines with an alloy nugget as the bullet. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.
+
+## Blightworks, Tarbound, Lineshaft, Hallmarked, Creepy Crawlies
+- **Tainted and Demon Loam:** use Tainted Goo or a raw Spiritus crystal on Blightworks loam, and it raises tainted creatures or Daemonia in the dark.
+- **Blood Arbor:** fits a Grinder Head. Kills pay a quarter of their sacrifice into a blood altar within 8 blocks and leave no loot.
+- **Ritual geartrain:** four of Lineshaft's glyph rings around a master ritual stone, neighbours turning opposite ways at 1:2, take a fifth off the ritual's blood.
+- **Trip Hammer and Casting Vat** work the alloys.
+- **Alloy inlays:** each alloy's plate is a Hallmarked inlay.
+- **Weeping Seep:** also makes limestone, scoria, scorchia, wheat flour, cinder flour, seared cobble and seed meal for Tarbound's autocrafting. Add more in the `tarbound:seep_yields` data map.
+- **Votive Skulls and racks** steady infusions, in matching pairs.
+- **Warp bugs:** each stage of warp brings half again as many Creepy Crawlies.
+- **Demiurge's Cradle** can't copy the alloys, their rounds or the Lantern (item tag `demiurges_cradle:archetype_blacklist`).
+
+## Magic crops
+Blood Meal is a fertilizer mixed from blood and bone meal. Madder Root crossed with Bonecap can give the Sanguine Lily, which yields raw Spiritus. Glowcap crossed with Lazuli Bell can give the Aura Bloom, whose petals are rich in essentia.

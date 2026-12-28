@@ -1,0 +1,176 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_nugget",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_plate",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_ingot",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_nugget",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_plate",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_ingot",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_nugget",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_plate",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_ingot",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_nugget",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_plate",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_ingot",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_nugget",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_plate",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:molten_blood_steel_bucket",
+      "required": false
+    },
+    {
+      "id": "bloodforge:molten_sanguine_thaumium_bucket",
+      "required": false
+    },
+    {
+      "id": "bloodforge:molten_auric_thaumium_bucket",
+      "required": false
+    },
+    {
+      "id": "bloodforge:molten_voidforged_bucket",
+      "required": false
+    },
+    {
+      "id": "bloodforge:molten_primordial_bucket",
+      "required": false
+    },
+    {
+      "id": "bloodforge:last_lantern",
+      "required": false
+    },
+    {
+      "id": "bloodforge:ichor_bucket",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_pistol_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_magnum_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_rifle_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_heavy_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_pistol_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_magnum_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_rifle_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_heavy_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_pistol_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_magnum_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_rifle_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_heavy_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_pistol_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_magnum_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_rifle_round",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_heavy_round",
+      "required": false
+    }
+  ]
+}

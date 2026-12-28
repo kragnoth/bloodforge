@@ -55,12 +55,14 @@ public final class Tolling {
         level.sendParticles(ParticleTypes.NOTE, stone.getX() + 0.5, stone.getY() + 1.2, stone.getZ() + 0.5, 1, 0, 0, 0, 0);
     }
 
-    /** Gives back or takes a share of what the ritual just used. */
-    public static void settle(MasterRitualStoneBlockEntity stone, int before, boolean onBeat) {
+    /** Gives back a share of what the ritual just used, or takes one more if the bell was off the beat. */
+    public static void settle(MasterRitualStoneBlockEntity stone, int before, boolean tolled, boolean onBeat, boolean geared) {
         var anima = AnimaHelper.getAnima(stone.getOwner());
-        int share = (int) ((before - anima.getCurrentEV()) * SHARE);
-        if (share <= 0 || !Feature.TOLLING_HOUR.on()) return;
-        if (onBeat) anima.add(AnimaTicket.create(share), Integer.MAX_VALUE);
+        int used = before - anima.getCurrentEV();
+        double saved = (tolled && Feature.TOLLING_HOUR.on() ? onBeat ? SHARE : -SHARE : 0) + (geared ? SHARE : 0);
+        int share = (int) (used * Math.abs(saved));
+        if (used <= 0 || share <= 0) return;
+        if (saved > 0) anima.add(AnimaTicket.create(share), Integer.MAX_VALUE);
         else anima.syphon(AnimaTicket.create(share));
     }
 }

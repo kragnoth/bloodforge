@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "blood_arbor"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "blightworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "SCS",
+    "B B"
+  ],
+  "key": {
+    "B": "neovitae:tabula_robur",
+    "S": "create:shaft",
+    "C": "create:brass_casing"
+  },
+  "result": {
+    "id": "bloodforge:blood_arbor"
+  }
+}

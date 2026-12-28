@@ -1,0 +1,19 @@
+{
+  "requires_mods": [
+    "hephaestus",
+    "thaumaturge"
+  ],
+  "name": "bloodforge.inlay.auric_thaumium",
+  "group": "gilt",
+  "material": "#c:plates/auric_thaumium",
+  "bauble": {
+    "modifiers": [
+      {
+        "name": "auric_thaumium_luck",
+        "attribute": "minecraft:luck",
+        "operation": "addition",
+        "value": 0.5
+      }
+    ]
+  }
+}

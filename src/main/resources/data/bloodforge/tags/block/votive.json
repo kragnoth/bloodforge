@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "tarbound:votive_skull",
+      "required": false
+    },
+    {
+      "id": "tarbound:votive_wall_skull",
+      "required": false
+    },
+    {
+      "id": "tarbound:votive_rack",
+      "required": false
+    }
+  ]
+}

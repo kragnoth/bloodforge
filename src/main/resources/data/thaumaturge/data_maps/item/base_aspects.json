@@ -337,6 +337,32 @@
         "aspect": "thaumaturge:potentia",
         "amount": 60
       }
-    ]
+    ],
+    "bloodforge:aura_petal": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "aura_crops"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cultivar"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:auram",
+          "amount": 3
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 1
+        }
+      ]
+    }
   }
 }

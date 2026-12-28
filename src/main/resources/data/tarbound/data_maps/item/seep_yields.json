@@ -1,0 +1,77 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "seep_filler"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tarbound"
+    }
+  ],
+  "values": {
+    "create:limestone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "value": 3
+    },
+    "create:scoria": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "value": 3
+    },
+    "create:scorchia": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "value": 3
+    },
+    "create:wheat_flour": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "value": 4
+    },
+    "create:cinder_flour": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "value": 4
+    },
+    "hephaestus:seared_cobble": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        }
+      ],
+      "value": 5
+    },
+    "cultivar:seed_meal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cultivar"
+        }
+      ],
+      "value": 6
+    }
+  }
+}

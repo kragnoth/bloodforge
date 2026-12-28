@@ -31,6 +31,17 @@ public enum Feature implements StringRepresentable {
     ICHOR("Blood distills into Ichor, a fuel for the diesel engine.", "creativeengineering", "neovitae"),
     SUIT_PLATING("Alloy plates strengthen Arsenal suits at a smithing table.", "creative_arsenal", "hephaestus"),
     ALLOY_ROUNDS("Alloy-tipped rounds for Arsenal guns.", "creative_arsenal", "hephaestus", "neovitae"),
+    TAINTED_LOAM("Blightworks loam that raises tainted creatures.", "blightworks", "thaumaturge"),
+    DEMON_LOAM("Blightworks loam that raises NeoVitae's Daemonia.", "blightworks", "neovitae"),
+    BLOOD_ARBOR("A Grinder Head fitting that turns kills into altar blood.", "blightworks", "neovitae"),
+    RITUAL_GEARS("Lineshaft's glyph rings make a ritual cheaper.", "lineshaft", "neovitae"),
+    ALLOY_FORGING("The alloys in Lineshaft's Trip Hammer and Casting Vat.", "lineshaft", "hephaestus"),
+    ALLOY_INLAYS("Alloy plates as Hallmarked inlays.", "hallmarked", "hephaestus"),
+    BLOOD_CROPS("Blood as fertilizer, and a crop that yields Spiritus.", "cultivar", "neovitae"),
+    AURA_CROPS("A crop rich in essentia.", "cultivar", "thaumaturge"),
+    WARP_BUGS("More bugs on your screen for each stage of warp.", "creepycrawlies", "thaumaturge"),
+    SEEP_FILLER("Tarbound's Weeping Seep makes cheap materials of the linked mods.", "tarbound"),
+    VOTIVE_INFUSION("Tarbound's Votive Skulls and racks steady infusions.", "tarbound", "thaumaturge"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);

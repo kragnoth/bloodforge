@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloy_forging"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "lineshaft"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "metal": "blood_steel",
+  "colour": "#a31a26",
+  "heat": "heated"
+}

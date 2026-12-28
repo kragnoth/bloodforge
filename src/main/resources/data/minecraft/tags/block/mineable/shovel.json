@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:tainted_loam",
+      "required": false
+    },
+    {
+      "id": "bloodforge:demon_loam",
+      "required": false
+    }
+  ]
+}

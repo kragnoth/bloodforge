@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "blood_crops"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cultivar"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "blood_crops"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    "minecraft:bone_meal",
+    "minecraft:bone_meal",
+    {
+      "ingredient": "neovitae:essentia_vitae_source",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "bloodforge:blood_meal",
+      "count": 2
+    }
+  ]
+}

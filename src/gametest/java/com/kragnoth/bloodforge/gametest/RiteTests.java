@@ -138,9 +138,9 @@ final class RiteTests {
         stone.setOwner(owner);
         var anima = AnimaHelper.getAnima(owner);
         anima.add(AnimaTicket.create(1000), 1_000_000);
-        Tolling.settle(stone, 2000, true);
+        Tolling.settle(stone, 2000, true, true, false);
         check(h, anima.getCurrentEV() == 1200, "on the beat: " + anima.getCurrentEV());
-        Tolling.settle(stone, 2200, false);
+        Tolling.settle(stone, 2200, true, false, false);
         check(h, anima.getCurrentEV() == 1000, "off the beat: " + anima.getCurrentEV());
         check(h, ((Tolling.Stone) stone).bloodforge$sinceBeat() == -1, "a beat without a ritual");
         block(h, MIDDLE.east(), "create:peculiar_bell");
@@ -186,7 +186,8 @@ final class RiteTests {
             var room = level.getStructureManager().get(Identifier.parse("bloodforge:eldritch_wing/" + name));
             check(h, room.isPresent() && room.get().getSize().equals(new Vec3i(17, 13, 17)), name + " is missing");
         }
-        BlockPos controller = h.absolutePos(MIDDLE).above(150);
+        // Placing a room stops its chunks being forced, which freezes any test there.
+        BlockPos controller = h.absolutePos(MIDDLE).offset(-200, 150, -200);
         BlockPos door = controller.north(4);
         BlockPos seal = door.north().above(2);
         level.setBlockAndUpdate(controller, BuiltInRegistries.BLOCK.getValue(Identifier.parse("neovitae:dungeon_controller")).defaultBlockState());
