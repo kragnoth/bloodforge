@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.gametest;
 
+import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.kragnoth.bloodforge.lantern.Flame;
 import com.kragnoth.bloodforge.lantern.LanternItem;
 import com.kragnoth.bloodforge.lantern.LastLantern;
@@ -39,6 +40,7 @@ final class LanternTests {
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("lantern_fills_and_burns", LanternTests::fillsAndBurns);
         tests.put("lantern_saves_once", LanternTests::savesOnce);
+        tests.put("lantern_relights_at_altar", LanternTests::altar);
         tests.put("lantern_recipe_loads", LanternTests::recipe);
     }
 
@@ -94,6 +96,10 @@ final class LanternTests {
         check(h, LanternItem.flame(player.getMainHandItem()) == Flame.OUT, "still lit");
         check(h, pour(player, "creativeengineering:diesel", 500) == 0, "fills while out");
         check(h, !CommonHooks.onLivingDeath(player, hit), "saved twice");
+        player.setItemInHand(InteractionHand.OFF_HAND, LastLantern.LANTERN.toStack());
+        player.getOffhandItem().set(LastLantern.VIS, 5);
+        check(h, CommonHooks.onLivingDeath(player, hit), "the spare in the other hand didn't save");
+        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
 
         BlockPos burner = new BlockPos(3, 1, 3);
         var block = BuiltInRegistries.BLOCK.getValue(Identifier.parse("create:blaze_burner")).defaultBlockState();
@@ -104,6 +110,25 @@ final class LanternTests {
         check(h, pour(player, "creativeengineering:diesel", 500) == 500, "won't fill again");
         player.discard();
         h.succeed();
+    }
+
+    private static void altar(GameTestHelper h) {
+        ServerPlayer player = bearer(h);
+        ItemStack stack = player.getMainHandItem();
+        stack.set(LastLantern.BURNT_OUT, Flame.BLOOD);
+        BlockPos at = new BlockPos(3, 1, 3);
+        h.setBlock(at, BuiltInRegistries.BLOCK.getValue(Identifier.parse("neovitae:ara_vitae")));
+        var altar = h.getBlockEntity(at, AraVitaeTile.class);
+        BlockPos pos = h.absolutePos(at);
+        var click = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, click);
+        check(h, LanternItem.flame(stack) == Flame.OUT, "relit at an empty altar");
+        altar.addSacrificeEV(5000, false);
+        h.succeedWhen(() -> {
+            CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, click);
+            check(h, LanternItem.flame(stack) == Flame.NONE, "not relit, altar holds " + altar.getMainTank());
+            player.discard();
+        });
     }
 
     private static void recipe(GameTestHelper h) {

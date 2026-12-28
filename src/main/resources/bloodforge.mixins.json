@@ -8,6 +8,7 @@
     "cultivar.CropUtilsMixin",
     "cultivar.HarvestBehaviorMixin",
     "thaumaturge.GogglesAccessMixin",
+    "thaumaturge.TaintBiomeManagerMixin",
     "thaumaturge.TaintHelperMixin"
   ],
   "injectors": {

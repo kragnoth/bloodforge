@@ -61,7 +61,7 @@ Made in a Hephaestus smeltery. Create's superheated mixer makes the first three 
 Cast a frame from molten Voidforged, then run it four times through steel rod, rivet, glass pane, chalk circle, Hellfire Forge and pedestal. It works in either hand or on a Curios belt, and burns one thing at a time:
 
 - **Blood:** outlines mobs within 24 blocks and drives NeoVitae's demons off. 2,000 mB lasts 40 minutes.
-- **Vis:** shows what Goggles of Revealing show, and stops taint spreading within 24 blocks. Use the lantern to draw vis from the aura.
+- **Vis:** shows what Goggles of Revealing show, and stops fibres, new taint seeds and the tainted biome from spreading within 24 blocks. Crawlers can still leave fibres where they walk. Use the lantern to draw vis from the aura.
 - **Fuel** (diesel, biodiesel, kerosene, gasoline): the brightest light, and no monsters spawn naturally within 48 blocks.
 
 A lit lantern stops one fatal blow. It loses its filling and goes out until lit again at its own source: a blood altar with 1,000 blood, an arcane pedestal with 8 Lux in jars nearby, or a lit Blaze Burner.
