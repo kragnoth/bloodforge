@@ -46,6 +46,11 @@ Usable alone or inside `create:sequenced_assembly`, on a belt or depot. JEI show
 
 Each takes one item in `ingredients` and up to four `results`, as in Create's pressing.
 
+## Blood altar gauge
+Create's goggles show a blood altar's tier, blood and capacity, how far its recipe is, and what it's missing: blood or a higher tier. Tiers count from 0, as in NeoVitae.
+
+A Display Link on the altar shows its blood (amount, percentage or bar) or its crafting progress (percentage or bar).
+
 ## Alloys
 | Alloy | Made from | Tools | Armour |
 |---|---|---|---|

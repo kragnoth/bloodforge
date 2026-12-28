@@ -5,6 +5,7 @@ import com.kragnoth.bloodforge.casting.Slates;
 import com.kragnoth.bloodforge.casting.SpoutCasting;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
+import com.kragnoth.bloodforge.gauge.AltarDisplaySource;
 import com.kragnoth.bloodforge.golem.GolemFarming;
 import com.kragnoth.bloodforge.golem.RestingSeals;
 import com.kragnoth.bloodforge.lantern.LastLantern;
@@ -63,6 +64,9 @@ public class Bloodforge {
         }
         if (ModList.get().isLoaded("create")) {
             Stations.register(modBus);
+        }
+        if (Feature.ALTAR_GAUGE.available()) {
+            AltarDisplaySource.register(modBus);
         }
     }
 

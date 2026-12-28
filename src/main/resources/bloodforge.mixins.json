@@ -12,6 +12,7 @@
     "hephaestus.ArsenalTableMenuMixin",
     "hephaestus.ToolAssemblyMixin",
     "neovitae.MasterRitualStoneMixin",
+    "neovitae.AraVitaeTileMixin",
     "thaumaturge.GogglesAccessMixin",
     "thaumaturge.InfusionMatrixMixin",
     "thaumaturge.TaintBiomeManagerMixin",
