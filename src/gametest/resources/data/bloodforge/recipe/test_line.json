@@ -1,0 +1,12 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": "minecraft:stick",
+  "loops": 1,
+  "transitional_item": {"id": "minecraft:blaze_rod"},
+  "results": [{"id": "minecraft:diamond"}],
+  "sequence": [
+    {"type": "bloodforge:chalk_circle", "ingredients": ["minecraft:blaze_rod"], "results": [{"id": "minecraft:blaze_rod"}], "price": {"neovitae:blood": 1000}},
+    {"type": "bloodforge:hellfire_gate", "ingredients": ["minecraft:blaze_rod"], "results": [{"id": "minecraft:blaze_rod"}], "price": {"neovitae:raw": 20}},
+    {"type": "bloodforge:pedestal", "ingredients": ["minecraft:blaze_rod"], "results": [{"id": "minecraft:blaze_rod"}], "price": {"thaumaturge:lux": 4, "thaumaturge:tenebrae": 4}}
+  ]
+}

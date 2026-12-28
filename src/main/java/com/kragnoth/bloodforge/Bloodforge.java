@@ -3,9 +3,11 @@ package com.kragnoth.bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
 import com.kragnoth.bloodforge.golem.GolemFarming;
+import com.kragnoth.bloodforge.line.Stations;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -21,6 +23,9 @@ public class Bloodforge {
                 event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, id("feature"), () -> FeatureCondition.CODEC));
         if (Feature.GARDENER_SEAL.available()) {
             GolemFarming.register(modBus);
+        }
+        if (ModList.get().isLoaded("create")) {
+            Stations.register(modBus);
         }
     }
 

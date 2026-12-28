@@ -39,6 +39,7 @@ public final class BloodforgeTests {
         TESTS.put("exceptions_keep_their_fluid", BloodforgeTests::exceptionsKeepTheirFluid);
         TESTS.put("melting_pays_the_sacrifice_rate", BloodforgeTests::meltingPaysTheSacrificeRate);
         GolemFarmingTests.add(TESTS);
+        LineTests.add(TESTS);
     }
 
     @SubscribeEvent
@@ -51,7 +52,7 @@ public final class BloodforgeTests {
         var env = event.registerEnvironment(Bloodforge.id("default"), new TestEnvironmentDefinition.AllOf(List.of()));
         TESTS.keySet().forEach(name -> event.registerTest(Bloodforge.id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, Bloodforge.id(name)),
-                new TestData<>(env, name.startsWith("golem_") ? Bloodforge.id("field") : Identifier.withDefaultNamespace("empty"), 1200, 0, true))));
+                new TestData<>(env, name.startsWith("golem_") || name.startsWith("line_") ? Bloodforge.id("field") : Identifier.withDefaultNamespace("empty"), 1200, 0, true))));
     }
 
     /** One second in a real smeltery's melting module. */

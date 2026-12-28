@@ -12,7 +12,10 @@ public enum Feature implements StringRepresentable {
     MOB_MELTING("Mobs melted in a Hephaestus smeltery give Essentia Vitae.", "hephaestus", "neovitae"),
     GOLEM_HARVEST("The Harvest seal works Cog & Cultivar crops on farmland and trellises.", "thaumaturge", "cultivar"),
     GARDENER_SEAL("The Gardener seal: golems weed, fertilize and plant Cog & Cultivar crops.", "thaumaturge", "cultivar"),
-    BREEDER_SEAL("The Breeder seal: golems run Assayers, Trial Beds and breeding Planter Beds.", "thaumaturge", "cultivar");
+    BREEDER_SEAL("The Breeder seal: golems run Assayers, Trial Beds and breeding Planter Beds.", "thaumaturge", "cultivar"),
+    CHALK_CIRCLES("A chalk circle drawn over a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
+    HELLFIRE_GATE("A Hellfire Forge above a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
+    PEDESTAL_STATION("An arcane pedestal beside a belt or depot is a step in Create's assembly lines.", "create", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
     public static final ModConfigSpec SPEC;
