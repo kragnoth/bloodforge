@@ -6,14 +6,21 @@ import com.breakinblocks.neovitae.common.blockentity.MasterRitualStoneBlockEntit
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.spiritus.SpiritusHelper;
 import com.breakinblocks.neovitae.util.helper.AnimaHelper;
-import com.kragnoth.bloodforge.rite.Confession;
+import com.breakinblocks.neovitae.common.blockentity.DungeonControllerBlockEntity;
+import com.breakinblocks.neovitae.common.blockentity.DungeonSealBlockEntity;
+import com.breakinblocks.neovitae.structures.DungeonSynthesizer;
+import com.kragnoth.bloodforge.rite.Duel;
+import com.kragnoth.bloodforge.rite.EmptySuit;
 import com.kragnoth.bloodforge.rite.SanguineInfusion;
 import com.kragnoth.bloodforge.rite.Tolling;
+import com.kragnoth.bloodforge.wing.EldritchWing;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.content.warp.WarpLedger;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -21,13 +28,17 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -40,6 +51,8 @@ final class RiteTests {
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("rite_confession", RiteTests::confession);
         tests.put("rite_sanguine_infusion", RiteTests::infusion);
+        tests.put("rite_empty_suit", RiteTests::emptySuit);
+        tests.put("rite_eldritch_wing", RiteTests::eldritchWing);
         tests.put("rite_tolling", RiteTests::tolling);
     }
 
@@ -71,7 +84,7 @@ final class RiteTests {
         int[] left = {50, 25, 10, 5};
         int[] won = {0};
         h.succeedWhen(() -> {
-            for (var shadow : Confession.shadows(player.getUUID())) {
+            for (var shadow : Duel.foes(player.getUUID())) {
                 check(h, shadow.getItemBySlot(EquipmentSlot.HEAD).is(Items.DIAMOND_HELMET), "wrong armour");
                 shadow.kill(h.getLevel());
                 int total = WarpLedger.state(player).total();
@@ -117,5 +130,87 @@ final class RiteTests {
         check(h, ((Tolling.Stone) stone).bloodforge$sinceBeat() == -1, "a beat without a ritual");
         block(h, MIDDLE.east(), "create:peculiar_bell");
         h.succeed();
+    }
+
+    private static void emptySuit(GameTestHelper h) {
+        block(h, MIDDLE, "neovitae:alchemy_array");
+        BlockPos at = h.absolutePos(MIDDLE);
+        var stand = new ArmorStand(h.getLevel(), at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        String[] pieces = {"helmet", "chestplate", "leggings", "boots"};
+        for (int i = 0; i < 4; i++) stand.setItemSlot(Duel.WORN[i], new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("creative_arsenal:foundry_plate_" + pieces[i]))));
+        h.getLevel().addFreshEntity(stand);
+        ServerPlayer player = player(h, "squire");
+        var anima = AnimaHelper.getAnima(player);
+        anima.add(AnimaTicket.create(6000), 1_000_000);
+        ItemStack crystals = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("neovitae:spiritus_invictus_shard")), 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, crystals);
+        use(player, at);
+        check(h, anima.getCurrentEV() == 1000 && crystals.getCount() == 1, "price: " + anima.getCurrentEV() + ", " + crystals.getCount());
+        int[] fought = {0};
+        h.succeedWhen(() -> {
+            for (var foe : Duel.foes(player.getUUID())) {
+                check(h, foe.getItemBySlot(EquipmentSlot.CHEST).is(stand.getItemBySlot(EquipmentSlot.CHEST).getItem()), "wrong suit");
+                check(h, foe.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE) >= 0.5, "no set bonus");
+                foe.kill(h.getLevel());
+                fought[0]++;
+            }
+            check(h, fought[0] == 1, "fights: " + fought[0]);
+            var modifiers = stand.getItemBySlot(EquipmentSlot.CHEST).get(DataComponents.ATTRIBUTE_MODIFIERS).modifiers();
+            check(h, modifiers.stream().anyMatch(m -> m.attribute().is(Attributes.MAX_HEALTH)) && modifiers.stream().anyMatch(m -> m.attribute().is(Attributes.ARMOR)), "aspect or armour missing");
+            EmptySuit.seat(stand.getItemBySlot(EquipmentSlot.CHEST), SpiritusType.VINDICTA);
+            check(h, stand.getItemBySlot(EquipmentSlot.CHEST).get(DataComponents.ATTRIBUTE_MODIFIERS).modifiers().size() == modifiers.size(), "aspects stack");
+            player.discard();
+        });
+    }
+
+    /** Both rooms load with their doorways open, and the key opens a real seal onto one of them. */
+    private static void eldritchWing(GameTestHelper h) {
+        var level = h.getLevel();
+        for (String name : EldritchWing.ROOMS) {
+            var room = level.getStructureManager().get(Identifier.parse("bloodforge:eldritch_wing/" + name));
+            check(h, room.isPresent() && room.get().getSize().equals(new Vec3i(17, 13, 17)), name + " is missing");
+        }
+        BlockPos controller = h.absolutePos(MIDDLE).above(150);
+        BlockPos door = controller.north(4);
+        BlockPos seal = door.north().above(2);
+        level.setBlockAndUpdate(controller, BuiltInRegistries.BLOCK.getValue(Identifier.parse("neovitae:dungeon_controller")).defaultBlockState());
+        level.setBlockAndUpdate(seal, BuiltInRegistries.BLOCK.getValue(Identifier.parse("neovitae:dungeon_seal")).defaultBlockState());
+        ((DungeonControllerBlockEntity) level.getBlockEntity(controller)).setDungeonSynthesizer(new DungeonSynthesizer());
+        ((DungeonSealBlockEntity) level.getBlockEntity(seal)).initialize(controller, door, Direction.NORTH, "default", List.of(Identifier.parse("neovitae:room_pools/standard/standard_rooms")));
+        ServerPlayer player = player(h, "delver");
+        player.snapTo(Vec3.atCenterOf(seal.south(2)));
+        ItemStack keys = new ItemStack(EldritchWing.KEY.get(), 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, keys);
+        use(player, seal);
+        check(h, keys.getCount() == 1, "key not used");
+        check(h, WarpLedger.state(player).get(WarpType.TEMPORARY) == 3, "no warp");
+        for (int x = -1; x <= 1; x++) {
+            for (int y = -1; y <= 1; y++) check(h, level.getBlockState(seal.offset(x, y, 0)).isAir(), "doorway blocked");
+        }
+        check(h, BuiltInRegistries.BLOCK.getKey(level.getBlockState(seal.north(3).below(2)).getBlock()).getNamespace().equals("thaumaturge"), "no eldritch floor");
+        int chests = 0, seals = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(seal.offset(-10, -5, -19), seal.offset(10, 10, 0))) {
+            if (level.getBlockEntity(pos) instanceof ChestBlockEntity chest) {
+                chests++;
+                chest.unpackLootTable(player);
+                check(h, !chest.isEmpty(), "empty chest");
+            }
+            if (level.getBlockEntity(pos) instanceof DungeonSealBlockEntity) seals++;
+        }
+        check(h, chests > 0 && seals == 3, "chests " + chests + ", onward seals " + seals);
+        player.discard();
+        h.succeed();
+    }
+
+    private static ServerPlayer player(GameTestHelper h, String name) {
+        ServerPlayer player = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), name));
+        player.snapTo(h.absoluteVec(new Vec3(8.5, 1, 5.5)));
+        h.getLevel().addNewPlayer(player);
+        player.setShiftKeyDown(true);
+        return player;
+    }
+
+    private static void use(ServerPlayer player, BlockPos at) {
+        CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, at, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
     }
 }

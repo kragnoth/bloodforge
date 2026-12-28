@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "eldritch_wing"
+    }
+  ],
+  "type": "neovitae:hellfire_forge",
+  "minDrain": 512.0,
+  "drain": 128.0,
+  "inputs": [
+    "neovitae:simple_key",
+    "thaumaturge:eldritch_eye",
+    "neovitae:tabula_animata",
+    "thaumaturge:void_seed"
+  ],
+  "output": {
+    "id": "bloodforge:eldritch_key",
+    "count": 4
+  }
+}

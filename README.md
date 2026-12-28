@@ -75,3 +75,7 @@ A lit lantern stops one fatal blow. It loses its filling and goes out until lit 
 - **Sanguine infusion:** a blood altar within 8 blocks of an infusion matrix spends 500 blood to stop each mishap before it happens.
 - **Confession circle:** sneak and use a Spiritus gem on an empty chalk circle to fight your own armour with no one in it. Each win takes warp down to the next of Thaumaturge's marks (50, 25, 10, none) and costs 10 raw Spiritus. Permanent warp stays. Walking 24 blocks away ends it.
 - **Tolling hour:** a ritual with a Create bell within 8 blocks ticks softly on its beat. Ring the bell on the beat and the ritual costs 20% less for a minute; ring it off the beat and it costs 20% more.
+- **Trial of the empty suit:** put a whole Creative Arsenal suit on an armor stand standing in an empty chalk circle, then sneak and use a Spiritus crystal on it. For 5,000 blood from your Anima and the crystal, a copy of the suit fights you with its own set bonus. Win and the real chestplate takes the crystal's aspect: raw gives armor, ruina attack speed, nihilum attack damage, invictus health and vindicta speed. One aspect at a time.
+
+## Eldritch wing
+The eldritch key opens any standard door in NeoVitae's Endless Dungeon onto a room of Outer Lands stone: a crab nest or a guardian hall. Opening it gives everyone nearby 3 temporary warp, and the chests hold loot from both mods. One eldritch eye makes four keys at the Hellfire Forge.

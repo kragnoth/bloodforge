@@ -127,5 +127,16 @@
   "message.bloodforge.confession.begin": "Something stirs in your armour",
   "message.bloodforge.confession.stage": "Your mind clears a little. It rises again",
   "message.bloodforge.confession.done": "Your mind is your own",
-  "message.bloodforge.confession.left": "The circle falls quiet"
+  "message.bloodforge.confession.left": "The circle falls quiet",
+  "bloodforge.configuration.empty_suit": "Trial of the empty suit",
+  "bloodforge.configuration.eldritch_wing": "Eldritch wing",
+  "entity.bloodforge.empty_suit": "Empty Suit",
+  "message.bloodforge.empty_suit.suit": "The stand needs all four pieces of one suit",
+  "message.bloodforge.empty_suit.blood": "The suit asks for 5,000 blood from your Anima",
+  "message.bloodforge.empty_suit.begin": "The suit draws a breath",
+  "message.bloodforge.empty_suit.done": "The suit is yours, and it remembers",
+  "message.bloodforge.empty_suit.left": "The suit goes still",
+  "item.bloodforge.eldritch_key": "Eldritch Key",
+  "item.bloodforge.eldritch_key.desc": "Opens a standard dungeon door onto somewhere else",
+  "message.bloodforge.eldritch_wing.shut": "The key finds nothing behind this door"
 }

@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "eldritch_wing"
+    }
+  ],
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "neovitae:chests/standard_dungeon/decent_loot"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "thaumaturge:chests/treasure_uncommon"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "neovitae:chests/standard_dungeon/great_loot"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "thaumaturge:chests/treasure_rare"
+        }
+      ]
+    }
+  ]
+}

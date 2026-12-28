@@ -23,6 +23,8 @@ public enum Feature implements StringRepresentable {
     SANGUINE_INFUSION("A blood altar near an infusion matrix spends blood to stop its mishaps.", "neovitae", "thaumaturge"),
     CONFESSION_CIRCLE("Fight your shadow at a chalk circle to lose warp, a stage at a time.", "neovitae", "thaumaturge"),
     TOLLING_HOUR("Create's bells rung on a ritual's beat make it cheaper.", "create", "neovitae"),
+    EMPTY_SUIT("Fight an Arsenal suit at a chalk circle to seat a Spiritus aspect in it.", "neovitae", "creative_arsenal"),
+    ELDRITCH_WING("A key that opens Outer Lands rooms in the Endless Dungeon.", "neovitae", "thaumaturge"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);

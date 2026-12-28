@@ -6,3 +6,4 @@ Bloodforge's own code and data are MIT. Some art is built from the mods it links
 - **Alloys** (ingots, nuggets, plates and blocks): shapes from Creative Engineering's steel, Hephaestus's steel, Thaumaturge's thaumium and void metal, NeoVitae's hellforged and Create's sturdy sheet, recoloured and blended by `tools/gen_alloy_assets.py`. Each shape remains under its own mod's license.
 - **The Last Lantern**: modelled after NeoVitae's blood lantern, with colours from Creative Engineering's steel rod and the flame from Create's Blaze Burner, by `tools/gen_lantern.py`.
 - **Seared and unfinished tabulae**: NeoVitae's Tabula Rasa, recoloured by `tools/gen_slates.py`.
+- Eldritch key: NeoVitae's standard key with Thaumaturge's eldritch eye.
