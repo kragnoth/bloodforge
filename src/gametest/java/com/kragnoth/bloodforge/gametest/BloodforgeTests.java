@@ -30,6 +30,7 @@ public final class BloodforgeTests {
         if (Feature.MOB_MELTING.available()) MeltingTests.add(TESTS);
         if (Feature.GARDENER_SEAL.available()) GolemFarmingTests.add(TESTS);
         if (Feature.CHALK_CIRCLES.available() && Feature.PEDESTAL_STATION.available()) LineTests.add(TESTS);
+        if (Feature.CONFESSION_CIRCLE.available() && Feature.TOLLING_HOUR.available()) RiteTests.add(TESTS);
         if (Feature.SLATE_LINE.available()) CastingTests.add(TESTS);
         if (Feature.LAST_LANTERN.available()) LanternTests.add(TESTS);
         if (Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("hephaestus_armory")) AlloyTests.add(TESTS);
@@ -45,6 +46,6 @@ public final class BloodforgeTests {
         var env = event.registerEnvironment(Bloodforge.id("default"), new TestEnvironmentDefinition.AllOf(List.of()));
         TESTS.keySet().forEach(name -> event.registerTest(Bloodforge.id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, Bloodforge.id(name)),
-                new TestData<>(env, name.startsWith("golem_") || name.startsWith("line_") || name.startsWith("lantern_") ? Bloodforge.id("field") : Identifier.withDefaultNamespace("empty"), 1200, 0, true))));
+                new TestData<>(env, name.startsWith("golem_") || name.startsWith("line_") || name.startsWith("lantern_") || name.startsWith("rite_") ? Bloodforge.id("field") : Identifier.withDefaultNamespace("empty"), 1200, 0, true))));
     }
 }

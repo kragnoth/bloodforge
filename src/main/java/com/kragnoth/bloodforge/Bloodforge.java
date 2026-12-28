@@ -11,6 +11,7 @@ import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
 import com.kragnoth.bloodforge.metal.Alloys;
 import com.kragnoth.bloodforge.metal.Traits;
+import com.kragnoth.bloodforge.rite.Confession;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -42,6 +43,9 @@ public class Bloodforge {
         }
         if (Feature.SLATE_LINE.available()) {
             Slates.register(modBus);
+        }
+        if (Feature.CONFESSION_CIRCLE.available()) {
+            Confession.register();
         }
         if (Feature.LAST_LANTERN.available()) {
             LastLantern.register(modBus);

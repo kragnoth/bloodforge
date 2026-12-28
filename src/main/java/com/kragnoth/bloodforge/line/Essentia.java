@@ -1,5 +1,6 @@
 package com.kragnoth.bloodforge.line;
 
+import com.kragnoth.bloodforge.rite.Nearby;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectCapabilities;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -7,14 +8,13 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspectSource;
 import com.leclowndu93150.thaumaturge.content.infusion.EssentiaSources;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.SectionPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -65,18 +65,7 @@ public final class Essentia {
     }
 
     private List<BlockPos> scan(ServerLevel level) {
-        List<BlockPos> found = new ArrayList<>();
-        for (int x = SectionPos.blockToSectionCoord(center.getX() - RANGE); x <= SectionPos.blockToSectionCoord(center.getX() + RANGE); x++) {
-            for (int z = SectionPos.blockToSectionCoord(center.getZ() - RANGE); z <= SectionPos.blockToSectionCoord(center.getZ() + RANGE); z++) {
-                var chunk = level.getChunkSource().getChunkNow(x, z);
-                if (chunk == null) continue;
-                for (BlockPos pos : chunk.getBlockEntities().keySet()) {
-                    BlockPos off = pos.subtract(center);
-                    if (Math.max(Math.abs(off.getX()), Math.max(Math.abs(off.getY()), Math.abs(off.getZ()))) <= RANGE && !pos.equals(center)
-                            && level.getCapability(AspectCapabilities.CONTAINER, pos, null) instanceof IAspectSource) found.add(pos);
-                }
-            }
-        }
-        return found;
+        return Nearby.blockEntities(level, center, RANGE, BlockEntity.class).stream().map(BlockEntity::getBlockPos)
+                .filter(pos -> !pos.equals(center) && level.getCapability(AspectCapabilities.CONTAINER, pos, null) instanceof IAspectSource).toList();
     }
 }

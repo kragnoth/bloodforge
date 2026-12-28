@@ -117,5 +117,15 @@
   "bloodforge.configuration.blood_quenching": "Blood quenching",
   "bloodforge.configuration.slate_line": "Slate line",
   "tooltip.bloodforge.quenched": "Blood-Quenched",
-  "tooltip.bloodforge.quenched.tool": "Blood-Quenched parts: %s"
+  "tooltip.bloodforge.quenched.tool": "Blood-Quenched parts: %s",
+  "bloodforge.configuration.sanguine_infusion": "Sanguine infusion",
+  "bloodforge.configuration.confession_circle": "Confession circle",
+  "bloodforge.configuration.tolling_hour": "Tolling hour",
+  "entity.bloodforge.shadow": "%s's Shadow",
+  "message.bloodforge.confession.nothing": "You carry no warp that can be shed",
+  "message.bloodforge.confession.spiritus": "Each fight needs 10 raw Spiritus",
+  "message.bloodforge.confession.begin": "Something stirs in your armour",
+  "message.bloodforge.confession.stage": "Your mind clears a little. It rises again",
+  "message.bloodforge.confession.done": "Your mind is your own",
+  "message.bloodforge.confession.left": "The circle falls quiet"
 }

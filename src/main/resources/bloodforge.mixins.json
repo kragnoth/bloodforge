@@ -4,13 +4,16 @@
   "plugin": "com.kragnoth.bloodforge.mixin.BloodforgeMixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "create.AbstractBellBlockMixin",
     "create.BlockEntityBehaviourMixin",
     "create.SpoutBlockEntityMixin",
     "cultivar.CropUtilsMixin",
     "cultivar.HarvestBehaviorMixin",
     "hephaestus.ArsenalTableMenuMixin",
     "hephaestus.ToolAssemblyMixin",
+    "neovitae.MasterRitualStoneMixin",
     "thaumaturge.GogglesAccessMixin",
+    "thaumaturge.InfusionMatrixMixin",
     "thaumaturge.TaintBiomeManagerMixin",
     "thaumaturge.TaintHelperMixin"
   ],

@@ -20,6 +20,9 @@ public enum Feature implements StringRepresentable {
     SPOUT_CASTING("Spouts cast smeltery metals into moulds on depots, and fill casting tables and basins.", "create", "hephaestus"),
     BLOOD_QUENCHING("Blood from a spout sets a cooling cast at once, and hardens tool parts.", "create", "hephaestus", "neovitae"),
     SLATE_LINE("NeoVitae's first three tabulae made from seared stone on an assembly line.", "create", "hephaestus", "neovitae"),
+    SANGUINE_INFUSION("A blood altar near an infusion matrix spends blood to stop its mishaps.", "neovitae", "thaumaturge"),
+    CONFESSION_CIRCLE("Fight your shadow at a chalk circle to lose warp, a stage at a time.", "neovitae", "thaumaturge"),
+    TOLLING_HOUR("Create's bells rung on a ritual's beat make it cheaper.", "create", "neovitae"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
