@@ -203,5 +203,8 @@
   "tooltip.bloodforge.round.blood_steel": "Hits harder the more you're hurt",
   "tooltip.bloodforge.round.sanguine_thaumium": "Pays blood into your Anima",
   "tooltip.bloodforge.round.auric_thaumium": "Hurts tainted and eldritch things more",
-  "tooltip.bloodforge.round.voidforged": "Kills leave Spiritus behind"
+  "tooltip.bloodforge.round.voidforged": "Kills leave Spiritus behind",
+  "message.bloodforge.confession.peaceful": "Nothing rises on Peaceful",
+  "message.bloodforge.empty_suit.peaceful": "Nothing rises on Peaceful",
+  "message.bloodforge.empty_suit.crystal": "The Spiritus crystal is gone"
 }

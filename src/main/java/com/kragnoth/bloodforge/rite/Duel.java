@@ -1,5 +1,9 @@
 package com.kragnoth.bloodforge.rite;
 
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraft.world.Difficulty;
 import com.breakinblocks.neovitae.client.particle.ColoredParticleOptions;
 import com.breakinblocks.neovitae.common.NVSounds;
 import com.breakinblocks.neovitae.common.blockentity.AlchemyArrayBlockEntity;
@@ -95,6 +99,15 @@ public abstract class Duel {
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent event) -> {
             if (event.loadedFromDisk() && isFoe(event.getEntity())) event.setCanceled(true);
         });
+        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.EntityInteract event) -> {
+            if (isFoe(event.getTarget())) event.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener((LivingConversionEvent.Pre event) -> {
+            if (isFoe(event.getEntity())) event.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener((EntityTravelToDimensionEvent event) -> {
+            if (isFoe(event.getEntity())) event.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> OPEN.clear());
     }
 
@@ -105,6 +118,10 @@ public abstract class Duel {
     static boolean freeCircle(Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof AlchemyArrayBlockEntity array && !array.isActive
                 && array.inv.getStackInSlot(0).isEmpty() && array.inv.getStackInSlot(1).isEmpty();
+    }
+
+    static boolean peaceful(Level level) {
+        return level.getDifficulty() == Difficulty.PEACEFUL;
     }
 
     static boolean busy(ServerPlayer player, BlockPos circle) {

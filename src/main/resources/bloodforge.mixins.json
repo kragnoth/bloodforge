@@ -17,6 +17,7 @@
     "neovitae.MasterRitualStoneMixin",
     "thaumaturge.GogglesAccessMixin",
     "thaumaturge.InfusionMatrixMixin",
+    "thaumaturge.InstabilityEventsInvoker",
     "thaumaturge.TaintBiomeManagerMixin",
     "thaumaturge.TaintHelperMixin"
   ],

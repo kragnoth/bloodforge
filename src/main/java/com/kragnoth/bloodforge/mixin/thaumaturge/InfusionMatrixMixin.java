@@ -16,6 +16,7 @@ import java.util.List;
 abstract class InfusionMatrixMixin {
     @WrapOperation(method = "runCycle", at = @At(value = "INVOKE", target = "Lcom/leclowndu93150/thaumaturge/content/infusion/InstabilityEvents;trigger(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Ljava/util/List;F)V"))
     private void bloodforge$soothe(ServerLevel level, BlockPos matrix, List<BlockPos> pedestals, float stability, Operation<Void> trigger) {
-        if (!ModList.get().isLoaded("neovitae") || !SanguineInfusion.soothe(level, matrix)) trigger.call(level, matrix, pedestals, stability);
+        if (ModList.get().isLoaded("neovitae") && SanguineInfusion.soothe(level, matrix)) InstabilityEventsInvoker.bloodforge$teach(level, matrix);
+        else trigger.call(level, matrix, pedestals, stability);
     }
 }

@@ -58,7 +58,8 @@ public final class Confession extends Duel {
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (!(who instanceof ServerPlayer player) || busy(player, event.getPos())) return;
         Confession rite = new Confession(player.level(), event.getPos());
-        if (removable(player) == 0) rite.say(player, "nothing");
+        if (peaceful(player.level())) rite.say(player, "peaceful");
+        else if (removable(player) == 0) rite.say(player, "nothing");
         else if (SpiritusHelper.getSpiritus(event.getItemStack(), SpiritusType.RAW) < SPIRITUS) rite.say(player, "spiritus");
         else rite.open(player);
     }

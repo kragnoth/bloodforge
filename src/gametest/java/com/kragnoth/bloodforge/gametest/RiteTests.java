@@ -1,5 +1,12 @@
 package com.kragnoth.bloodforge.gametest;
 
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import com.kragnoth.bloodforge.config.Feature;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.breakinblocks.neovitae.common.blockentity.MasterRitualStoneBlockEntity;
@@ -56,7 +63,7 @@ final class RiteTests {
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("rite_confession", RiteTests::confession);
         tests.put("rite_sanguine_infusion", RiteTests::infusion);
-        tests.put("rite_empty_suit", RiteTests::emptySuit);
+        if (Feature.EMPTY_SUIT.available()) tests.put("rite_empty_suit", RiteTests::emptySuit);
         tests.put("rite_eldritch_wing", RiteTests::eldritchWing);
         tests.put("rite_tolling", RiteTests::tolling);
     }
@@ -91,6 +98,9 @@ final class RiteTests {
         h.succeedWhen(() -> {
             for (var shadow : Duel.foes(player.getUUID())) {
                 check(h, shadow.getItemBySlot(EquipmentSlot.HEAD).is(Items.DIAMOND_HELMET), "wrong armour");
+                check(h, NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, shadow)).isCanceled(), "the shadow can be sheared");
+                check(h, NeoForge.EVENT_BUS.post(new LivingConversionEvent.Pre(shadow, EntityType.ZOMBIE, timer -> {})).isCanceled(), "the shadow can drown");
+                check(h, NeoForge.EVENT_BUS.post(new EntityTravelToDimensionEvent(shadow, Level.NETHER)).isCanceled(), "the shadow can use portals");
                 shadow.kill(h.getLevel());
                 int total = WarpLedger.state(player).total();
                 h.assertTrue(won[0] < 4 && total == left[won[0]], Component.literal("after fight " + (won[0] + 1) + " warp is " + total));
@@ -150,11 +160,12 @@ final class RiteTests {
         ItemStack crystals = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("neovitae:spiritus_invictus_shard")), 2);
         player.setItemInHand(InteractionHand.MAIN_HAND, crystals);
         use(player, at);
-        check(h, anima.getCurrentEV() == 1000 && crystals.getCount() == 1, "price: " + anima.getCurrentEV() + ", " + crystals.getCount());
+        check(h, anima.getCurrentEV() == 6000 && crystals.getCount() == 2, "paid before the fight");
         int[] fought = {0};
         h.succeedWhen(() -> {
             for (var foe : Duel.foes(player.getUUID())) {
                 check(h, foe.getItemBySlot(EquipmentSlot.CHEST).is(stand.getItemBySlot(EquipmentSlot.CHEST).getItem()), "wrong suit");
+                check(h, anima.getCurrentEV() == 1000 && crystals.getCount() == 1, "price: " + anima.getCurrentEV() + ", " + crystals.getCount());
                 check(h, foe.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE) >= 0.5, "no set bonus");
                 foe.kill(h.getLevel());
                 fought[0]++;

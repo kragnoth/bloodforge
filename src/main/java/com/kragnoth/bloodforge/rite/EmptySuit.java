@@ -97,13 +97,13 @@ public final class EmptySuit extends Duel {
         if (!(who instanceof ServerPlayer player) || busy(player, circle)) return true;
         EmptySuit rite = new EmptySuit(player.level(), circle, stands.getFirst(), crystal.getSpiritusType());
         var anima = AnimaHelper.getAnima(player);
-        if (wholeSuit(rite.stand) == null) {
+        if (peaceful(player.level())) {
+            rite.say(player, "peaceful");
+        } else if (wholeSuit(rite.stand) == null) {
             rite.say(player, "suit");
         } else if (anima.getCurrentEV() < BLOOD) {
             rite.say(player, "blood");
         } else {
-            anima.syphon(AnimaTicket.create(BLOOD));
-            held.consume(1, player);
             rite.open(player);
         }
         return true;
@@ -123,9 +123,27 @@ public final class EmptySuit extends Duel {
         return true;
     }
 
+    private boolean pay(ServerPlayer player) {
+        var anima = AnimaHelper.getAnima(player);
+        if (anima.getCurrentEV() < BLOOD) {
+            say(player, "blood");
+            return false;
+        }
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack held = player.getInventory().getItem(slot);
+            if (!(held.getItem() instanceof SpiritusCrystalItem crystal) || crystal.getSpiritusType() != aspect) continue;
+            held.consume(1, player);
+            anima.syphon(AnimaTicket.create(BLOOD));
+            return true;
+        }
+        say(player, "crystal");
+        return false;
+    }
+
     /** The real suit stays on its stand; what fights is a copy that drops nothing. */
     @Override
     protected Mob raise(ServerPlayer player) {
+        if (!pay(player)) return null;
         Mob foe = empty(player, Component.translatable("entity.bloodforge.empty_suit"), suit, ItemStack.EMPTY, 60, 9);
         setBonus(foe, wholeSuit(stand));
         foe.setHealth(foe.getMaxHealth());
