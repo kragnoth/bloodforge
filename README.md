@@ -1,6 +1,6 @@
 # Bloodforge
 
-A NeoForge 26.1.2 mod that links Hephaestus, NeoVitae, Thaumaturge and Cog & Cultivar. MIT; see `CREDITS.md` for the art.
+A NeoForge 26.1.2 mod that links Hephaestus, NeoVitae, Thaumaturge, Create Reforged and Cog & Cultivar. MIT; see `CREDITS.md` for the art.
 
 Every feature needs only the mods it links, and has its own switch in `config/bloodforge-common.toml` or the in-game config screen. A feature that is off has no recipes or research.
 
@@ -15,9 +15,8 @@ Every feature needs only the mods it links, and has its own switch in `config/bl
 Both new seals use the Seed Vaults, chests and barrels in their area (block tag `bloodforge:golem_supplies`). Seeds in the seal's filter are left out of planting and breeding; switch the filter to a whitelist to plant or breed only those.
 
 ## Planned
-- Alloys of blood, thaumium, void metal and hellforged, with tools and armour
-- Links to Create, Creative Engineering and Creative Arsenal
-- An item built in one long assembly line through all of them
+- Links to Creative Engineering and Creative Arsenal
+- The Last Lantern, built in one long assembly line through all of the mods
 
 ## Changing the rates
 Recipes are data files, so a datapack can override them:
