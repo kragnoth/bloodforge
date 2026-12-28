@@ -1,6 +1,6 @@
 # Bloodforge
 
-A NeoForge 26.1.2 mod that links Hephaestus, NeoVitae, Thaumaturge, Create Reforged and Cog & Cultivar. MIT; see `CREDITS.md` for the art.
+A NeoForge 26.1.2 mod that links Hephaestus, NeoVitae, Thaumaturge, Create Reforged, Creative Engineering, Creative Arsenal, Cog & Cultivar, Blightworks, Tarbound, Lineshaft, Hallmarked and Creepy Crawlies. MIT; see `CREDITS.md` for the art.
 
 Every feature needs only the mods it links, and has its own switch in `config/bloodforge-common.toml` or the in-game config screen. A feature that is off has no recipes or research.
 
@@ -15,10 +15,6 @@ Every feature needs only the mods it links, and has its own switch in `config/bl
 Both seals use the Seed Vaults, chests and barrels in their area (block tag `bloodforge:golem_supplies`). Seeds in the seal's filter are left out of planting and breeding; switch the filter to a whitelist to plant or breed only those.
 
 **Golem acolytes.** With an *Acolyte seal*, golems (smart head, fine arms) run the blood altars in its area out of the chests and barrels there. The filter lists the results you want, each with the number to keep in store (`*` for no limit). Golems only start what the altar has the tier and blood to finish, never reach into a working altar, and take listed results out before the altar turns them into something else.
-
-## Planned
-- Links to Creative Engineering and Creative Arsenal
-- Casting onto belts, blood quenching, and rites that join the magic mods
 
 ## Changing the rates
 Recipes are data files, so a datapack can override them:

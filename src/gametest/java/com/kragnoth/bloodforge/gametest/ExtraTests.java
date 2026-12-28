@@ -1,5 +1,10 @@
 package com.kragnoth.bloodforge.gametest;
 
+import net.minecraft.world.level.block.Blocks;
+import java.util.List;
+import com.simibubi.create.content.processing.basin.BasinRecipe;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import com.simibubi.create.content.kinetics.mixer.CompactingRecipe;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.TagValueInput;
 import com.simibubi.create.foundation.utility.BlockHelper;
@@ -63,6 +68,7 @@ final class ExtraTests {
         tests.put("extra_pipe_purifies", ExtraTests::pipe);
         tests.put("extra_plating_keeps_the_suit", ExtraTests::plating);
         tests.put("extra_rounds_keep_their_alloy", ExtraTests::rounds);
+        tests.put("extra_rounds_are_pressed", ExtraTests::pressRounds);
         tests.put("extra_data_loads", ExtraTests::data);
     }
 
@@ -176,6 +182,28 @@ final class ExtraTests {
             check(h, level.recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("bloodforge:alloy_rounds/voidforged_" + caliber))).isPresent(), caliber + " recipe");
         }
         player.discard();
+        h.succeed();
+    }
+
+    /** Plain rounds and a nugget in a basin fit one pressing recipe each, and make as many rounds as went in. */
+    private static void pressRounds(GameTestHelper h) {
+        var level = h.getLevel();
+        var counts = Map.of("pistol_round", 4, "magnum_round", 2, "rifle_round", 3, "heavy_round", 2);
+        var pressing = level.recipeAccess().getRecipes().stream().filter(recipe -> recipe.value() instanceof CompactingRecipe).toList();
+        for (String alloy : List.of("blood_steel", "sanguine_thaumium", "auric_thaumium", "voidforged")) {
+            counts.forEach((caliber, count) -> {
+                h.setBlock(MIDDLE, Blocks.AIR);
+                h.setBlock(MIDDLE, BuiltInRegistries.BLOCK.getValue(Identifier.parse("create:basin")));
+                var basin = h.getBlockEntity(MIDDLE, BasinBlockEntity.class);
+                basin.getInputInventory().setStackInSlot(0, new ItemStack(item("creative_arsenal:" + caliber), count));
+                basin.getInputInventory().setStackInSlot(1, new ItemStack(item("bloodforge:" + alloy + "_nugget")));
+                String round = "bloodforge:" + alloy + "_" + caliber;
+                var fits = pressing.stream().filter(recipe -> BasinRecipe.match(basin, recipe.value())).toList();
+                check(h, fits.size() == 1 && BasinRecipe.apply(basin, fits.getFirst().value()), round + " fits " + fits.stream().map(recipe -> recipe.id().identifier()).toList());
+                ItemStack made = basin.getOutputInventory().getStackInSlot(0);
+                check(h, made.is(item(round)) && made.getCount() == count && basin.getInputInventory().getStackInSlot(0).isEmpty() && basin.getInputInventory().getStackInSlot(1).isEmpty(), round + " made " + made);
+            });
+        }
         h.succeed();
     }
 
