@@ -5,6 +5,8 @@ import com.kragnoth.bloodforge.config.FeatureCondition;
 import com.kragnoth.bloodforge.golem.GolemFarming;
 import com.kragnoth.bloodforge.golem.RestingSeals;
 import com.kragnoth.bloodforge.line.Stations;
+import com.kragnoth.bloodforge.metal.Alloys;
+import com.kragnoth.bloodforge.metal.Traits;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -26,6 +28,12 @@ public class Bloodforge {
             GolemFarming.register(modBus);
         } else if (ModList.get().isLoaded("thaumaturge")) {
             RestingSeals.register(modBus);
+        }
+        if (ModList.get().isLoaded("hephaestus")) {
+            Alloys.register(modBus);
+        }
+        if (ModList.get().isLoaded("hephaestus_tools")) {
+            Traits.register(modBus);
         }
         if (ModList.get().isLoaded("create")) {
             Stations.register(modBus);

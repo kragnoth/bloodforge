@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "effects": [
+    {
+      "type": "bloodforge:reap_spiritus",
+      "per_health": 0.15
+    },
+    {
+      "type": "bloodforge:warping_kills",
+      "chance": 0.1
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#c:storage_blocks/blood_steel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/sanguine_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/auric_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/voidforged",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/primordial",
+      "required": false
+    }
+  ]
+}

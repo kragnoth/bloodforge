@@ -10,6 +10,7 @@ import java.util.Locale;
 
 public enum Feature implements StringRepresentable {
     MOB_MELTING("Mobs melted in a Hephaestus smeltery give Essentia Vitae.", "hephaestus", "neovitae"),
+    ALLOYS("Five alloys of the linked mods' metals, cast into tool parts and armour platings.", "hephaestus"),
     GOLEM_HARVEST("The Harvest seal works Cog & Cultivar crops on farmland and trellises.", "thaumaturge", "cultivar"),
     GARDENER_SEAL("The Gardener seal: golems weed, fertilize and plant Cog & Cultivar crops.", "thaumaturge", "cultivar"),
     BREEDER_SEAL("The Breeder seal: golems run Assayers, Trial Beds and breeding Planter Beds.", "thaumaturge", "cultivar"),

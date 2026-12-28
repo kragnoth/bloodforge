@@ -37,3 +37,23 @@ Needs JDK 25 and the jars listed in `libs/README.txt`.
 ./gradlew runGameTestServer
 ```
 The tests need those mods, and what they depend on, in `run/tests/mods`.
+
+## Assembly line steps
+Usable alone or inside `create:sequenced_assembly`, on a belt or depot. JEI shows all three.
+
+- `bloodforge:chalk_circle`: a chalk circle drawn on the belt. `"price": {"neovitae:blood": 1000}`, paid by the network of whoever drew it. The circle stays.
+- `bloodforge:hellfire_gate`: a Hellfire Forge two blocks above. `"price": {"neovitae:raw": 20}`, or `ruina`, `nihilum`, `invictus`, `vindicta`, from the gem in the forge.
+- `bloodforge:pedestal`: an arcane pedestal beside the belt. `"price": {"thaumaturge:lux": 8}`, any aspects, from jars within 12 blocks.
+
+Each takes one item in `ingredients` and up to four `results`, as in Create's pressing.
+
+## Alloys
+| Alloy | Made from | Tools | Armour |
+|---|---|---|---|
+| Blood Steel | steel, blood, molten blaze | hits harder at low health | hurts attackers |
+| Sanguine Thaumium | thaumium, blood, molten amethyst | hits feed your network | cheaper sigils and spells |
+| Auric Thaumium | thaumium, gold, purifying fluid | hurts tainted, eldritch and undead | temporary warp fades faster |
+| Voidforged | void metal, hellforged, blood, molten ender | pierces armour, kills drop Spiritus and may warp | deflects |
+| Primordial | Voidforged, Sanguine Thaumium, netherite, liquid experience | feeds your network and the aura, pierces | fireproof |
+
+Made in a Hephaestus smeltery. Create's superheated mixer makes the first three as well.

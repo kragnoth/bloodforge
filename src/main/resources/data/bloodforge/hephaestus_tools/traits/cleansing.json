@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "effects": [
+    {
+      "type": "hephaestus_tools:bonus_damage",
+      "amount": 3.0,
+      "condition": {
+        "type": "hephaestus_tools:target_in_tag",
+        "tag": "thaumaturge:tainted"
+      }
+    },
+    {
+      "type": "hephaestus_tools:bonus_damage",
+      "amount": 3.0,
+      "condition": {
+        "type": "hephaestus_tools:target_in_tag",
+        "tag": "thaumaturge:eldritch"
+      }
+    }
+  ]
+}

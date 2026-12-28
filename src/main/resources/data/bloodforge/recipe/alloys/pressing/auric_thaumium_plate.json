@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    "#c:ingots/auric_thaumium"
+  ],
+  "results": [
+    {
+      "id": "bloodforge:auric_thaumium_plate"
+    }
+  ]
+}

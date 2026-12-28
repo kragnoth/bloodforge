@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    }
+  ],
+  "effects": [
+    {
+      "type": "hephaestus_tools:bonus_damage",
+      "amount": 4.0,
+      "scale": {
+        "type": "bloodforge:missing_health"
+      }
+    }
+  ]
+}

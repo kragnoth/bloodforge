@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "id": "hephaestus_tools:blood_steel",
+  "ingredient": {
+    "tag": "c:ingots/blood_steel"
+  },
+  "color": 9313062,
+  "head_stats": {
+    "durability": 1200,
+    "mining_speed": 8.0,
+    "attack_damage": 4.0,
+    "attack_speed": 1.0,
+    "tier": 5,
+    "enchantability": 14,
+    "traits": [
+      {
+        "id": "hephaestus_tools:heavy"
+      },
+      {
+        "id": "bloodforge:frenzy"
+      }
+    ]
+  },
+  "handle_stats": {
+    "durability_mult": 0.1,
+    "speed_mult": 0.02,
+    "damage_mult": 0.12,
+    "attack_speed_mult": 0.0
+  },
+  "binding_stats": {
+    "durability": 240
+  }
+}

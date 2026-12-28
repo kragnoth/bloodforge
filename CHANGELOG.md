@@ -6,3 +6,5 @@
 - The Harvest seal works Cog & Cultivar crops.
 - Gardener and Breeder seals.
 - A switch for every feature.
+- Chalk circles, Hellfire Forges and arcane pedestals are steps in Create's assembly lines.
+- Five alloys, with tool parts, armour platings and traits: Blood Steel, Sanguine Thaumium, Auric Thaumium, Voidforged and Primordial.

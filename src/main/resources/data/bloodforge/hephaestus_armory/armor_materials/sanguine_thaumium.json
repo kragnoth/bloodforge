@@ -1,0 +1,77 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_armory"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "material": "hephaestus_tools:sanguine_thaumium",
+  "helmet": {
+    "durability": 330,
+    "armor": 3.0,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "traits": [
+      {
+        "id": "bloodforge:communion"
+      }
+    ]
+  },
+  "chestplate": {
+    "durability": 480,
+    "armor": 8.0,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "traits": [
+      {
+        "id": "bloodforge:communion"
+      }
+    ]
+  },
+  "leggings": {
+    "durability": 450,
+    "armor": 6.5,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "traits": [
+      {
+        "id": "bloodforge:communion"
+      }
+    ]
+  },
+  "boots": {
+    "durability": 390,
+    "armor": 2.5,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "traits": [
+      {
+        "id": "bloodforge:communion"
+      }
+    ]
+  }
+}

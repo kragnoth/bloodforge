@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    "#c:ingots/steel",
+    "#c:ingots/steel",
+    {
+      "ingredient": "neovitae:essentia_vitae_source",
+      "amount": 1000
+    },
+    {
+      "ingredient": "hephaestus:molten_blaze",
+      "amount": 90
+    }
+  ],
+  "results": [
+    {
+      "id": "bloodforge:blood_steel_ingot",
+      "count": 2
+    }
+  ]
+}

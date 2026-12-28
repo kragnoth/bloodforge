@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "id": "hephaestus_tools:voidforged",
+  "ingredient": {
+    "tag": "c:ingots/voidforged"
+  },
+  "color": 3021646,
+  "head_stats": {
+    "durability": 1700,
+    "mining_speed": 10.0,
+    "attack_damage": 4.5,
+    "attack_speed": 1.0,
+    "tier": 5,
+    "enchantability": 13,
+    "traits": [
+      {
+        "id": "hephaestus_tools:pierce"
+      },
+      {
+        "id": "bloodforge:reaping"
+      }
+    ]
+  },
+  "handle_stats": {
+    "durability_mult": 0.15,
+    "speed_mult": 0.06,
+    "damage_mult": 0.12,
+    "attack_speed_mult": 0.0
+  },
+  "binding_stats": {
+    "durability": 340
+  }
+}

@@ -40,6 +40,7 @@ public final class BloodforgeTests {
         TESTS.put("melting_pays_the_sacrifice_rate", BloodforgeTests::meltingPaysTheSacrificeRate);
         GolemFarmingTests.add(TESTS);
         LineTests.add(TESTS);
+        AlloyTests.add(TESTS);
     }
 
     @SubscribeEvent

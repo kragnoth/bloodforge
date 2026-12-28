@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "hephaestus:alloy",
+  "inputs": [
+    {
+      "amount": 90,
+      "id": "bloodforge:molten_voidforged"
+    },
+    {
+      "amount": 90,
+      "id": "bloodforge:molten_sanguine_thaumium"
+    },
+    {
+      "amount": 90,
+      "id": "hephaestus:molten_netherite"
+    },
+    {
+      "amount": 500,
+      "id": "neovitae:liquified_experience_source"
+    }
+  ],
+  "output": {
+    "amount": 90,
+    "id": "bloodforge:molten_primordial"
+  },
+  "temperature": 2000
+}

@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/blood_steel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/sanguine_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/auric_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/voidforged",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/primordial",
+      "required": false
+    }
+  ]
+}

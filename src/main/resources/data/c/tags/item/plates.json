@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#c:plates/blood_steel",
+      "required": false
+    },
+    {
+      "id": "#c:plates/sanguine_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:plates/auric_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:plates/voidforged",
+      "required": false
+    },
+    {
+      "id": "#c:plates/primordial",
+      "required": false
+    }
+  ]
+}

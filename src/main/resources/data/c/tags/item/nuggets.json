@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#c:nuggets/blood_steel",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/sanguine_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/auric_thaumium",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/voidforged",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/primordial",
+      "required": false
+    }
+  ]
+}

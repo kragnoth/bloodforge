@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_block",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_block",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "hephaestus:alloy",
+  "inputs": [
+    {
+      "amount": 180,
+      "id": "hephaestus:molten_thaumium"
+    },
+    {
+      "amount": 1000,
+      "id": "neovitae:essentia_vitae_source"
+    },
+    {
+      "amount": 90,
+      "id": "hephaestus:molten_amethyst"
+    }
+  ],
+  "output": {
+    "amount": 180,
+    "id": "bloodforge:molten_sanguine_thaumium"
+  },
+  "temperature": 1000
+}
