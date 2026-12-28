@@ -83,6 +83,11 @@ public final class AlloyRounds {
         if (round instanceof Round tipped && Feature.ALLOY_ROUNDS.on()) bullet.getPersistentData().putString(TIP, tipped.alloy.id());
     }
 
+    /** A gun remembers one ammo type for all it holds, so a loaded one takes no other tip until it is empty. */
+    public static @Nullable Item choose(@Nullable Item chosen, @Nullable Item loaded, boolean empty) {
+        return empty || chosen == loaded || !(chosen instanceof Round) && !(loaded instanceof Round) ? chosen : null;
+    }
+
     private static boolean tipped(DamageSource source, Alloy alloy) {
         return source.getDirectEntity() instanceof BulletEntity bullet && alloy.id().equals(bullet.getPersistentData().getStringOr(TIP, ""));
     }
@@ -97,7 +102,7 @@ public final class AlloyRounds {
     }
 
     private static void struck(LivingDamageEvent.Post event) {
-        int blood = (int) (event.getInflictedDamage() * TITHE);
+        int blood = (int) (Math.min(event.getInflictedDamage(), event.getEntity().getMaxHealth()) * TITHE);
         if (blood > 0 && tipped(event.getSource(), Alloy.SANGUINE_THAUMIUM) && event.getSource().getEntity() instanceof ServerPlayer player) {
             AnimaHelper.getAnima(player).add(AnimaTicket.create(blood), Integer.MAX_VALUE);
         }

@@ -5,7 +5,6 @@ import com.breakinblocks.neovitae.common.datamap.EntitySacrificeHelper;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.rite.Nearby;
-import com.mojang.serialization.Codec;
 import dev.blightworks.block.grinder.GrinderHeadBlockEntity;
 import dev.blightworks.block.grinder.GrinderService;
 import dev.blightworks.block.grinder.GrinderUpgrades;
@@ -21,22 +20,24 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /** Fitted to a Grinder Head, it sends a kill's blood to an altar nearby in place of the loot. */
 public final class BloodArbor {
     private static final int RANGE = 8;
     private static final int SHARE = 4;
     private static DeferredItem<Item> item;
-    private static DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> fitted;
+
+    public interface Head {
+        boolean bloodforge$arbor();
+
+        void bloodforge$arbor(boolean fitted);
+    }
 
     private BloodArbor() {}
 
@@ -44,9 +45,6 @@ public final class BloodArbor {
         DeferredRegister.Items items = DeferredRegister.createItems(Bloodforge.MOD_ID);
         item = items.registerSimpleItem("blood_arbor");
         items.register(modBus);
-        DeferredRegister<AttachmentType<?>> attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Bloodforge.MOD_ID);
-        fitted = attachments.register("blood_arbor", () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("fitted")).build());
-        attachments.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey().identifier().equals(Bloodforge.id("bloodforge")) && Feature.BLOOD_ARBOR.on()) event.accept(item);
         });
@@ -55,17 +53,18 @@ public final class BloodArbor {
     }
 
     public static boolean isFitted(GrinderHeadBlockEntity head) {
-        return head.getExistingData(fitted).orElse(false);
+        return ((Head) head).bloodforge$arbor();
     }
 
     private static void fit(GrinderHeadBlockEntity head, boolean on) {
-        head.setData(fitted, on);
-        head.setChanged();
+        ((Head) head).bloodforge$arbor(on);
+        head.sendData();
     }
 
     private static void use(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof GrinderHeadBlockEntity head)) return;
         Player player = event.getEntity();
+        if (player.isSpectator()) return;
         ItemStack held = event.getItemStack();
         boolean fits = held.is(item.get()) && Feature.BLOOD_ARBOR.on() && !isFitted(head) && head.upgrades().module() == GrinderUpgrades.Module.NONE;
         boolean removes = isFitted(head) && held.isEmpty() && player.isSecondaryUseActive() && player.getOffhandItem().isEmpty();

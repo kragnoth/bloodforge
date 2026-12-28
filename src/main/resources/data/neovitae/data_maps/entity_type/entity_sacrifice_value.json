@@ -1,72 +1,346 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "bloodforge:feature",
-      "feature": "mob_melting"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "neovitae"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "thaumaturge"
-    }
-  ],
   "values": {
     "thaumaturge:brainy_zombie": {
-      "ev_per_damage": 60
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 60
+      }
     },
     "thaumaturge:brainy_husk": {
-      "ev_per_damage": 60
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 60
+      }
     },
     "thaumaturge:brainy_drowned": {
-      "ev_per_damage": 60
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 60
+      }
     },
     "thaumaturge:giant_brainy_zombie": {
-      "ev_per_damage": 150
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 150
+      }
     },
     "thaumaturge:inhabited_zombie": {
-      "ev_per_damage": 75
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 75
+      }
     },
     "thaumaturge:cultist_knight": {
-      "ev_per_damage": 100
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 100
+      }
     },
     "thaumaturge:cultist_cleric": {
-      "ev_per_damage": 100
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 100
+      }
     },
     "thaumaturge:cultist_ranger": {
-      "ev_per_damage": 100
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 100
+      }
     },
     "thaumaturge:cultist_ranger_captain": {
-      "ev_per_damage": 150
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 150
+      }
     },
     "thaumaturge:eldritch_guardian": {
-      "ev_per_damage": 150
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 150
+      }
     },
     "thaumaturge:eldritch_crab": {
-      "ev_per_damage": 40
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 40
+      }
     },
     "thaumaturge:mind_spider": {
-      "ev_per_damage": 40
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 40
+      }
     },
     "thaumaturge:firebat": {
-      "ev_per_damage": 40
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 40
+      }
     },
     "thaumaturge:pech": {
-      "ev_per_damage": 75
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 75
+      }
     },
     "thaumaturge:thaumic_slime": {
-      "ev_per_damage": 20
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 20
+      }
     },
     "thaumaturge:taintacle": {
-      "ev_per_damage": 75
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 75
+      }
     },
     "thaumaturge:taintacle_small": {
-      "ev_per_damage": 40
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 40
+      }
     },
     "thaumaturge:taint_swarm": {
-      "ev_per_damage": 25
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "mob_melting"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": {
+        "ev_per_damage": 25
+      }
     }
   }
 }

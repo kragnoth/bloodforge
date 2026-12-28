@@ -21,53 +21,16 @@
       "modid": "thaumaturge"
     }
   ],
-  "type": "create:sequenced_assembly",
-  "ingredient": "creative_arsenal:casing",
-  "loops": 1,
+  "type": "create:compacting",
+  "ingredients": [
+    "creative_arsenal:magnum_round",
+    "creative_arsenal:magnum_round",
+    "#c:nuggets/sanguine_thaumium"
+  ],
   "results": [
     {
       "id": "bloodforge:sanguine_thaumium_magnum_round",
       "count": 2
     }
-  ],
-  "sequence": [
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        "creative_arsenal:incomplete_cartridge",
-        "#c:nuggets/sanguine_thaumium"
-      ],
-      "results": [
-        {
-          "id": "creative_arsenal:incomplete_cartridge"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        "creative_arsenal:incomplete_cartridge",
-        "minecraft:gunpowder"
-      ],
-      "results": [
-        {
-          "id": "creative_arsenal:incomplete_cartridge"
-        }
-      ]
-    },
-    {
-      "type": "create:pressing",
-      "ingredients": [
-        "creative_arsenal:incomplete_cartridge"
-      ],
-      "results": [
-        {
-          "id": "creative_arsenal:incomplete_cartridge"
-        }
-      ]
-    }
-  ],
-  "transitional_item": {
-    "id": "creative_arsenal:incomplete_cartridge"
-  }
+  ]
 }

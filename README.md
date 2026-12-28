@@ -98,7 +98,7 @@ At a smithing table, a plate cast and an alloy plate strengthen a piece of any C
 The alloys also have aspects and a Thaumonomicon page each, under Alchemy.
 
 ## Alloy rounds
-Pistol, magnum, rifle and heavy rounds for Creative Arsenal, made on the Arsenal's own assembly lines with an alloy nugget as the bullet. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.
+Pistol, magnum, rifle and heavy rounds for Creative Arsenal, pressed in a basin from plain rounds and an alloy nugget. A loaded gun takes no other tip until it's empty. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.
 
 ## Blightworks, Tarbound, Lineshaft, Hallmarked, Creepy Crawlies
 - **Tainted and Demon Loam:** use Tainted Goo or a raw Spiritus crystal on Blightworks loam, and it raises tainted creatures or Daemonia in the dark.

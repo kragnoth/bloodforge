@@ -1,343 +1,649 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "bloodforge:feature",
-      "feature": "alloys"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "hephaestus"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "thaumaturge"
-    }
-  ],
   "values": {
-    "#c:ingots/blood_steel": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 5
-      }
-    ],
-    "#c:plates/blood_steel": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 5
-      }
-    ],
-    "#c:nuggets/blood_steel": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 1
-      }
-    ],
-    "#c:storage_blocks/blood_steel": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 90
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 30
-      }
-    ],
-    "#c:ingots/sanguine_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 10
-      }
-    ],
-    "#c:plates/sanguine_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 10
-      }
-    ],
-    "#c:nuggets/sanguine_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 1
-      }
-    ],
-    "#c:storage_blocks/sanguine_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 60
-      }
-    ],
-    "#c:ingots/auric_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 5
-      }
-    ],
-    "#c:plates/auric_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 5
-      }
-    ],
-    "#c:nuggets/auric_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 1
-      }
-    ],
-    "#c:storage_blocks/auric_thaumium": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 30
-      }
-    ],
-    "#c:ingots/voidforged": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:spiritus",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 5
-      }
-    ],
-    "#c:plates/voidforged": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:spiritus",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 5
-      }
-    ],
-    "#c:nuggets/voidforged": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:spiritus",
-        "amount": 1
-      }
-    ],
-    "#c:storage_blocks/voidforged": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:spiritus",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 30
-      }
-    ],
-    "#c:ingots/primordial": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 10
-      }
-    ],
-    "#c:plates/primordial": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 10
-      }
-    ],
-    "#c:nuggets/primordial": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 1
-      }
-    ],
-    "#c:storage_blocks/primordial": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 120
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 90
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 90
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 60
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 60
-      }
-    ],
+    "#c:ingots/blood_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "#c:plates/blood_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "#c:nuggets/blood_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 1
+        }
+      ]
+    },
+    "#c:storage_blocks/blood_steel": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 90
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 30
+        }
+      ]
+    },
+    "#c:ingots/sanguine_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ]
+    },
+    "#c:plates/sanguine_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ]
+    },
+    "#c:nuggets/sanguine_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 1
+        }
+      ]
+    },
+    "#c:storage_blocks/sanguine_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 60
+        }
+      ]
+    },
+    "#c:ingots/auric_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 5
+        }
+      ]
+    },
+    "#c:plates/auric_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 5
+        }
+      ]
+    },
+    "#c:nuggets/auric_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        }
+      ]
+    },
+    "#c:storage_blocks/auric_thaumium": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 30
+        }
+      ]
+    },
+    "#c:ingots/voidforged": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 5
+        }
+      ]
+    },
+    "#c:plates/voidforged": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 5
+        }
+      ]
+    },
+    "#c:nuggets/voidforged": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 1
+        }
+      ]
+    },
+    "#c:storage_blocks/voidforged": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 30
+        }
+      ]
+    },
+    "#c:ingots/primordial": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 10
+        }
+      ]
+    },
+    "#c:plates/primordial": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 10
+        }
+      ]
+    },
+    "#c:nuggets/primordial": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 1
+        }
+      ]
+    },
+    "#c:storage_blocks/primordial": {
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "alloys"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "hephaestus"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumaturge"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 120
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 90
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 90
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 60
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 60
+        }
+      ]
+    },
     "bloodforge:aura_petal": {
       "neoforge:conditions": [
         {

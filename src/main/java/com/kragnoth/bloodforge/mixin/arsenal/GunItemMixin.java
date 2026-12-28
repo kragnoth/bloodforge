@@ -1,5 +1,7 @@
 package com.kragnoth.bloodforge.mixin.arsenal;
 
+import net.minecraft.world.item.Item;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.kragnoth.bloodforge.metal.AlloyRounds;
 import com.kragnoth.creativearsenal.content.arsenal.GunItem;
 import com.kragnoth.creativearsenal.registry.ModArsenal;
@@ -15,6 +17,12 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(GunItem.class)
 abstract class GunItemMixin {
+    @ModifyReturnValue(method = "chooseAmmo", at = @At("RETURN"))
+    private static Item bloodforge$oneTip(Item chosen, @Local(argsOnly = true) ItemStack gun) {
+        if (!ModList.get().isLoaded("neovitae")) return chosen;
+        return AlloyRounds.choose(chosen, gun.getOrDefault(ModArsenal.AMMO_TYPE.get(), GunItem.stats(gun).ammo().get()), GunItem.loaded(gun) == 0);
+    }
+
     @WrapOperation(method = "discharge", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
     private static boolean bloodforge$tip(ServerLevel level, Entity bullet, Operation<Boolean> add, @Local(argsOnly = true) ItemStack gun) {
         if (ModList.get().isLoaded("neovitae")) AlloyRounds.load(bullet, gun.get(ModArsenal.AMMO_TYPE.get()));

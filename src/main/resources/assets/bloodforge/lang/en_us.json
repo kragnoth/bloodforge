@@ -22,7 +22,7 @@
   "bloodforge.configuration.section.bloodforge.common.toml.title": "Bloodforge features",
   "bloodforge.configuration.features": "Features",
   "bloodforge.configuration.mob_melting": "Mobs melt into blood",
-  "bloodforge.configuration.golem_harvest": "Golems harvest Cog & Cultivar crops",
+  "bloodforge.configuration.golem_harvest": "Golem harvesting",
   "bloodforge.configuration.gardener_seal": "Gardener seal",
   "bloodforge.configuration.breeder_seal": "Breeder seal",
   "bloodforge.configuration.acolyte_seal": "Acolyte seal",
@@ -41,9 +41,9 @@
   "bloodforge.jei.chalk_circle.how": "Draw a chalk circle on top of a belt or depot. Its owner's blood network pays, and the circle stays.",
   "bloodforge.jei.hellfire_gate.how": "Place a Hellfire Forge two blocks above a belt or depot, with a filled Spiritus gem in its gem slot.",
   "bloodforge.jei.pedestal.how": "Place an Arcane Pedestal right beside a belt or depot, with jars of essentia within 12 blocks. The belt waits if they run dry.",
-  "bloodforge.configuration.chalk_circles": "Chalk circles on assembly lines",
-  "bloodforge.configuration.hellfire_gate": "Hellfire Forges on assembly lines",
-  "bloodforge.configuration.pedestal_station": "Pedestals on assembly lines",
+  "bloodforge.configuration.chalk_circles": "Chalk circle steps",
+  "bloodforge.configuration.hellfire_gate": "Hellfire Forge steps",
+  "bloodforge.configuration.pedestal_station": "Pedestal steps",
   "bloodforge.configuration.altar_gauge": "Blood altar gauge",
   "bloodforge.altar_gauge.tier": "Tier: %s",
   "bloodforge.altar_gauge.blood": "Blood: %s / %s mB",
@@ -239,5 +239,6 @@
   "jei.bloodforge.demon_loam": "Use a raw Spiritus crystal on Blightworks loam to turn a patch of it. In the dark it raises Daemonia. Witherbile turns it back.",
   "jei.bloodforge.blood_arbor": "Fits a Grinder Head in the module's place. Kills pay a quarter of their sacrifice into a blood altar within 8 blocks, and leave no loot. With no altar to fill, the loot stays.",
   "jei.bloodforge.ritual_gears": "Set four glyph rings around a master ritual stone, north, east, south and west, all equally far out. Turn north and south one way, east and west the other way at twice or half the speed. The ritual then costs a fifth less blood.",
-  "jei.bloodforge.votive_infusion": "Votive Skulls and racks steady an infusion, in matching pairs across the matrix."
+  "jei.bloodforge.votive_infusion": "Votive Skulls and racks steady an infusion, in matching pairs across the matrix.",
+  "jei.bloodforge.aura_petal": "Grows on the Aura Bloom, a plant bred from Glowcap and Lazuli Bell."
 }

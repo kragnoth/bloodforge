@@ -1,14 +1,16 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "bloodforge:feature",
-      "feature": "ichor"
-    }
-  ],
   "values": {
     "bloodforge:ichor": {
-      "stress": 21504,
-      "burn": 1.5
+      "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "ichor"
+        }
+      ],
+      "value": {
+        "stress": 21504,
+        "burn": 1.5
+      }
     }
   }
 }

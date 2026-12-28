@@ -1,5 +1,8 @@
 package com.kragnoth.bloodforge.gametest;
 
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
+import com.simibubi.create.foundation.utility.BlockHelper;
 import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.kragnoth.bloodforge.links.BloodArbor;
 import com.kragnoth.bloodforge.links.RitualGears;
@@ -93,6 +96,12 @@ final class LinkTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item("bloodforge:blood_arbor")));
         CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, at, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
         check(h, BloodArbor.isFitted(head) && player.getMainHandItem().isEmpty(), "not fitted");
+        BlockPos copy = at.above(3);
+        BlockHelper.placeSchematicBlock(level, level.getBlockState(at), copy, ItemStack.EMPTY, BlockHelper.prepareBlockEntityData(level, level.getBlockState(at), head));
+        check(h, !BloodArbor.isFitted((GrinderHeadBlockEntity) level.getBlockEntity(copy)), "a schematic copied the arbor");
+        level.removeBlock(copy, false);
+        head.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), head.saveWithFullMetadata(level.registryAccess())));
+        check(h, BloodArbor.isFitted(head), "arbor lost on reload");
         AABB box = new AABB(at).inflate(4);
         h.runAfterDelay(5, () -> {
             var altar = (AraVitaeTile) level.getBlockEntity(at.offset(3, 0, 0));

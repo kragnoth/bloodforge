@@ -17,53 +17,18 @@
       "modid": "thaumaturge"
     }
   ],
-  "type": "create:sequenced_assembly",
-  "ingredient": "creative_arsenal:casing",
-  "loops": 1,
+  "type": "create:compacting",
+  "ingredients": [
+    "creative_arsenal:pistol_round",
+    "creative_arsenal:pistol_round",
+    "creative_arsenal:pistol_round",
+    "creative_arsenal:pistol_round",
+    "#c:nuggets/auric_thaumium"
+  ],
   "results": [
     {
       "id": "bloodforge:auric_thaumium_pistol_round",
       "count": 4
     }
-  ],
-  "sequence": [
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        "creative_arsenal:incomplete_cartridge",
-        "#c:nuggets/auric_thaumium"
-      ],
-      "results": [
-        {
-          "id": "creative_arsenal:incomplete_cartridge"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        "creative_arsenal:incomplete_cartridge",
-        "minecraft:gunpowder"
-      ],
-      "results": [
-        {
-          "id": "creative_arsenal:incomplete_cartridge"
-        }
-      ]
-    },
-    {
-      "type": "create:pressing",
-      "ingredients": [
-        "creative_arsenal:incomplete_cartridge"
-      ],
-      "results": [
-        {
-          "id": "creative_arsenal:incomplete_cartridge"
-        }
-      ]
-    }
-  ],
-  "transitional_item": {
-    "id": "creative_arsenal:incomplete_cartridge"
-  }
+  ]
 }

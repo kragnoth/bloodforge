@@ -21,7 +21,10 @@ public final class PurifyingPipe {
                 BuiltInRegistries.FLUID.getValue(Identifier.fromNamespaceAndPath("thaumaturge", "purifying")), (level, area, fluid) -> {
                     if (level.isClientSide() || !Feature.PURIFYING_PIPE.on()) return;
                     for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area)) {
-                        if ((level.getGameTime() + player.getId()) % EVERY == 0) WarpLedger.change(player, -1, WarpType.TEMPORARY);
+                        var data = player.getPersistentData();
+                        if (level.getGameTime() < data.getLongOr("bloodforge_purified", 0)) continue;
+                        data.putLong("bloodforge_purified", level.getGameTime() + EVERY);
+                        WarpLedger.change(player, -1, WarpType.TEMPORARY);
                     }
                 })));
     }

@@ -1,8 +1,9 @@
 package com.kragnoth.bloodforge.fuel;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import com.kragnoth.bloodforge.config.Feature;
 import com.simibubi.create.AllBlockEntityTypes;
-import com.simibubi.create.AllBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -30,10 +31,8 @@ public final class BurnerBlaze {
     }
 
     public static void register(IEventBus modBus) {
-        modBus.addListener(EventPriority.LOWEST, (RegisterCapabilitiesEvent event) -> {
-            if (event.isBlockRegistered(Capabilities.Fluid.BLOCK, AllBlocks.BLAZE_BURNER.get())) return;
-            event.registerBlockEntity(Capabilities.Fluid.BLOCK, AllBlockEntityTypes.HEATER.get(), (burner, side) -> Feature.BURNER_BLAZE.on() ? ((Burner) burner).bloodforge$tank() : null);
-        });
+        modBus.addListener(EventPriority.LOWEST, (RegisterCapabilitiesEvent event) ->
+            event.registerBlockEntity(Capabilities.Fluid.BLOCK, AllBlockEntityTypes.HEATER.get(), (burner, side) -> Feature.BURNER_BLAZE.on() ? ((Burner) burner).bloodforge$tank() : null));
     }
 
     public static final class Tank extends FluidStacksResourceHandler {
@@ -42,8 +41,6 @@ public final class BurnerBlaze {
         public Tank(BlockEntity burner) {
             super(1, 2 * DOSE);
             this.burner = burner;
-            int kept = burner.getPersistentData().getIntOr(KEPT, 0);
-            if (kept > 0) stacks.set(0, new FluidStack(BuiltInRegistries.FLUID.getValue(blaze()), kept));
         }
 
         private static Identifier blaze() {
@@ -57,8 +54,16 @@ public final class BurnerBlaze {
 
         @Override
         protected void onContentsChanged(int index, FluidStack before) {
-            burner.getPersistentData().putInt(KEPT, getAmountAsInt(0));
             burner.setChanged();
+        }
+
+        public void write(ValueOutput tag) {
+            if (getAmountAsInt(0) > 0) tag.putInt(KEPT, getAmountAsInt(0));
+        }
+
+        public void read(ValueInput tag) {
+            int kept = tag.getIntOr(KEPT, 0);
+            stacks.set(0, kept > 0 ? new FluidStack(BuiltInRegistries.FLUID.getValue(blaze()), kept) : FluidStack.EMPTY);
         }
 
         public void burn() {

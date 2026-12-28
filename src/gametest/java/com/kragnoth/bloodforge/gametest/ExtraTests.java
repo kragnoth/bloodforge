@@ -1,5 +1,8 @@
 package com.kragnoth.bloodforge.gametest;
 
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
+import com.simibubi.create.foundation.utility.BlockHelper;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.common.NeoForge;
@@ -82,6 +85,13 @@ final class ExtraTests {
             check(h, tank.insert(FluidResource.of(fluid("hephaestus:molten_blaze")), 1000, tx) == 1000, "burner refused molten blaze");
             tx.commit();
         }
+        var level = h.getLevel();
+        var burner = level.getBlockEntity(h.absolutePos(MIDDLE));
+        BlockPos copy = MIDDLE.above(2);
+        BlockHelper.placeSchematicBlock(level, h.getBlockState(MIDDLE), h.absolutePos(copy), ItemStack.EMPTY, BlockHelper.prepareBlockEntityData(level, h.getBlockState(MIDDLE), burner));
+        check(h, level.getCapability(Capabilities.Fluid.BLOCK, h.absolutePos(copy), null).getAmountAsLong(0) == 0, "a schematic copied the fuel");
+        burner.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), burner.saveWithFullMetadata(level.registryAccess())));
+        check(h, tank.getAmountAsLong(0) == 1000, "fuel lost on reload");
         h.succeedWhen(() -> check(h, h.getBlockState(MIDDLE).getValue(BlazeBurnerBlock.HEAT_LEVEL) == BlazeBurnerBlock.HeatLevel.SEETHING, "not superheated"));
     }
 
@@ -98,7 +108,7 @@ final class ExtraTests {
         });
         h.runAfterDelay(415, () -> {
             var warp = WarpLedger.state(player);
-            check(h, warp.get(WarpType.TEMPORARY) == 3 && warp.get(WarpType.NORMAL) == 5, "warp left: " + warp.get(WarpType.TEMPORARY) + " and " + warp.get(WarpType.NORMAL));
+            check(h, warp.get(WarpType.TEMPORARY) == 2 && warp.get(WarpType.NORMAL) == 5, "warp left: " + warp.get(WarpType.TEMPORARY) + " and " + warp.get(WarpType.NORMAL));
             player.discard();
             h.succeed();
         });
@@ -113,7 +123,7 @@ final class ExtraTests {
             var recipe = h.getLevel().recipeAccess().getRecipeFor(RecipeType.SMITHING, input, h.getLevel());
             check(h, recipe.isPresent(), "no plating with " + alloy.id());
             ItemStack plated = recipe.get().value().assemble(input);
-            check(h, plated.is(suit.getItem()) && plated.getDamageValue() == 7 && plated.get(SuitPlating.PLATING) == alloy, "suit changed by " + alloy.id());
+            check(h, plated.is(suit.getItem()) && plated.getDamageValue() == suit.getDamageValue() && plated.get(SuitPlating.PLATING) == alloy, "suit changed by " + alloy.id() + " with " + recipe.get().id());
             var before = suit.getAttributeModifiers().modifiers();
             var after = plated.getAttributeModifiers().modifiers();
             check(h, after.size() == before.size() + 1 && after.containsAll(before) && after.stream().anyMatch(m -> m.attribute().is(Attributes.MAX_HEALTH)), alloy.id() + " bonus: " + after.size());
@@ -152,6 +162,12 @@ final class ExtraTests {
         hurt(h, player, "bloodforge:sanguine_thaumium_rifle_round", "minecraft:iron_golem");
         int paid = AnimaHelper.getAnima(player).getCurrentEV() - before;
         check(h, paid == 150, "blood paid: " + paid);
+        hurt(h, player, "bloodforge:sanguine_thaumium_rifle_round", "minecraft:chicken");
+        paid = AnimaHelper.getAnima(player).getCurrentEV() - before - paid;
+        check(h, paid == 60, "blood paid for a chicken: " + paid);
+        Item plain = item("creative_arsenal:rifle_round"), tipped = item("bloodforge:voidforged_rifle_round");
+        check(h, AlloyRounds.choose(tipped, plain, false) == null && AlloyRounds.choose(plain, tipped, false) == null, "a loaded gun mixed its tips");
+        check(h, AlloyRounds.choose(tipped, plain, true) == tipped && AlloyRounds.choose(tipped, tipped, false) == tipped, "the gun refused its round");
         hurt(h, player, "bloodforge:voidforged_rifle_round", "minecraft:chicken");
         check(h, level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(6)).stream().anyMatch(drop -> drop.getItem().is(item("neovitae:raw_spiritus"))), "no Spiritus");
         for (String caliber : AlloyRounds.CALIBERS) {

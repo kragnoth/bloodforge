@@ -1,17 +1,15 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "bloodforge:feature",
-      "feature": "seep_filler"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "tarbound"
-    }
-  ],
   "values": {
     "create:limestone": {
       "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "seep_filler"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tarbound"
+        },
         {
           "type": "neoforge:mod_loaded",
           "modid": "create"
@@ -22,6 +20,14 @@
     "create:scoria": {
       "neoforge:conditions": [
         {
+          "type": "bloodforge:feature",
+          "feature": "seep_filler"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tarbound"
+        },
+        {
           "type": "neoforge:mod_loaded",
           "modid": "create"
         }
@@ -30,6 +36,14 @@
     },
     "create:scorchia": {
       "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "seep_filler"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tarbound"
+        },
         {
           "type": "neoforge:mod_loaded",
           "modid": "create"
@@ -40,6 +54,14 @@
     "create:wheat_flour": {
       "neoforge:conditions": [
         {
+          "type": "bloodforge:feature",
+          "feature": "seep_filler"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tarbound"
+        },
+        {
           "type": "neoforge:mod_loaded",
           "modid": "create"
         }
@@ -48,6 +70,14 @@
     },
     "create:cinder_flour": {
       "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "seep_filler"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tarbound"
+        },
         {
           "type": "neoforge:mod_loaded",
           "modid": "create"
@@ -58,6 +88,14 @@
     "hephaestus:seared_cobble": {
       "neoforge:conditions": [
         {
+          "type": "bloodforge:feature",
+          "feature": "seep_filler"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tarbound"
+        },
+        {
           "type": "neoforge:mod_loaded",
           "modid": "hephaestus"
         }
@@ -66,6 +104,14 @@
     },
     "cultivar:seed_meal": {
       "neoforge:conditions": [
+        {
+          "type": "bloodforge:feature",
+          "feature": "seep_filler"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tarbound"
+        },
         {
           "type": "neoforge:mod_loaded",
           "modid": "cultivar"

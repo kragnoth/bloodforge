@@ -51,6 +51,7 @@ public class BloodforgeJei implements IModPlugin {
         info(registration, Feature.TAINTED_LOAM, "tainted_loam", "bloodforge:tainted_loam");
         info(registration, Feature.DEMON_LOAM, "demon_loam", "bloodforge:demon_loam");
         info(registration, Feature.BLOOD_ARBOR, "blood_arbor", "bloodforge:blood_arbor");
+        info(registration, Feature.AURA_CROPS, "aura_petal", "bloodforge:aura_petal");
         info(registration, Feature.RITUAL_GEARS, "ritual_gears", "lineshaft:glyph_ring", "neovitae:master_ritual_stone");
         info(registration, Feature.VOTIVE_INFUSION, "votive_infusion", "tarbound:votive_skull", "tarbound:votive_rack");
         info(registration, Feature.TOLLING_HOUR, "tolling_hour", "create:peculiar_bell", "neovitae:master_ritual_stone");
