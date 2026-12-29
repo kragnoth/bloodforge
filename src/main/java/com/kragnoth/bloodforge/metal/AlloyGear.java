@@ -34,7 +34,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** Plain tools, weapons and armour of the alloys, with the numbers their Hephaestus parts have. Armour is as strong as netherite. */
+/** Plain tools, weapons and armour of the alloys, with the numbers their Hephaestus parts have. */
 public final class AlloyGear {
     public static final List<String> TOOLS = List.of("sword", "pickaxe", "axe", "shovel");
     public static final List<ArmorType> ARMOR = List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS);
@@ -63,7 +63,7 @@ public final class AlloyGear {
     }
 
     private static ToolMaterial tool(Alloy alloy, int uses, float speed, float damage, int enchantability) {
-        return new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, uses, speed, damage, enchantability, ingots(alloy));
+        return new ToolMaterial(alloy.strong() ? BlockTags.INCORRECT_FOR_NETHERITE_TOOL : BlockTags.INCORRECT_FOR_DIAMOND_TOOL, uses, speed, damage, enchantability, ingots(alloy));
     }
 
     private static ArmorMaterial armor(Alloy alloy) {
@@ -73,7 +73,8 @@ public final class AlloyGear {
             case VOIDFORGED -> 36;
             case PRIMORDIAL -> 40;
         };
-        return new ArmorMaterial(wear, DEFENSE, material(alloy).enchantmentValue(), SoundEvents.ARMOR_EQUIP_NETHERITE, 3, 0.1F, ingots(alloy),
+        return new ArmorMaterial(wear, DEFENSE, material(alloy).enchantmentValue(), alloy.strong() ? SoundEvents.ARMOR_EQUIP_NETHERITE : SoundEvents.ARMOR_EQUIP_IRON,
+                alloy.strong() ? 3 : 2, alloy.strong() ? 0.1F : 0, ingots(alloy),
                 ResourceKey.create(EquipmentAssets.ROOT_ID, Bloodforge.id(alloy.id())));
     }
 

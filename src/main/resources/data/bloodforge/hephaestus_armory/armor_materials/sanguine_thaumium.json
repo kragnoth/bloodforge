@@ -29,8 +29,7 @@
   "helmet": {
     "durability": 330,
     "armor": 3.0,
-    "toughness": 3.0,
-    "knockback_resistance": 0.1,
+    "toughness": 2.0,
     "enchantability": 22,
     "traits": [
       {
@@ -41,8 +40,7 @@
   "chestplate": {
     "durability": 480,
     "armor": 8.0,
-    "toughness": 3.0,
-    "knockback_resistance": 0.1,
+    "toughness": 2.0,
     "enchantability": 22,
     "traits": [
       {
@@ -53,8 +51,7 @@
   "leggings": {
     "durability": 450,
     "armor": 6.5,
-    "toughness": 3.0,
-    "knockback_resistance": 0.1,
+    "toughness": 2.0,
     "enchantability": 22,
     "traits": [
       {
@@ -65,8 +62,7 @@
   "boots": {
     "durability": 390,
     "armor": 2.5,
-    "toughness": 3.0,
-    "knockback_resistance": 0.1,
+    "toughness": 2.0,
     "enchantability": 22,
     "traits": [
       {

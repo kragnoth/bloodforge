@@ -100,7 +100,7 @@ At a smithing table, a plate cast and an alloy plate strengthen a piece of any C
 The alloys also have aspects and a Thaumonomicon page each, under Alchemy.
 
 ## Alloy gear
-Each alloy also makes a plain sword, pickaxe, axe, shovel and suit of armour at a crafting table. They mine what netherite mines, and the armour protects like netherite. What each does to whatever it hits, hammers included:
+Each alloy also makes a plain sword, pickaxe, axe, shovel and suit of armour at a crafting table. Voidforged and Primordial take more work than netherite and match it, in mining and in armour. The other three mine what diamond mines, and their armour sits between diamond and netherite. Their Hephaestus parts follow the same split. What each does to whatever it hits, hammers included:
 - **Blood Steel:** up to 35% more damage the more you're hurt.
 - **Sanguine Thaumium:** pays blood into your Anima.
 - **Auric Thaumium:** 30% more damage to tainted and eldritch creatures.

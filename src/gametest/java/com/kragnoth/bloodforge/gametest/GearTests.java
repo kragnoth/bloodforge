@@ -5,6 +5,12 @@ import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.metal.Alloy;
 import com.kragnoth.bloodforge.metal.AlloyGear;
 import com.mojang.authlib.GameProfile;
+import java.io.UncheckedIOException;
+import java.io.IOException;
+import java.util.stream.Collectors;
+import com.google.gson.JsonParser;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +19,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -20,12 +27,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -36,6 +45,7 @@ final class GearTests {
 
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("link_gear_data", GearTests::data);
+        tests.put("link_gear_scale", GearTests::scale);
         tests.put("link_gear_strikes", GearTests::strikes);
     }
 
@@ -68,6 +78,48 @@ final class GearTests {
             check(h, armor == 20, alloy.id() + " armour adds up to " + armor);
         }
         h.succeed();
+    }
+
+    private static double sum(ItemStack stack, Holder<Attribute> attribute) {
+        return stack.getAttributeModifiers().modifiers().stream().filter(m -> m.attribute().is(attribute) && !m.modifier().id().getPath().startsWith("alloy_armor/")).mapToDouble(m -> m.modifier().amount()).sum();
+    }
+
+    /** Alloys easier than netherite sit between diamond and netherite, the others match it, and the Hephaestus parts agree. */
+    private static void scale(GameTestHelper h) {
+        for (Alloy alloy : Alloy.values()) {
+            boolean strong = alloy == Alloy.VOIDFORGED || alloy == Alloy.PRIMORDIAL;
+            String name = "bloodforge:" + alloy.id() + "_";
+            for (var type : AlloyGear.ARMOR) {
+                ItemStack mine = stack(name + type.getName()), diamond = stack("minecraft:diamond_" + type.getName()), netherite = stack("minecraft:netherite_" + type.getName());
+                ItemStack like = strong ? netherite : diamond;
+                for (var attribute : List.of(Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS, Attributes.KNOCKBACK_RESISTANCE)) {
+                    check(h, Math.abs(sum(mine, attribute) - sum(like, attribute)) < 0.001, name + type.getName() + " " + attribute.getRegisteredName() + ": " + sum(mine, attribute) + ", expected " + sum(like, attribute));
+                }
+                check(h, strong || mine.getMaxDamage() < netherite.getMaxDamage(), name + type.getName() + " outlasts netherite");
+            }
+            var limit = strong ? BlockTags.INCORRECT_FOR_NETHERITE_TOOL : BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+            for (String tool : List.of("pickaxe", "axe", "shovel", "hammer")) {
+                ItemStack mine = stack(name + tool);
+                if (mine.isEmpty()) continue;
+                check(h, mine.get(DataComponents.TOOL).rules().stream().anyMatch(rule -> rule.correctForDrops().equals(Optional.of(false)) && rule.blocks().unwrapKey().equals(Optional.of(limit))), name + tool + " has another mining level");
+                if (!tool.equals("axe") && !tool.equals("shovel")) check(h, mine.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()), name + tool + " can't mine obsidian");
+            }
+            double damage = sum(stack(name + "sword"), Attributes.ATTACK_DAMAGE), netherite = sum(stack("minecraft:netherite_sword"), Attributes.ATTACK_DAMAGE);
+            check(h, strong ? damage > netherite : damage <= netherite && damage > sum(stack("minecraft:diamond_sword"), Attributes.ATTACK_DAMAGE), name + "sword does " + damage);
+            var part = JsonParser.parseString(read(h, "hephaestus_tools/materials/" + alloy.id())).getAsJsonObject().getAsJsonObject("head_stats");
+            check(h, part.get("tier").getAsInt() == (strong ? 5 : 3), alloy.id() + " part tier " + part.get("tier"));
+            var plating = JsonParser.parseString(read(h, "hephaestus_armory/armor_materials/" + alloy.id())).getAsJsonObject().getAsJsonObject("chestplate");
+            check(h, plating.get("toughness").getAsDouble() == (strong ? 3 : 2) && plating.has("knockback_resistance") == strong, alloy.id() + " plating " + plating);
+        }
+        h.succeed();
+    }
+
+    private static String read(GameTestHelper h, String path) {
+        try (var reader = h.getLevel().getServer().getResourceManager().getResourceOrThrow(Bloodforge.id(path + ".json")).openAsReader()) {
+            return reader.lines().collect(Collectors.joining("\n"));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     private static float hit(GameTestHelper h, FakePlayer player, String weapon, String target) {
