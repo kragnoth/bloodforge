@@ -46,6 +46,7 @@ public enum Feature implements StringRepresentable {
     VOTIVE_INFUSION("Tarbound's Votive Skulls and racks steady infusions.", "tarbound", "thaumaturge"),
     ALLOY_GEAR("Swords, tools and armour of the alloys, made at a crafting table.", "hephaestus"),
     HAMMERS("Just Hammers' hammers in copper, blister steel, thaumium, void metal, sentient metal and the alloys. Each metal needs its own mods.", "justhammers"),
+    HAMMER_DIGGING("Just Hammers' hammers and Hephaestus's area tools dig by the same rules, and don't widen FTB Ultimine's shapes.", "justhammers", "hephaestus_tools"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge"),
     HELD_LANTERN("Amendments holds the Last Lantern up in 3D, like its other lanterns. Takes a restart.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge", "amendments");
 

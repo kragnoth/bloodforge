@@ -407,5 +407,6 @@
   "item.bloodforge.primordial_impact_hammer": "Primordial Impact Hammer",
   "item.bloodforge.primordial_reinforced_hammer": "Primordial Reinforced Hammer",
   "item.bloodforge.primordial_reinforced_impact_hammer": "Primordial Reinforced Impact Hammer",
-  "item.bloodforge.primordial_destructor_hammer": "Primordial Destructor Hammer"
+  "item.bloodforge.primordial_destructor_hammer": "Primordial Destructor Hammer",
+  "bloodforge.configuration.hammer_digging": "One way of digging"
 }

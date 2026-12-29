@@ -112,6 +112,16 @@ Each worn piece gives the bonus its plate gives a suit (see Suit plating).
 ## Hammers
 With Just Hammers, its five sizes also come in copper, blister steel (Creative Engineering), thaumium and void metal (Thaumaturge), sentient metal (NeoVitae) and the five alloys. Each has the numbers of its own mod's tools. Void hammers mend themselves and carry warp. Sentient hammers are made from iron ones in a Hellfire Forge, each size with a bigger Spiritus gem, and Spiritus strengthens them like the sentient pickaxe.
 
+## One way of digging
+Just Hammers' hammers and Hephaestus's sledge hammers and excavators dig by the same rules, each in its own size:
+- Blocks with contents, like chests and machines, stay.
+- Everything up to hardness 5 goes along, so no ore is left in soft stone. Harder blocks go along if they're at most three times as hard as the one you hit. Obsidian beside stone stays, obsidian beside obsidian goes.
+- The outline shows exactly what will go. Sneak to dig a single block.
+- Each block counts as mined by you, so claims, drops and experience work as usual. Just Hammers' hammers stop before they break.
+- While you hold FTB Ultimine's key, its shape is the whole dig. Before, each of its blocks set off the hammer again: its 1x2 tunnel dug 54 blocks in place of 6.
+
+The block tag `justhammers:hammer_no_smashy` holds for all of them. The switch is `hammer_digging`.
+
 ## Alloy rounds
 Pistol, magnum, rifle and heavy rounds for Creative Arsenal, pressed in a basin from plain rounds and an alloy nugget. A loaded gun takes no other tip until it's empty. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.
 

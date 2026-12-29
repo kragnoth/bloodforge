@@ -39,6 +39,7 @@ public final class BloodforgeTests {
                 && Feature.BLOOD_CROPS.available() && Feature.AURA_CROPS.available()) LinkTests.add(TESTS);
         if (Alloy.PRIMORDIAL.available()) GearTests.add(TESTS);
         if (Feature.HAMMERS.available() && Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("thaumaturge") && ModList.get().isLoaded("neovitae") && ModList.get().isLoaded("creativeengineering")) HammerTests.add(TESTS);
+        if (Feature.HAMMER_DIGGING.available() && Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("ftbultimine")) DigTests.add(TESTS);
         if (Feature.ALTAR_GAUGE.available()) AltarGaugeTests.add(TESTS);
         if (Feature.LAST_LANTERN.available()) LanternTests.add(TESTS);
         if (Feature.LAST_LANTERN.available() && Feature.RITUAL_GEARS.available() && Feature.BLOOD_ARBOR.available() && Feature.AURA_CROPS.available()) AdvancementTests.add(TESTS);

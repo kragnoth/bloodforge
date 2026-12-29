@@ -112,6 +112,7 @@ final class ClientShots {
         if (wanted("world")) world(mc);
         if (wanted("hand")) hand(mc);
         if (wanted("gear")) gear(mc);
+        if (wanted("dig")) digging(mc);
         if (wanted("screens")) screens(mc);
         if (wanted("advancements")) advancements(mc);
         if (ONLY.contains("scenes")) Scenes.plan(mc, ClientShots::step, name -> shot(mc, "scene-" + name));
@@ -226,6 +227,29 @@ final class ClientShots {
             step(30, () -> commands(mc, "item replace entity @p weapon.mainhand with " + held, "give @p neovitae:raw_spiritus[neovitae:spiritus_amount=500.0]", "give @p neovitae:raw_spiritus[neovitae:spiritus_amount=500.0]"));
             step(2, () -> shot(mc, "gear_" + held.substring(11)));
         }
+    }
+
+    /** The outline of what goes: a furnace and obsidian in the wall stay out of it. */
+    private static void digging(Minecraft mc) {
+        step(5, () -> mc.setScreen(null));
+        step(40, () -> look(mc, 181.5, GROUND + 1, 1.5, 0, 0));
+        step(40, () -> {
+            int y = GROUND + 1;
+            commands(mc, "fill 178 " + y + " 4 184 " + (y + 4) + " 6 minecraft:stone", "setblock 182 " + (y + 1) + " 4 minecraft:furnace", "setblock 180 " + (y + 2) + " 4 minecraft:obsidian",
+                    "effect give @p minecraft:night_vision infinite 0 true");
+            look(mc, 181.5, y, 1.5, 0, 0);
+            mc.options.hideGui = false;
+        });
+        for (String held : new String[] {"bloodforge:voidforged_hammer", "bloodforge:voidforged_destructor_hammer"}) {
+            step(30, () -> commands(mc, "item replace entity @p weapon.mainhand with " + held));
+            step(2, () -> shot(mc, "dig_" + held.substring(11)));
+        }
+        step(30, () -> mc.getSingleplayerServer().execute(() -> {
+            var steel = com.titammods.hephaestus_tools.materials.MaterialId.of("hephaestus_tools", "netherite");
+            var sledge = com.titammods.hephaestus_tools.tools.nbt.ToolStack.createTool(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("hephaestus_tools:sledge_hammer"))), java.util.List.of(steel, steel, steel, steel));
+            mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, sledge);
+        }));
+        step(2, () -> shot(mc, "dig_sledge"));
     }
 
     private static void hand(Minecraft mc) {

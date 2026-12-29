@@ -18,6 +18,7 @@ import com.kragnoth.bloodforge.line.Stations;
 import com.kragnoth.bloodforge.metal.AlloyGear;
 import com.kragnoth.bloodforge.metal.AlloyRounds;
 import com.kragnoth.bloodforge.metal.Alloys;
+import com.kragnoth.bloodforge.metal.HammerDig;
 import com.kragnoth.bloodforge.metal.Hammers;
 import com.kragnoth.bloodforge.metal.SuitPlating;
 import com.kragnoth.bloodforge.metal.Traits;
@@ -82,6 +83,9 @@ public class Bloodforge {
         }
         if (Feature.HAMMERS.available()) {
             Hammers.register(modBus);
+        }
+        if (Feature.HAMMER_DIGGING.available()) {
+            HammerDig.register();
         }
         if (Feature.TAINTED_LOAM.available() || Feature.DEMON_LOAM.available()) {
             Loams.register(modBus);

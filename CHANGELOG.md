@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- With Just Hammers and Hephaestus: both mods' hammers dig by the same rules, and no longer widen FTB Ultimine's shapes.
 - Swords, pickaxes, axes, shovels and armour of the five alloys, made at a crafting table. Weapons, tools and hammers carry their alloy's strike, and each piece of armour gives the bonus its plate gives a suit.
 - Blood Steel, Sanguine Thaumium and Auric Thaumium are easier to make than netherite, so their Hephaestus parts now mine what diamond mines (was netherite), and their platings have 2 toughness and no knockback resistance (was 3 and 0.1). Voidforged and Primordial keep theirs.
 - With Just Hammers: hammers of copper, blister steel, thaumium, void metal, sentient metal and the five alloys, in all five sizes. Void ones mend themselves, and Spiritus strengthens sentient ones.
