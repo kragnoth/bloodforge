@@ -1,0 +1,9 @@
+{
+  "values": [],
+  "remove": [
+    {
+      "id": "bloodforge:wrenchbrella",
+      "required": false
+    }
+  ]
+}

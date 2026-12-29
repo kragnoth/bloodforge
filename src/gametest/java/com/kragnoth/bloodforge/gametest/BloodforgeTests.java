@@ -27,6 +27,7 @@ public final class BloodforgeTests {
 
     static {
         TESTS.put("loads", GameTestHelper::succeed);
+        UmbrellaTests.add(TESTS);
         if (Feature.MOB_MELTING.available()) MeltingTests.add(TESTS);
         if (ModList.get().isLoaded("thaumaturge")) SealTests.add(TESTS);
         if (Feature.ACOLYTE_SEAL.available()) AcolyteTests.add(TESTS);

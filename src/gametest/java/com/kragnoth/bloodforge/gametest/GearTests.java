@@ -26,6 +26,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -106,6 +107,9 @@ final class GearTests {
             }
             double damage = sum(stack(name + "sword"), Attributes.ATTACK_DAMAGE), netherite = sum(stack("minecraft:netherite_sword"), Attributes.ATTACK_DAMAGE);
             check(h, strong ? damage > netherite : damage <= netherite && damage > sum(stack("minecraft:diamond_sword"), Attributes.ATTACK_DAMAGE), name + "sword does " + damage);
+            ItemStack spear = stack(name + "spear"), like = stack(strong ? "minecraft:netherite_spear" : "minecraft:diamond_spear");
+            check(h, spear.is(ItemTags.SPEARS) && spear.get(DataComponents.KINETIC_WEAPON).equals(like.get(DataComponents.KINETIC_WEAPON)), name + "spear isn't a spear like " + like);
+            check(h, sum(spear, Attributes.ATTACK_SPEED) == sum(like, Attributes.ATTACK_SPEED) && sum(spear, Attributes.ATTACK_DAMAGE) >= sum(like, Attributes.ATTACK_DAMAGE), name + "spear does " + sum(spear, Attributes.ATTACK_DAMAGE));
             var part = JsonParser.parseString(read(h, "hephaestus_tools/materials/" + alloy.id())).getAsJsonObject().getAsJsonObject("head_stats");
             check(h, part.get("tier").getAsInt() == (strong ? 5 : 3), alloy.id() + " part tier " + part.get("tier"));
             var plating = JsonParser.parseString(read(h, "hephaestus_armory/armor_materials/" + alloy.id())).getAsJsonObject().getAsJsonObject("chestplate");
@@ -123,13 +127,17 @@ final class GearTests {
     }
 
     private static float hit(GameTestHelper h, FakePlayer player, String weapon, String target) {
+        return hit(h, player, weapon, target, false);
+    }
+
+    private static float hit(GameTestHelper h, FakePlayer player, String weapon, String target, boolean thrown) {
         var level = h.getLevel();
-        player.setItemInHand(InteractionHand.MAIN_HAND, stack(weapon));
+        player.setItemInHand(InteractionHand.MAIN_HAND, thrown ? ItemStack.EMPTY : stack(weapon));
         var victim = (LivingEntity) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(target)).create(level, EntitySpawnReason.COMMAND);
         victim.snapTo(h.absoluteVec(Vec3.atBottomCenterOf(MIDDLE.east(2))));
         level.addFreshEntity(victim);
         float before = victim.getHealth();
-        victim.hurtServer(level, level.damageSources().playerAttack(player), 10);
+        victim.hurtServer(level, thrown ? level.damageSources().trident(new ThrownTrident(level, player, stack(weapon)), player) : level.damageSources().playerAttack(player), 10);
         float dealt = before - Math.max(0, victim.getHealth());
         victim.discard();
         return dealt;
@@ -142,10 +150,13 @@ final class GearTests {
         level.addNewPlayer(player);
         player.setHealth(player.getMaxHealth() / 2);
         check(h, Math.abs(hit(h, player, "minecraft:iron_sword", "minecraft:iron_golem") - 10) < 0.01, "a plain sword changed");
-        for (String weapon : List.of("sword", "axe", "destructor_hammer")) {
+        for (String weapon : List.of("sword", "axe", "spear", "umbrella", "destructor_hammer")) {
             float dealt = hit(h, player, "bloodforge:blood_steel_" + weapon, "minecraft:iron_golem");
             check(h, Math.abs(dealt - 11.75F) < 0.01, "blood steel " + weapon + ": " + dealt);
         }
+        float javelin = hit(h, player, "bloodforge:blood_steel_spear", "minecraft:iron_golem", true);
+        check(h, Math.abs(javelin - 11.75F) < 0.01, "thrown blood steel spear: " + javelin);
+        check(h, Math.abs(hit(h, player, "minecraft:iron_spear", "minecraft:iron_golem", true) - 10) < 0.01, "a plain thrown spear changed");
         check(h, Math.abs(hit(h, player, "bloodforge:auric_thaumium_sword", "minecraft:iron_golem") - 10) < 0.01, "auric on a golem");
         float plain = hit(h, player, "minecraft:iron_sword", "thaumaturge:eldritch_guardian"), auric = hit(h, player, "bloodforge:auric_thaumium_sword", "thaumaturge:eldritch_guardian");
         check(h, plain > 0 && Math.abs(auric / plain - 1.3F) < 0.01, "auric on a guardian: " + auric + " against " + plain);

@@ -17,6 +17,14 @@
       "required": false
     },
     {
+      "id": "bloodforge:voidforged_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_umbrella",
+      "required": false
+    },
+    {
       "id": "bloodforge:voidforged_hammer",
       "required": false
     },

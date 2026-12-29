@@ -1,0 +1,50 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "bloodforge:item/voidforged_umbrella_in_hand"
+    },
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "bloodforge:item/voidforged_umbrella"
+        }
+      },
+      {
+        "when": "none",
+        "model": {
+          "type": "minecraft:model",
+          "model": "bloodforge:item/voidforged_umbrella_in_hand",
+          "transformation": [
+            0.3323,
+            -0.3323,
+            0,
+            0.5,
+            0.3323,
+            0.3323,
+            0,
+            0.16770000000000002,
+            0,
+            0,
+            0.94,
+            0.030000000000000027,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "swap_animation_scale": 1.95
+}

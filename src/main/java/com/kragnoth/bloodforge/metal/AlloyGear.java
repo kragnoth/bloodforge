@@ -36,7 +36,7 @@ import java.util.Map;
 
 /** Plain tools, weapons and armour of the alloys, with the numbers their Hephaestus parts have. */
 public final class AlloyGear {
-    public static final List<String> TOOLS = List.of("sword", "pickaxe", "axe", "shovel");
+    public static final List<String> TOOLS = List.of("sword", "pickaxe", "axe", "shovel", "spear");
     public static final List<ArmorType> ARMOR = List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS);
     private static final Map<ArmorType, Integer> DEFENSE = Map.of(ArmorType.HELMET, 3, ArmorType.CHESTPLATE, 8, ArmorType.LEGGINGS, 6, ArmorType.BOOTS, 3);
     private static final Map<Alloy, List<DeferredItem<? extends Item>>> WORN = new EnumMap<>(Alloy.class);
@@ -89,6 +89,7 @@ public final class AlloyGear {
             all.add(items.registerItem(name + "pickaxe", props -> new Item(tough(alloy, props).pickaxe(material, 1, -2.8F))));
             all.add(items.registerItem(name + "axe", props -> new AxeItem(material, 5, -3, tough(alloy, props))));
             all.add(items.registerItem(name + "shovel", props -> new ShovelItem(material, 1.5F, -3, tough(alloy, props))));
+            all.add(items.registerItem(name + "spear", props -> new Item(spear(alloy, props))));
             List<DeferredItem<? extends Item>> worn = new ArrayList<>();
             for (ArmorType type : ARMOR) worn.add(items.registerItem(name + type.getName(), props -> new Item(tough(alloy, props).humanoidArmor(armor(alloy), type))));
             WORN.put(alloy, worn);
@@ -101,6 +102,12 @@ public final class AlloyGear {
         AlloyStrikes.register();
         NeoForge.EVENT_BUS.addListener(AlloyGear::strengthen);
         NeoForge.EVENT_BUS.addListener(AlloyGear::describe);
+    }
+
+    /** As fast and as good a lance as a diamond spear, or a netherite one for the two strong alloys. */
+    static Item.Properties spear(Alloy alloy, Item.Properties props) {
+        return alloy.strong() ? tough(alloy, props).spear(material(alloy), 1.15F, 1.2F, 0.4F, 2.5F, 9, 5.5F, 5.1F, 8.75F, 4.6F)
+                : tough(alloy, props).spear(material(alloy), 1.05F, 1.075F, 0.5F, 3, 10, 6.5F, 5.1F, 10, 4.6F);
     }
 
     private static Item.Properties tough(Alloy alloy, Item.Properties props) {

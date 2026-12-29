@@ -13,6 +13,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
@@ -44,7 +45,10 @@ final class AlloyStrikes {
     private static boolean by(DamageSource source, Alloy alloy) {
         if (!alloy.available()) return false;
         if (Feature.ALLOY_ROUNDS.available() && AlloyRounds.tipped(source, alloy)) return true;
-        return Feature.ALLOY_GEAR.on() && source.getDirectEntity() instanceof LivingEntity holder && holder == source.getEntity()
+        if (!Feature.ALLOY_GEAR.on()) return false;
+        // a thrown spear hits with itself, whatever is in the hand by then
+        if (source.getDirectEntity() instanceof AbstractArrow thrown) return thrown.getWeaponItem() != null && thrown.getWeaponItem().is(AlloyGear.tag(alloy));
+        return source.getDirectEntity() instanceof LivingEntity holder && holder == source.getEntity()
                 && holder.getMainHandItem().is(AlloyGear.tag(alloy));
     }
 

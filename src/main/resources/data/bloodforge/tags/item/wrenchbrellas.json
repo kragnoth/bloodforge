@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:wrenchbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:wrenchbrella_hook",
+      "required": false
+    }
+  ]
+}

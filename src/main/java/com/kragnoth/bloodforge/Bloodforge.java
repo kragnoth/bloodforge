@@ -21,6 +21,7 @@ import com.kragnoth.bloodforge.metal.AlloyRounds;
 import com.kragnoth.bloodforge.metal.Alloys;
 import com.kragnoth.bloodforge.metal.HammerDig;
 import com.kragnoth.bloodforge.metal.Hammers;
+import com.kragnoth.bloodforge.metal.Umbrellas;
 import com.kragnoth.bloodforge.metal.SuitPlating;
 import com.kragnoth.bloodforge.metal.Traits;
 import com.kragnoth.bloodforge.rite.Confession;
@@ -51,6 +52,7 @@ public class Bloodforge {
             Alloys.register(modBus);
             AlloyGear.register(modBus);
         }
+        Umbrellas.register(modBus);
         if (Feature.SPOUT_CASTING.available()) {
             SpoutCasting.register(modBus);
             Quenching.register(modBus);

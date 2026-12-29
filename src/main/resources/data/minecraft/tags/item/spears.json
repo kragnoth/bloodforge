@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:wooden_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:copper_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:iron_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:golden_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:diamond_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:netherite_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:wrenchbrella",
+      "required": false
+    }
+  ]
+}

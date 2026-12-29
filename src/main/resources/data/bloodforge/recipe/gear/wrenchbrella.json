@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "wrenchbrella"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "bloodforge:iron_umbrella",
+  "material": "create:wrench",
+  "result": {
+    "id": "bloodforge:wrenchbrella"
+  }
+}

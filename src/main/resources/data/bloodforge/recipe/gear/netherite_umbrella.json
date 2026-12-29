@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "umbrellas"
+    }
+  ],
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "material": "#minecraft:wool",
+  "material_count": 3,
+  "input": "minecraft:netherite_spear",
+  "result": {
+    "id": "bloodforge:netherite_umbrella"
+  }
+}

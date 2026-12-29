@@ -13,6 +13,7 @@
     "create.BlazeBurnerBlockEntityMixin",
     "create.BlockEntityBehaviourMixin",
     "create.SpoutBlockEntityMixin",
+    "create.WrenchChecksMixin",
     "cultivar.CropUtilsMixin",
     "cultivar.HarvestBehaviorMixin",
     "hallmarked.DataStoreMixin",
@@ -39,6 +40,7 @@
     "amendments.ItemHoldingAnimationsManagerMixin",
     "amendments.LanternRendererExtensionMixin",
     "create.SequencedAssemblyCategoryMixin",
+    "create.WrenchChecksClientMixin",
     "creepycrawlies.HallucinationMixin",
     "justhammers.SelectionOutlineRenderMixin"
   ]

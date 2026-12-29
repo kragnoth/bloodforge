@@ -1,5 +1,9 @@
 {
   "values": [
-    "#bloodforge:hammers"
+    "#bloodforge:hammers",
+    {
+      "id": "bloodforge:wrenchbrella_hook",
+      "required": false
+    }
   ]
 }

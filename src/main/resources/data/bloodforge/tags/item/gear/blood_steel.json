@@ -17,6 +17,14 @@
       "required": false
     },
     {
+      "id": "bloodforge:blood_steel_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_umbrella",
+      "required": false
+    },
+    {
       "id": "bloodforge:blood_steel_hammer",
       "required": false
     },

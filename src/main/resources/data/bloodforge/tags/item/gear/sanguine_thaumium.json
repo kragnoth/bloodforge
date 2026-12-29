@@ -17,6 +17,14 @@
       "required": false
     },
     {
+      "id": "bloodforge:sanguine_thaumium_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_umbrella",
+      "required": false
+    },
+    {
       "id": "bloodforge:sanguine_thaumium_hammer",
       "required": false
     },

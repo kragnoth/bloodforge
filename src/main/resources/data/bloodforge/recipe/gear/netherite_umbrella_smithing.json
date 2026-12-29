@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "umbrellas"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "bloodforge:diamond_umbrella",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "result": {
+    "id": "bloodforge:netherite_umbrella"
+  }
+}
