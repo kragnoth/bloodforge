@@ -47,6 +47,7 @@ public enum Feature implements StringRepresentable {
     ALLOY_GEAR("Swords, tools and armour of the alloys, made at a crafting table.", "hephaestus"),
     HAMMERS("Just Hammers' hammers in copper, blister steel, thaumium, void metal, sentient metal and the alloys. Each metal needs its own mods.", "justhammers"),
     HAMMER_DIGGING("Just Hammers' hammers and Hephaestus's area tools dig by the same rules, and don't widen FTB Ultimine's shapes.", "justhammers", "hephaestus_tools"),
+    MELT_BY_HARM("Mobs in a Hephaestus smeltery melt into as much as the health they lose. Without it armour and Resistance multiply what they give.", "hephaestus"),
     VEIN_BONUS("Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch, which could mine the same ore over and over.", "hephaestus_tools"),
     SOULBOUND("Forbidden & Arcanus's soulbound items come back once after a death, and stay with you if something prevents the death.", "forbidden_arcanus"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge"),

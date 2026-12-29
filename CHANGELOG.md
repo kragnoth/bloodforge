@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Endless resources closed:
+  - Mobs in a Hephaestus smeltery melt into as much as the health they lose. Each hit paid in full before, so an armoured villager gave 20 times as much and one with Resistance V never ran out.
   - Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch.
   - Creative Engineering's steel gear melts back into the one ingot it costs in Lineshaft's Casting Vat, not four.
   - Thaumaturge's crucible asks more for iron nuggets (4 metallum), gold nuggets (3 metallum, 3 desiderium) and ink (5 aqua, 5 bestia), so dissolving the result no longer pays for the next.

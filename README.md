@@ -123,6 +123,7 @@ Just Hammers' hammers and Hephaestus's sledge hammers and excavators dig by the 
 The block tag `justhammers:hammer_no_smashy` holds for all of them. The switch is `hammer_digging`.
 
 ## Loops closed
+- Mobs in a Hephaestus smeltery melt into as much as the health they lose, whatever they wear (switch `melt_by_harm`).
 - Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch (switch `vein_bonus`).
 - Forbidden & Arcanus's soulbound items come back once, and stay with you if the death is prevented (switch `soulbound`).
 - Steel gears melt into one ingot in Lineshaft's Casting Vat, and three crucible recipes of Thaumaturge cost more. Both are plain data files, so a datapack can change them back.
