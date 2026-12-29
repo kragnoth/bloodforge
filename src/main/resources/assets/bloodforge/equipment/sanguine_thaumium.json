@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "bloodforge:sanguine_thaumium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "bloodforge:sanguine_thaumium"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "bloodforge:sanguine_thaumium"
+      }
+    ]
+  }
+}

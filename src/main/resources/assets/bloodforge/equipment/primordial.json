@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "bloodforge:primordial"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "bloodforge:primordial"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "bloodforge:primordial"
+      }
+    ]
+  }
+}

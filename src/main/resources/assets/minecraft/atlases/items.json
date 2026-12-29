@@ -17,7 +17,12 @@
         "thaumium": "bloodforge:palette/hammer/thaumium",
         "void": "bloodforge:palette/hammer/void",
         "sentient": "bloodforge:palette/hammer/sentient",
-        "sentient_active": "bloodforge:palette/hammer/sentient_active"
+        "sentient_active": "bloodforge:palette/hammer/sentient_active",
+        "blood_steel": "bloodforge:palette/hammer/blood_steel",
+        "sanguine_thaumium": "bloodforge:palette/hammer/sanguine_thaumium",
+        "auric_thaumium": "bloodforge:palette/hammer/auric_thaumium",
+        "voidforged": "bloodforge:palette/hammer/voidforged",
+        "primordial": "bloodforge:palette/hammer/primordial"
       }
     }
   ]

@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_boots",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_boots",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_boots",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_boots",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_boots",
+      "required": false
+    }
+  ]
+}

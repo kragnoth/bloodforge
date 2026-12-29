@@ -1,7 +1,8 @@
 # Changelog
 
 ## Unreleased
-- With Just Hammers: hammers of copper, blister steel, thaumium, void metal and sentient metal, in all five sizes. Void ones mend themselves, and Spiritus strengthens sentient ones.
+- Swords, pickaxes, axes, shovels and armour of the five alloys, made at a crafting table. Weapons, tools and hammers carry their alloy's strike, and each piece of armour gives the bonus its plate gives a suit.
+- With Just Hammers: hammers of copper, blister steel, thaumium, void metal, sentient metal and the five alloys, in all five sizes. Void ones mend themselves, and Spiritus strengthens sentient ones.
 - A Forbidden & Arcanus Hephaestus Forge above a belt or depot is a step in Create's assembly lines, without the stone floor.
 - Any assembly step can ask for blocks nearby: `"nearby": {"forbidden_arcanus:darkstone_pedestal": 4}`.
 

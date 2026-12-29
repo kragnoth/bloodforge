@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "bloodforge:blood_steel"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "bloodforge:blood_steel"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "bloodforge:blood_steel"
+      }
+    ]
+  }
+}

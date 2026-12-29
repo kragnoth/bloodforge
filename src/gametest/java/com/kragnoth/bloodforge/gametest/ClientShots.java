@@ -111,6 +111,7 @@ final class ClientShots {
         if (wanted("jei")) JeiShots.plan(items, ClientShots::step, name -> shot(mc, name));
         if (wanted("world")) world(mc);
         if (wanted("hand")) hand(mc);
+        if (wanted("gear")) gear(mc);
         if (wanted("screens")) screens(mc);
         if (wanted("advancements")) advancements(mc);
         if (ONLY.contains("scenes")) Scenes.plan(mc, ClientShots::step, name -> shot(mc, "scene-" + name));
@@ -201,6 +202,30 @@ final class ClientShots {
             step(2, () -> shot(mc, room + "_inside"));
         }
         step(5, () -> mc.options.hideGui = false);
+    }
+
+    /** The alloys' suits on stands with a sword, on a child, and tools in the hand. */
+    private static void gear(Minecraft mc) {
+        String[] alloys = {"blood_steel", "sanguine_thaumium", "auric_thaumium", "voidforged", "primordial"};
+        step(5, () -> mc.setScreen(null));
+        step(5, () -> commands(mc, "difficulty easy", "kill @e[type=minecraft:armor_stand]"));
+        step(40, () -> {
+            for (int i = 0; i < alloys.length; i++) {
+                String a = "bloodforge:" + alloys[i] + "_";
+                String suit = "equipment:{head:{id:\"" + a + "helmet\"},chest:{id:\"" + a + "chestplate\"},legs:{id:\"" + a + "leggings\"},feet:{id:\"" + a + "boots\"},mainhand:{id:\"" + a + (i % 2 == 0 ? "sword" : "destructor_hammer") + "\"}}";
+                commands(mc, "summon minecraft:armor_stand " + (163.5 - i * 1.5) + " " + (GROUND + 1) + " 4.5 {ShowArms:1b,Rotation:[180f,0f]," + suit + "}",
+                        "summon minecraft:husk " + (163.5 - i * 1.5) + " " + (GROUND + 1) + " 2.8 {IsBaby:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]," + suit + "}");
+            }
+            commands(mc, "effect give @p minecraft:night_vision infinite 0 true");
+            look(mc, 160.5, GROUND + 1, -0.2, 0, 14);
+            mc.options.hideGui = true;
+        });
+        step(2, () -> shot(mc, "gear_worn"));
+        step(5, () -> mc.options.hideGui = false);
+        for (String held : new String[] {"bloodforge:primordial_pickaxe", "bloodforge:voidforged_reinforced_hammer", "bloodforge:sentient_reinforced_hammer"}) {
+            step(30, () -> commands(mc, "item replace entity @p weapon.mainhand with " + held, "give @p neovitae:raw_spiritus[neovitae:spiritus_amount=500.0]", "give @p neovitae:raw_spiritus[neovitae:spiritus_amount=500.0]"));
+            step(2, () -> shot(mc, "gear_" + held.substring(11)));
+        }
     }
 
     private static void hand(Minecraft mc) {

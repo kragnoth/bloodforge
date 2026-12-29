@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_helmet",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_helmet",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_helmet",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_helmet",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_helmet",
+      "required": false
+    }
+  ]
+}

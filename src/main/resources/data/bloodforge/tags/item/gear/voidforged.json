@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:voidforged_sword",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_pickaxe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_axe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_shovel",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_destructor_hammer",
+      "required": false
+    }
+  ]
+}

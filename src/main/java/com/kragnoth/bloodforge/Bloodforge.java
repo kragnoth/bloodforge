@@ -15,6 +15,7 @@ import com.kragnoth.bloodforge.gauge.AltarDisplaySource;
 import com.kragnoth.bloodforge.golem.Seals;
 import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
+import com.kragnoth.bloodforge.metal.AlloyGear;
 import com.kragnoth.bloodforge.metal.AlloyRounds;
 import com.kragnoth.bloodforge.metal.Alloys;
 import com.kragnoth.bloodforge.metal.Hammers;
@@ -46,6 +47,7 @@ public class Bloodforge {
         }
         if (ModList.get().isLoaded("hephaestus")) {
             Alloys.register(modBus);
+            AlloyGear.register(modBus);
         }
         if (Feature.SPOUT_CASTING.available()) {
             SpoutCasting.register(modBus);

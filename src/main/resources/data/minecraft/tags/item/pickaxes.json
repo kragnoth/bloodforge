@@ -1,5 +1,25 @@
 {
   "values": [
-    "#bloodforge:hammers"
+    "#bloodforge:hammers",
+    {
+      "id": "bloodforge:blood_steel_pickaxe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_pickaxe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_pickaxe",
+      "required": false
+    }
   ]
 }

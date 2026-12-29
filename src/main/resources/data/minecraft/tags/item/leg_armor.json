@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_leggings",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_leggings",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_leggings",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_leggings",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_leggings",
+      "required": false
+    }
+  ]
+}

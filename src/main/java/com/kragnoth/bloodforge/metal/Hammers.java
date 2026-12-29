@@ -17,6 +17,7 @@ import pro.mikey.justhammers.HammerItem;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 /** Just Hammers' five sizes in more metals. Each takes its numbers from its own mod's tools. */
@@ -41,18 +42,25 @@ public final class Hammers {
         BLISTER_STEEL("creativeengineering", () -> ModTiers.BLISTER_STEEL),
         THAUMIUM("thaumaturge", () -> TTMaterials.TOOL_THAUMIUM),
         VOID("thaumaturge", () -> TTMaterials.TOOL_VOID),
-        SENTIENT("neovitae", () -> NVMaterialsAndTiers.SENTIENT);
+        SENTIENT("neovitae", () -> NVMaterialsAndTiers.SENTIENT),
+        BLOOD_STEEL(Alloy.BLOOD_STEEL), SANGUINE_THAUMIUM(Alloy.SANGUINE_THAUMIUM), AURIC_THAUMIUM(Alloy.AURIC_THAUMIUM),
+        VOIDFORGED(Alloy.VOIDFORGED), PRIMORDIAL(Alloy.PRIMORDIAL);
 
-        private final String mod;
+        private final BooleanSupplier present;
         private final Supplier<ToolMaterial> material;
 
         Metal(String mod, Supplier<ToolMaterial> material) {
-            this.mod = mod;
+            this.present = () -> ModList.get().isLoaded(mod);
             this.material = material;
         }
 
+        Metal(Alloy alloy) {
+            this.present = alloy::available;
+            this.material = () -> AlloyGear.material(alloy);
+        }
+
         public boolean available() {
-            return ModList.get().isLoaded(mod);
+            return present.getAsBoolean();
         }
     }
 
@@ -83,6 +91,7 @@ public final class Hammers {
         return switch (metal) {
             case VOID -> new VoidHammer(props, material, size.width, size.depth, level);
             case SENTIENT -> new SentientHammer(props, material, size.width, size.depth, level);
+            case PRIMORDIAL -> new HammerItem(props.fireResistant(), material, size.width, size.depth, level);
             default -> new HammerItem(props, material, size.width, size.depth, level);
         };
     }

@@ -1,0 +1,109 @@
+package com.kragnoth.bloodforge.gametest;
+
+import com.breakinblocks.neovitae.util.helper.AnimaHelper;
+import com.kragnoth.bloodforge.Bloodforge;
+import com.kragnoth.bloodforge.metal.Alloy;
+import com.kragnoth.bloodforge.metal.AlloyGear;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Consumer;
+
+final class GearTests {
+    private static final BlockPos MIDDLE = new BlockPos(5, 1, 5);
+
+    private GearTests() {}
+
+    static void add(Map<String, Consumer<GameTestHelper>> tests) {
+        tests.put("link_gear_data", GearTests::data);
+        tests.put("link_gear_strikes", GearTests::strikes);
+    }
+
+    private static void check(GameTestHelper h, boolean ok, String message) {
+        h.assertTrue(ok, Component.literal(message));
+    }
+
+    private static ItemStack stack(String id) {
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)));
+    }
+
+    private static void data(GameTestHelper h) {
+        for (Alloy alloy : Alloy.values()) {
+            List<String> pieces = new ArrayList<>(AlloyGear.TOOLS);
+            AlloyGear.ARMOR.forEach(type -> pieces.add(type.getName()));
+            double armor = 0;
+            for (String piece : pieces) {
+                ItemStack stack = stack("bloodforge:" + alloy.id() + "_" + piece);
+                check(h, !stack.isEmpty() && stack.getMaxDamage() > 300, alloy.id() + " " + piece + " is missing");
+                check(h, stack.is(ItemTags.DURABILITY_ENCHANTABLE), alloy.id() + " " + piece + " can't be enchanted");
+                check(h, h.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Bloodforge.id("gear/" + alloy.id() + "_" + piece))).isPresent(), alloy.id() + " " + piece + " has no recipe");
+                check(h, stack.isValidRepairItem(stack("bloodforge:" + alloy.id() + "_ingot")), alloy.id() + " " + piece + " can't be repaired");
+                check(h, stack.has(DataComponents.DAMAGE_RESISTANT) == (alloy == Alloy.PRIMORDIAL), alloy.id() + " " + piece + " in fire");
+                if (stack.has(DataComponents.EQUIPPABLE)) {
+                    var modifiers = stack.getAttributeModifiers().modifiers();
+                    armor += modifiers.stream().filter(m -> m.attribute().is(Attributes.ARMOR)).mapToDouble(m -> m.modifier().amount()).sum();
+                    check(h, modifiers.stream().anyMatch(m -> m.modifier().id().getPath().startsWith("alloy_armor/")), alloy.id() + " " + piece + " has no bonus");
+                }
+            }
+            check(h, armor == 20, alloy.id() + " armour adds up to " + armor);
+        }
+        h.succeed();
+    }
+
+    private static float hit(GameTestHelper h, FakePlayer player, String weapon, String target) {
+        var level = h.getLevel();
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack(weapon));
+        var victim = (LivingEntity) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(target)).create(level, EntitySpawnReason.COMMAND);
+        victim.snapTo(h.absoluteVec(Vec3.atBottomCenterOf(MIDDLE.east(2))));
+        level.addFreshEntity(victim);
+        float before = victim.getHealth();
+        victim.hurtServer(level, level.damageSources().playerAttack(player), 10);
+        float dealt = before - Math.max(0, victim.getHealth());
+        victim.discard();
+        return dealt;
+    }
+
+    private static void strikes(GameTestHelper h) {
+        var level = h.getLevel();
+        FakePlayer player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "fighter"));
+        player.snapTo(h.absoluteVec(Vec3.atBottomCenterOf(MIDDLE)));
+        level.addNewPlayer(player);
+        player.setHealth(player.getMaxHealth() / 2);
+        check(h, Math.abs(hit(h, player, "minecraft:iron_sword", "minecraft:iron_golem") - 10) < 0.01, "a plain sword changed");
+        for (String weapon : List.of("sword", "axe", "destructor_hammer")) {
+            float dealt = hit(h, player, "bloodforge:blood_steel_" + weapon, "minecraft:iron_golem");
+            check(h, Math.abs(dealt - 11.75F) < 0.01, "blood steel " + weapon + ": " + dealt);
+        }
+        check(h, Math.abs(hit(h, player, "bloodforge:auric_thaumium_sword", "minecraft:iron_golem") - 10) < 0.01, "auric on a golem");
+        float plain = hit(h, player, "minecraft:iron_sword", "thaumaturge:eldritch_guardian"), auric = hit(h, player, "bloodforge:auric_thaumium_sword", "thaumaturge:eldritch_guardian");
+        check(h, plain > 0 && Math.abs(auric / plain - 1.3F) < 0.01, "auric on a guardian: " + auric + " against " + plain);
+        int before = AnimaHelper.getAnima(player).getCurrentEV();
+        hit(h, player, "bloodforge:sanguine_thaumium_sword", "minecraft:iron_golem");
+        check(h, AnimaHelper.getAnima(player).getCurrentEV() - before == 150, "blood paid: " + (AnimaHelper.getAnima(player).getCurrentEV() - before));
+        hit(h, player, "bloodforge:primordial_sword", "minecraft:iron_golem");
+        hit(h, player, "bloodforge:voidforged_sword", "minecraft:chicken");
+        check(h, level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(6)).stream().anyMatch(drop -> drop.getItem().is(stack("neovitae:raw_spiritus").getItem())), "no Spiritus");
+        player.discard();
+        h.succeed();
+    }
+}
