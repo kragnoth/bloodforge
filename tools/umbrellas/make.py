@@ -43,7 +43,7 @@ class Model:
 
     def box(self, a, b, faces, turn=None):
         part = {"from": [round(v, 3) for v in a], "to": [round(v, 3) for v in b], "faces": {k: {"uv": v, "texture": "#t"} for k, v in faces.items()}}
-        if turn: part["rotation"] = {"origin": [8, turn[0], 8], "x": round(turn[1], 2), "y": turn[2], "z": 0}
+        if turn: part["rotation"] = {"origin": [8, turn[0], 8], "x": round(turn[1], 2), "y": round(turn[2], 2), "z": 0}
         self.parts.append(part)
 
     def block(self, x, y, z, w, h, d, uv):
@@ -51,7 +51,66 @@ class Model:
         self.box([x - w / 2, y, z - d / 2], [x + w / 2, y + h, z + d / 2], {k: uv() for k in ("north", "south", "east", "west", "up", "down")})
 
 
-def build(alloy):
+def rolled(m, cloth, hem, tie, brim, ring, cap, band, dark):
+    # cloth: eight pleats, every other one deeper and darker, flaring both ways from the tie
+    def pleats(at, length, tilt, trim, up):
+        n = math.ceil(length)
+        for outer in (True, False):
+            def color(x, y):
+                y = y if up else n - 1 - y                       # row 0 is the free end
+                if y == 0 or (y == 1 and x in (0, 3) and outer): return ramp(trim, (.78 if outer else .5) - .07 * x)
+                fold = (.72, .6, .5, .34) if outer else (.3, .36, .32, .22)
+                return ramp(cloth, fold[x] + (.07 if (x * 3 + y) % 5 == 0 else 0) - .012 * y)
+            p = m.patch(4, n, color); mid = n // 2
+            for k in range(8):
+                if (k % 2 == 0) != outer: continue
+                far = length + ((0, .5, -.4, .3, .4, -.3, .2, -.5)[k]); r, thick, lean = (1.9, 1.2, tilt) if outer else (1.5, 1.1, tilt * .9)
+                for lo, hi, w, rows in ((0, far * .3, 1.7, (n - 2, n)), (far * .3, far * .62, 2.8, (mid - 1, n - 2)), (far * .62, far, 3.9 if outer else 3.6, (0, mid - 1))):
+                    rows = rows if up else (n - rows[1], n - rows[0]); a, b = (at + lo, at + hi) if up else (at - hi, at - lo)
+                    x0, x1 = (0, 4) if w > 3 else (1, 3) if w < 2 else (0, 4); f = p(x0, rows[0], x1, rows[1]); edge = p(0, 0, 4, 1) if up else p(0, n - 1, 4, n)
+                    m.box([8 - w / 2, a, 8 + r - thick], [8 + w / 2, b, 8 + r], {"south": f, "north": dark(), "east": p(3, rows[0], 4, rows[1]), "west": p(0, rows[0], 1, rows[1]), "up": edge, "down": edge}, (at, lean if up else -lean, k * 45))
+    pleats(9.4, 12.2, 13.5, hem, False); pleats(10.6, 9.6, 15, brim, True)
+    for turn in (0, 45): m.box([5.85, 9.2, 5.85], [10.15, 10.8, 10.15], {k: band() for k in ("north", "south", "east", "west", "up", "down")}, (10, 0, turn))
+    m.block(10.5, 8.9, 8, .9, 2.2, 1.6, band)                                                                       # the button of the tie
+    for w, y, h in ((3.2, 5, 5), (4.6, 0, 5), (3.4, 10, 5), (4.8, 15, 4)): m.block(8, y, 8, w, h, w, dark)                                # nothing to see between the pleats
+    # top of the roll, rib tips, neck
+    top = m.patch(4, 3, lambda x, y: ramp(cloth, (.62, .5, .36)[y] - .05 * x))
+    for turn in (0, 45): m.box([5.5, 18.4, 5.5], [10.5, 20.6, 10.5], {k: top() for k in ("north", "south", "east", "west", "up", "down")}, (19, 0, turn))
+    for k in range(8): m.box([7.65, 19.6, 9.7], [8.35, 21.5 + (k % 3) * .4, 10.4], {f: cap(k % 2, 0, 1 + k % 2, 3) for f in ("north", "south", "east", "west", "up", "down")}, (20, -3, k * 45))
+    m.block(8, 20.6, 8, 3, 1.1, 3, ring)
+
+
+def canopy(m, cloth, hem, metal, ring, lean):
+    """The open umbrella: eight gores in two rings, each leaning further down, with ribs along the seams."""
+    top, wedge = 21.4, math.tan(math.radians(22.5)); r, y = 1, top
+    rib = m.patch(2, 9, lambda x, y: ramp(metal, .72 - .2 * x))
+    for n, (length, turn) in enumerate(zip((9, 8), lean)):
+        a = math.radians(turn); far = r + length * math.cos(a); drop = y - length * math.sin(a)
+        wide = 2 * wedge * far; w = math.ceil(wide); start = r + 0
+        def color(shade, w=w, start=start, far=far, n=n, length=length):
+            def c(x, v):
+                at = start + (far - start) * (v + 1) / length                    # how far out this row is
+                off = abs(x + .5 - w / 2)
+                if off > wedge * at + .3: return (0, 0, 0, 0)
+                if n == 1 and v == length - 1: return ramp(hem, .72 * shade)
+                return ramp(cloth, (.66 - .035 * off - .012 * v - .08 * n + (.05 if (x * 5 + v * 3) % 7 == 0 else 0)) * shade)
+            return c
+        over, under = m.patch(w, length, color(1)), m.patch(w, length, color(.5))
+        # lay the ring flat, so that turning it about the middle of the stick puts it in place
+        up, out = (y - 8) * math.cos(a) + r * math.sin(a), r * math.cos(a) - (y - 8) * math.sin(a)
+        for k in range(8):
+            u, d = over(), under()
+            m.box([8 - w / 2, 8 + up, 8 + out], [8 + w / 2, 8 + up + .02, 8 + out + length], {"up": u, "down": [d[0], d[3], d[2], d[1]]}, (8, turn, k * 45))
+        # the seams reach further out than the middles of the gores, so their ribs lean a little less
+        r1, r2 = r / math.cos(math.radians(22.5)), far / math.cos(math.radians(22.5)); b = math.atan2(y - drop, r2 - r1); size = math.hypot(y - drop, r2 - r1)
+        up, out = (y - 8) * math.cos(b) + r1 * math.sin(b), r1 * math.cos(b) - (y - 8) * math.sin(b)
+        for k in range(8):
+            m.box([7.65, 7.7 + up, 8 + out], [8.35, 8.25 + up, 8 + out + size + .3 * n], {s: rib(0 if s in ("up", "west") else 1, 0, 1 if s in ("up", "west") else 2, 9) for s in ("north", "south", "east", "west", "up", "down")}, (8, math.degrees(b), k * 45 + 22.5))
+        r, y = far, drop
+    m.block(8, 20.6, 8, 3, 1.6, 3, ring); m.block(8, 12, 8, 2.8, 1.4, 2.8, ring)
+
+
+def build(alloy, lean=None):
     cloth, (hem, tie, brim), metal, wood = LOOK[alloy]; m = Model()
     grain = lambda x, y: .45 + (.3, .12, -.05, -.2)[x % 4] + (.12 if (x * 7 + y // 3 * 5) % 6 == 0 else 0) - (.12 if (x * 5 + y // 4 * 3) % 7 == 0 else 0)
     shaft = m.patch(4, 20, lambda x, y: ramp(wood, grain(x, y)))
@@ -66,33 +125,9 @@ def build(alloy):
     m.block(12, -14, 8, 2, 2.6, 2, lambda: bar(0, 6, 2, 9)); m.block(12, -11.4, 8, 2.3, 1.5, 2.3, cap)
     if wrench:                                                                                                     # the hook is the wrench: a brass jaw with a second lip
         m.block(8, -13.98, 8, 2.5, 5, 2.5, lambda: bar(0, 0, 2, 5)); m.block(9.7, -11.6, 8, 1.4, 2.2, 1.9, cap); m.block(10.4, -16, 8, 3.4, 1.99, 3, lambda: bar(0, 0, 3, 2))
-    for y in (-7.5, 1): m.block(8, y, 8, 3.1, 1.6, 3.1, ring)
-    # cloth: eight pleats, every other one deeper and darker, flaring both ways from the tie
-    def pleats(at, length, tilt, trim, up):
-        n = math.ceil(length)
-        for outer in (True, False):
-            def color(x, y):
-                y = y if up else n - 1 - y                       # row 0 is the free end
-                if y == 0 or (y == 1 and x in (0, 3) and outer): return ramp(trim, (.78 if outer else .5) - .07 * x)
-                fold = (.72, .6, .5, .34) if outer else (.3, .36, .32, .22)
-                return ramp(cloth, fold[x] + (.07 if (x * 3 + y) % 5 == 0 else 0) - .02 * y)
-            p = m.patch(4, n, color); mid = n // 2
-            for k in range(8):
-                if (k % 2 == 0) != outer: continue
-                far = length + ((0, .5, -.4, .3, .4, -.3, .2, -.5)[k]); r, thick, lean = (1.9, 1.2, tilt) if outer else (1.5, 1.1, tilt * .9)
-                for lo, hi, w, rows in ((0, far * .3, 1.7, (n - 2, n)), (far * .3, far * .62, 2.8, (mid - 1, n - 2)), (far * .62, far, 3.9 if outer else 3.6, (0, mid - 1))):
-                    rows = rows if up else (n - rows[1], n - rows[0]); a, b = (at + lo, at + hi) if up else (at - hi, at - lo)
-                    x0, x1 = (0, 4) if w > 3 else (1, 3) if w < 2 else (0, 4); f = p(x0, rows[0], x1, rows[1]); edge = p(0, 0, 4, 1) if up else p(0, n - 1, 4, n)
-                    m.box([8 - w / 2, a, 8 + r - thick], [8 + w / 2, b, 8 + r], {"south": f, "north": dark(), "east": p(3, rows[0], 4, rows[1]), "west": p(0, rows[0], 1, rows[1]), "up": edge, "down": edge}, (at, lean if up else -lean, k * 45))
-    pleats(11.6, 7.8, 19, hem, False); pleats(12.8, 6.8, 21, brim, True)
-    for turn in (0, 45): m.box([5.85, 11.4, 5.85], [10.15, 13, 10.15], {k: band() for k in ("north", "south", "east", "west", "up", "down")}, (12, 0, turn))
-    m.block(10.5, 11.1, 8, .9, 2.2, 1.6, band)                                                                       # the button of the tie
-    for w, y, h in ((3.4, 6, 4), (3.6, 15, 3.4)): m.block(8, y, 8, w, h, w, dark)                                # nothing to see between the pleats
-    # top of the roll, rib tips, neck
-    top = m.patch(4, 3, lambda x, y: ramp(cloth, (.62, .5, .36)[y] - .05 * x))
-    for turn in (0, 45): m.box([5.7, 17.6, 5.7], [10.3, 20, 10.3], {k: top() for k in ("north", "south", "east", "west", "up", "down")}, (19, 0, turn))
-    for k in range(8): m.box([7.65, 19, 9.6], [8.35, 21 + (k % 3) * .45, 10.3], {f: cap(k % 2, 0, 1 + k % 2, 3) for f in ("north", "south", "east", "west", "up", "down")}, (20, -3, k * 45))
-    m.block(8, 20, 8, 3, 1.2, 3, ring)
+    for y in (-10.4, -4.2): m.block(8, y, 8, 3.1, 1.6, 3.1, ring)
+    if lean is None: rolled(m, cloth, hem, tie, brim, ring, cap, band, dark)
+    else: canopy(m, cloth, hem, metal, ring, lean)
     # stepped spearhead with a ridge
     def blade(w, h, t):
         return m.patch(w, h, lambda x, y: ramp(metal, t + (.22 if x == w // 2 else .06 if x < w // 2 else -.2)))
@@ -137,4 +172,7 @@ for alloy in LOOK:
     m = build(alloy); m.img.save(OUT / f"{alloy}.png"); icon(alloy).save(OUT / f"{alloy}_icon.png")
     assert all(-16 <= v <= 32 for p in m.parts for v in p["from"] + p["to"])
     (OUT / f"{alloy}.json").write_text(json.dumps({"texture_size": [64, 64], "elements": m.parts}))
+    for state, lean in (("half", (48, 72)), ("open", (14, 38))):
+        m = build(alloy, lean); m.img.save(OUT / f"{alloy}_{state}.png")
+        (OUT / f"{alloy}_{state}.json").write_text(json.dumps({"texture_size": [64, 64], "elements": m.parts}))
 print(len(m.parts), "parts")

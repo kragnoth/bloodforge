@@ -57,7 +57,7 @@ public final class Wrenchbrella {
         return InteractionResult.SUCCESS.heldItemTransformedTo(turned);
     }
 
-    static final class Point extends Item {
+    static final class Point extends Umbrella {
         Point(Properties props) {
             super(props);
         }

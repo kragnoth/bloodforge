@@ -110,7 +110,7 @@ Each alloy also makes a plain sword, spear, pickaxe, axe, shovel and suit of arm
 Each worn piece gives the bonus its plate gives a suit (see Suit plating).
 
 ## Spears and umbrellas
-The alloys also make spears, as fast as a diamond spear, or a netherite one for Voidforged and Primordial. Any spear but stone turns into an umbrella spear with three wool, enchantments and all. With Create, an iron umbrella spear and a wrench make a Wrenchbrella: sneak and use it in the air to swap between spear and wrench.
+The alloys also make spears, as fast as a diamond spear, or a netherite one for Voidforged and Primordial. Any spear but stone turns into an umbrella spear with three wool, enchantments and all. It opens and blocks like a shield where a spear would charge. Held open, or worn on the belt with Curios, it also carries you down gently; sneak to drop. With Create, an iron umbrella spear and a wrench make a Wrenchbrella: sneak and use it in the air to swap between spear and wrench.
 
 ## Hammers
 With Just Hammers, its five sizes also come in copper, blister steel (Creative Engineering), thaumium and void metal (Thaumaturge), sentient metal (NeoVitae) and the five alloys. Each has the numbers of its own mod's tools. Void hammers mend themselves and carry warp. Sentient hammers are made from iron ones in a Hellfire Forge, each size with a bigger Spiritus gem, and Spiritus strengthens them like the sentient pickaxe.

@@ -68,6 +68,57 @@ def held(turn, place, size, grip, flip):
     return right, right | {"rotation": [turn[0], -turn[1], -turn[2]], "translation": [round(place[0] - slide[0], 3), *right["translation"][1:]]}
 
 
+def turned(*turns):
+    """The product of turns about x, y and z, in degrees."""
+    m = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    for axis, angle in turns:
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        t = {"x": [[1, 0, 0], [0, c, -s], [0, s, c]], "y": [[c, 0, s], [0, 1, 0], [-s, 0, c]], "z": [[c, -s, 0], [s, c, 0], [0, 0, 1]]}[axis]
+        m = [[sum(m[i][k] * t[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    return m
+
+
+def raised(frame, ahead, size, grip, move):
+    """The display that points a standing model at `ahead` when the game has already turned the hand by `frame`. `move` is where the hand goes, in sixteenths, seen from outside."""
+    length = math.hypot(*ahead); y = [v / length for v in ahead]
+    x = [1 - y[0] * y[0], -y[0] * y[1], -y[0] * y[2]]; length = math.hypot(*x); x = [v / length for v in x]
+    z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]
+    want = [[x[i], y[i], z[i]] for i in range(3)]
+    r = [[sum(frame[k][i] * want[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    slide = [sum(frame[k][i] * (move[k] + y[k] * size * (8 - grip)) for k in range(3)) for i in range(3)]
+    angles = [math.atan2(-r[1][2], r[2][2]), math.asin(max(-1, min(1, r[0][2]))), math.atan2(-r[0][1], r[0][0])]
+    return {"rotation": [round(math.degrees(v), 2) for v in angles], "translation": [round(v, 2) for v in slide], "scale": [size] * 3}
+
+
+# where vanilla has the hand of someone blocking: the arm's turn and the item layer's, and the old sword block in first person
+THIRD = turned(("y", -30), ("x", -54), ("x", -90), ("y", 180))
+FIRST = turned(("x", -102.25), ("y", 13.365), ("z", 78.05))
+
+
+def opens(name, art):
+    """Held up to block it springs open: half for two ticks, then all the way."""
+    third = raised(THIRD, (0.12, -0.12, -1), 0.75, -6, (0, 0, 0))  # in the player model's space down is positive
+    first = raised(FIRST, (-0.1, 0.12, -1), 0.5, -4, (-1, 0.5, 0))
+    show = {"thirdperson_righthand": third, "thirdperson_lefthand": third, "firstperson_righthand": first, "firstperson_lefthand": first}
+    for state in ("half", "open"):
+        texture = f"bloodforge:item/gear/{name}_{state}"
+        picture(ASSETS / f"textures/item/gear/{name}_{state}.png", Image.open(art.with_name(f"{art.name}_{state}.png")))
+        save(ASSETS / f"models/item/{name}_{state}.json", json.loads(art.with_name(f"{art.name}_{state}.json").read_text()) | {
+            "gui_light": "front", "textures": {"t": texture, "particle": texture}, "display": show})
+    model = lambda state: {"type": "minecraft:model", "model": f"bloodforge:item/{name}_{state}"}
+    path = ASSETS / f"items/{name}.json"
+    item = json.loads(path.read_text())
+    item["model"]["fallback"] = {"type": "minecraft:condition", "property": "bloodforge:umbrella_raised", "on_false": item["model"]["fallback"],
+                                 "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "fallback": model("half"), "entries": [{"threshold": 2, "model": model("open")}]}}
+    save(path, item)
+
+
+def worn_umbrella(name, art):
+    """What hangs from the belt, and what opens overhead in a fall."""
+    for state, model in ("rolled", f"{art}_in_hand"), ("open", f"{art}_open"):
+        save(ASSETS / f"items/worn/{name}_{state}.json", {"model": {"type": "minecraft:model", "model": f"bloodforge:item/{model}"}})
+
+
 def spear(name, art, size=0.8, grip=8, flip=False):
     """An icon, and a 3D model standing point up for the hand."""
     icon = Image.open(art.with_name(art.name + "_icon.png"))
@@ -119,7 +170,11 @@ UMBRELLA = {"type": "bloodforge:feature", "feature": "umbrellas"}
 
 
 def umbrella(name, title, recipe, conditions, **pose):
-    spear(name, UMBRELLAS / pose.pop("art", name.removesuffix("_umbrella")), 0.7, **({"grip": -2} | pose))
+    art = UMBRELLAS / pose.pop("art", name.removesuffix("_umbrella"))
+    spear(name, art, 0.7, **({"grip": -7} | pose))
+    if not pose.get("flip"):
+        opens(name, art)
+    worn_umbrella(name, name.removesuffix("_hook"))
     lang[f"item.bloodforge.{name}"] = title
     if recipe:
         save(DATA / f"bloodforge/recipe/gear/{name}.json", {"neoforge:conditions": conditions} | recipe | {"result": {"id": f"bloodforge:{name}"}})
@@ -134,10 +189,13 @@ for alloy, title in NAMES.items():
              + [{"type": "neoforge:mod_loaded", "modid": m} for m in ["hephaestus", *MODS[alloy]]])
 umbrella("wrenchbrella", "Wrenchbrella", {"type": "minecraft:crafting_transmute", "category": "equipment", "input": "bloodforge:iron_umbrella", "material": "create:wrench"},
          [{"type": "bloodforge:feature", "feature": "wrenchbrella"}, {"type": "neoforge:mod_loaded", "modid": "create"}])
-umbrella("wrenchbrella_hook", "Wrenchbrella (Hook Out)", None, None, art="wrenchbrella", grip=10, flip=True)
+umbrella("wrenchbrella_hook", "Wrenchbrella (Hook Out)", None, None, art="wrenchbrella", grip=6, flip=True)
 umbrellas = [f"{t}_umbrella" for t in ("wooden", "copper", "iron", "golden", "diamond", "netherite", *NAMES)] + ["wrenchbrella"]
 tags["minecraft/tags/item/spears"] += [{"id": f"bloodforge:{n}", "required": False} for n in umbrellas]
 hook = {"id": "bloodforge:wrenchbrella_hook", "required": False}
+save(DATA / "bloodforge/tags/item/umbrellas.json", {"values": [{"id": f"bloodforge:{n}", "required": False} for n in umbrellas] + [hook]})
+tags["curios/tags/item/belt"] = ["#bloodforge:umbrellas"]
+save(DATA / "bloodforge/curios/entities/umbrellas.json", {"entities": ["player"], "slots": ["belt"]})
 save(DATA / "bloodforge/tags/item/wrenchbrellas.json", {"values": [{"id": "bloodforge:wrenchbrella", "required": False}, hook]})
 for tag in ("c/tags/item/tools/wrench", "minecraft/tags/item/enchantable/durability", "minecraft/tags/item/enchantable/vanishing"):
     tags[tag] = [hook]
@@ -149,6 +207,7 @@ for tag, values in tags.items():
     save(path, {"values": [v for v in old if v not in values] + values})
 lang |= {"bloodforge.configuration.alloy_gear": "Alloy gear", "bloodforge.configuration.umbrellas": "Umbrella spears", "bloodforge.configuration.wrenchbrella": "Wrenchbrella",
          "tooltip.bloodforge.wrenchbrella": "Sneak and use in the air to turn it around",
+         "tooltip.bloodforge.umbrella": "Use to open it and block", "tooltip.bloodforge.umbrella.belt": "On your belt it opens when you fall. Sneak to drop",
          "tooltip.bloodforge.gear.primordial": "Hits release vis into the aura around you"}
 lang_path.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
 print(len(NAMES) * len(TOOLS | ARMOR), "pieces")

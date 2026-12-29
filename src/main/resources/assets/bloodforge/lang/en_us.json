@@ -432,5 +432,7 @@
   "item.bloodforge.wrenchbrella_hook": "Wrenchbrella (Hook Out)",
   "bloodforge.configuration.umbrellas": "Umbrella spears",
   "bloodforge.configuration.wrenchbrella": "Wrenchbrella",
-  "tooltip.bloodforge.wrenchbrella": "Sneak and use in the air to turn it around"
+  "tooltip.bloodforge.wrenchbrella": "Sneak and use in the air to turn it around",
+  "tooltip.bloodforge.umbrella": "Use to open it and block",
+  "tooltip.bloodforge.umbrella.belt": "On your belt it opens when you fall. Sneak to drop"
 }

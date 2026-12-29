@@ -10,6 +10,7 @@
 - With Just Hammers and Hephaestus: both mods' hammers dig by the same rules, and no longer widen FTB Ultimine's shapes.
 - Spears of the five alloys. They keep their alloy's strike when thrown.
 - Umbrella spears of wood, copper, iron, gold, diamond, netherite and the five alloys: a spear and three wool. Each fights like its material's spear and keeps its enchantments.
+- Umbrellas open: hold use to block like a shield, instead of a spear's charge. With Curios they fit the belt and open by themselves after two blocks of falling, for a soft landing. Holding one open does the same. Sneak to drop.
 - The Wrenchbrella: an iron umbrella spear and Create's wrench. Sneak and use it in the air to turn it around, point out to fight or hook out to wrench. Create takes the hook for its own wrench everywhere, except where a funnel only looks for that very item.
 - Swords, pickaxes, axes, shovels and armour of the five alloys, made at a crafting table. Weapons, tools and hammers carry their alloy's strike, and each piece of armour gives the bonus its plate gives a suit.
 - Blood Steel, Sanguine Thaumium and Auric Thaumium are easier to make than netherite, so their Hephaestus parts now mine what diamond mines (was netherite), and their platings have 2 toughness and no knockback resistance (was 3 and 0.1). Voidforged and Primordial keep theirs.

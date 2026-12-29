@@ -65,6 +65,8 @@ final class UmbrellaTests {
 
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("umbrellas", UmbrellaTests::umbrellas);
+        tests.put("umbrella_blocks", UmbrellaTests::blocks);
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) tests.put("umbrella_drifts", UmbrellaTests::drifts);
         if (Feature.WRENCHBRELLA.available()) {
             tests.put("wrenchbrella_turns", UmbrellaTests::turns);
             tests.put("wrenchbrella_wrenches", UmbrellaTests::wrenches);
@@ -100,7 +102,8 @@ final class UmbrellaTests {
         for (Umbrellas.Tier tier : Umbrellas.Tier.values()) {
             ItemStack spear = enchanted(h, "minecraft:" + tier.id() + "_spear"), umbrella = stack("bloodforge:" + tier.id() + "_umbrella");
             check(h, umbrella.is(ItemTags.SPEARS), tier + " isn't a spear");
-            for (var part : List.of(DataComponents.KINETIC_WEAPON, DataComponents.PIERCING_WEAPON, DataComponents.ATTRIBUTE_MODIFIERS, DataComponents.MAX_DAMAGE, DataComponents.ENCHANTABLE, DataComponents.DAMAGE_RESISTANT)) {
+            check(h, !umbrella.has(DataComponents.KINETIC_WEAPON) && umbrella.has(DataComponents.BLOCKS_ATTACKS), tier + " charges, or doesn't block");
+            for (var part : List.of(DataComponents.PIERCING_WEAPON, DataComponents.ATTRIBUTE_MODIFIERS, DataComponents.MAX_DAMAGE, DataComponents.ENCHANTABLE, DataComponents.DAMAGE_RESISTANT)) {
                 check(h, java.util.Objects.equals(umbrella.get(part), spear.get(part)), tier + " differs from its spear: " + part);
             }
             ItemStack made = craft(h, spear, wool, wool, wool);
@@ -114,6 +117,65 @@ final class UmbrellaTests {
         player.snapTo(h.absoluteVec(new Vec3(5.5, 1, 5.5)));
         player.setXRot(-90);
         return player;
+    }
+
+    private static void blocks(GameTestHelper h) {
+        var level = h.getLevel();
+        var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 5));
+        husk.setYRot(0);
+        husk.yHeadRot = 0;
+        husk.setXRot(0);
+        husk.setItemInHand(InteractionHand.MAIN_HAND, stack("bloodforge:iron_umbrella"));
+        var ahead = EntityType.ARROW.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        ahead.setPos(husk.position().add(0, 1, 3));
+        husk.startUsingItem(InteractionHand.MAIN_HAND);
+        h.runAfterDelay(10, () -> {
+            check(h, com.kragnoth.bloodforge.metal.Umbrella.raised(husk), "isn't open");
+            float before = husk.getHealth();
+            husk.hurtServer(level, level.damageSources().arrow(ahead, null), 6);
+            check(h, husk.getHealth() == before, "an arrow from the front did " + (before - husk.getHealth()));
+            ahead.setPos(husk.position().add(0, 1, -3));
+            husk.hurtServer(level, level.damageSources().arrow(ahead, null), 6);
+            check(h, husk.getHealth() < before, "blocks from behind");
+            h.succeed();
+        });
+    }
+
+    private static void fall(FakePlayer player, double blocks, double step) {
+        player.setOnGround(false);
+        for (double fallen = 0; fallen < blocks; fallen += step) {
+            player.setPos(player.position().add(0, -step, 0));
+            player.fallDistance += step;
+            net.neoforged.neoforge.event.EventHooks.firePlayerTickPre(player);
+        }
+    }
+
+    private static void drifts(GameTestHelper h) {
+        FakePlayer player = player(h);
+        top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow().reset();  // done for real players as they join
+        var up = player.position().add(0, 60, 0);
+        player.setPos(up);
+        fall(player, 10, 0.4);
+        check(h, player.fallDistance > 9, "drifts without an umbrella");
+        for (String umbrella : Feature.WRENCHBRELLA.available() ? List.of("iron_umbrella", "wrenchbrella", "wrenchbrella_hook") : List.of("iron_umbrella")) {
+            var belt = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("belt");
+            check(h, belt.isPresent(), "no belt slot");
+            check(h, stack("bloodforge:" + umbrella).is(TagKey.create(Registries.ITEM, Identifier.parse("curios:belt"))), umbrella + " doesn't fit the belt");
+            belt.get().getStacks().setStackInSlot(0, stack("bloodforge:" + umbrella));
+            player.setPos(up);
+            player.setOnGround(true);
+            player.fallDistance = 0;
+            net.neoforged.neoforge.event.EventHooks.firePlayerTickPre(player);
+            fall(player, 1.2, 0.4);
+            check(h, !com.kragnoth.bloodforge.metal.Drift.open(player), umbrella + " opens in a jump");
+            fall(player, 10, 0.4);
+            check(h, com.kragnoth.bloodforge.metal.Drift.open(player) && player.fallDistance == 0, umbrella + " doesn't break the fall: " + player.fallDistance);
+            player.setShiftKeyDown(true);
+            fall(player, 8, 0.4);
+            check(h, !com.kragnoth.bloodforge.metal.Drift.open(player) && player.fallDistance > 7, umbrella + " can't be let go");
+            player.setShiftKeyDown(false);
+        }
+        h.succeed();
     }
 
     private static void turns(GameTestHelper h) {
