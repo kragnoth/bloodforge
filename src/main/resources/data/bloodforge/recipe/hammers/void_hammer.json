@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "hammers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    " ba",
+    " b "
+  ],
+  "key": {
+    "a": "#c:ingots/void_metal",
+    "b": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "bloodforge:void_hammer"
+  }
+}

@@ -10,3 +10,4 @@ Bloodforge's own code and data are MIT. Some art is built from the mods it links
 - **Ichor**: NeoVitae's Essentia Vitae, recoloured by `tools/gen_extras.py`.
 - **Alloy rounds**: Creative Arsenal's cartridges with recoloured tips, by `tools/gen_rounds.py`.
 - **Loams, Blood Arbor, crops**: Blightworks' and Cog & Cultivar's art, recoloured, with Thaumaturge's taint fibres and shimmerleaf, by `tools/gen_links.py`.
+- **Hammers**: Just Hammers by ErrorMikey (GPL-3.0). The game recolours that mod's own textures with our palettes, so none of its code or art is in Bloodforge.

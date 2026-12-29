@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- With Just Hammers: hammers of copper, blister steel, thaumium, void metal and sentient metal, in all five sizes. Void ones mend themselves, and Spiritus strengthens sentient ones.
 - A Forbidden & Arcanus Hephaestus Forge above a belt or depot is a step in Create's assembly lines, without the stone floor.
 - Any assembly step can ask for blocks nearby: `"nearby": {"forbidden_arcanus:darkstone_pedestal": 4}`.
 

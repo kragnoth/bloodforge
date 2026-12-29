@@ -17,6 +17,7 @@ import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
 import com.kragnoth.bloodforge.metal.AlloyRounds;
 import com.kragnoth.bloodforge.metal.Alloys;
+import com.kragnoth.bloodforge.metal.Hammers;
 import com.kragnoth.bloodforge.metal.SuitPlating;
 import com.kragnoth.bloodforge.metal.Traits;
 import com.kragnoth.bloodforge.rite.Confession;
@@ -76,6 +77,9 @@ public class Bloodforge {
         }
         if (Feature.ALLOY_ROUNDS.available()) {
             AlloyRounds.register(modBus);
+        }
+        if (Feature.HAMMERS.available()) {
+            Hammers.register(modBus);
         }
         if (Feature.TAINTED_LOAM.available() || Feature.DEMON_LOAM.available()) {
             Loams.register(modBus);

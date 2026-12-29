@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "hammers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aca",
+    " ba",
+    " b "
+  ],
+  "key": {
+    "a": "#c:storage_blocks/void_metal",
+    "b": "#c:rods/wooden",
+    "c": "justhammers:reinforced_impact_core"
+  },
+  "result": {
+    "id": "bloodforge:void_reinforced_impact_hammer"
+  }
+}

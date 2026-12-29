@@ -37,6 +37,7 @@ public final class BloodforgeTests {
         if (Feature.EMPTY_SUIT.available() && Feature.ICHOR.available() && Feature.BURNER_BLAZE.available() && Feature.PURIFYING_PIPE.available()) ExtraTests.add(TESTS);
         if (Feature.BLOOD_ARBOR.available() && Feature.RITUAL_GEARS.available() && Feature.ALLOY_INLAYS.available() && Feature.VOTIVE_INFUSION.available()
                 && Feature.BLOOD_CROPS.available() && Feature.AURA_CROPS.available()) LinkTests.add(TESTS);
+        if (Feature.HAMMERS.available() && ModList.get().isLoaded("thaumaturge") && ModList.get().isLoaded("neovitae") && ModList.get().isLoaded("creativeengineering")) HammerTests.add(TESTS);
         if (Feature.ALTAR_GAUGE.available()) AltarGaugeTests.add(TESTS);
         if (Feature.LAST_LANTERN.available()) LanternTests.add(TESTS);
         if (Feature.LAST_LANTERN.available() && Feature.RITUAL_GEARS.available() && Feature.BLOOD_ARBOR.available() && Feature.AURA_CROPS.available()) AdvancementTests.add(TESTS);
@@ -53,6 +54,6 @@ public final class BloodforgeTests {
         var env = event.registerEnvironment(Bloodforge.id("default"), new TestEnvironmentDefinition.AllOf(List.of()));
         TESTS.keySet().forEach(name -> event.registerTest(Bloodforge.id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, Bloodforge.id(name)),
-                new TestData<>(env, name.startsWith("golem_") || name.startsWith("line_") || name.startsWith("lantern_") || name.startsWith("rite_") || name.startsWith("altar_") || name.startsWith("link_") ? Bloodforge.id("field") : Identifier.withDefaultNamespace("empty"), 1200, 0, true))));
+                new TestData<>(env, name.startsWith("golem_") || name.startsWith("line_") || name.startsWith("lantern_") || name.startsWith("rite_") || name.startsWith("altar_") || name.startsWith("link_") || name.startsWith("hammer_") ? Bloodforge.id("field") : Identifier.withDefaultNamespace("empty"), 1200, 0, true))));
     }
 }
