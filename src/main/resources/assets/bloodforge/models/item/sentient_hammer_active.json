@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "justhammers:item/iron_hammer_bloodforge_sentient_active"
+    "layer0": "justhammers:item/iron_hammer_bloodforge_sentient_active",
+    "layer1": "bloodforge:item/hammer/sentient_hammer_active"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "justhammers:item/iron_impact_hammer_bloodforge_void"
+    "layer0": "justhammers:item/iron_impact_hammer_bloodforge_void",
+    "layer1": "bloodforge:item/hammer/void_impact_hammer"
   }
 }
