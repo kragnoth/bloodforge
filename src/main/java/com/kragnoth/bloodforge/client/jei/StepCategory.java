@@ -36,7 +36,8 @@ class StepCategory extends AbstractRecipeCategory<RecipeHolder<StepRecipe>> {
         StepRecipe recipe = holder.value();
         builder.addInputSlot(5, 7).setStandardSlotBackground().add(recipe.getIngredients().getFirst());
         builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 31, 7).add(station(kind))
-                .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("bloodforge.jei." + kind.getId().getPath() + ".how").withStyle(ChatFormatting.GRAY)));
+                .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("bloodforge.jei." + kind.getId().getPath() + ".how").withStyle(ChatFormatting.GRAY)))
+                .addRichTooltipCallback((view, tooltip) -> recipe.needs().forEach(need -> tooltip.add(need.copy().withStyle(ChatFormatting.GOLD))));
         int x = 86;
         for (ProcessingOutput output : recipe.getRollableResults()) {
             var slot = builder.addOutputSlot(x, 7).setStandardSlotBackground().add(output.getStack());

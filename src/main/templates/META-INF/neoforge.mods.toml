@@ -116,3 +116,10 @@ type="optional"
 versionRange="[26.1.2-3.1.1,)"
 ordering="AFTER"
 side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="forbidden_arcanus"
+type="optional"
+versionRange="[2.8.0,)"
+ordering="AFTER"
+side="BOTH"

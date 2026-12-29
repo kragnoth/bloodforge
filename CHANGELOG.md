@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- A Forbidden & Arcanus Hephaestus Forge above a belt or depot is a step in Create's assembly lines, without the stone floor.
+- Any assembly step can ask for blocks nearby: `"nearby": {"forbidden_arcanus:darkstone_pedestal": 4}`.
+
 ## 1.0.0-beta.3
 - With Amendments, the Last Lantern is held up in 3D and glows with what it burns.
 

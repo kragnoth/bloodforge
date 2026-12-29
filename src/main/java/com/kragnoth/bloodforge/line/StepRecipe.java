@@ -2,6 +2,7 @@ package com.kragnoth.bloodforge.line;
 
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.IAssemblyRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -9,10 +10,11 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** An item on a belt or depot is worked by a chalk circle, Hellfire Forge or pedestal. Works alone or in a sequenced assembly. */
+/** An item on a belt or depot is worked by a chalk circle, Hellfire Forge, pedestal or Hephaestus Forge. Works alone or in a sequenced assembly. */
 public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> implements IAssemblyRecipe {
     private final StepKind kind;
 
@@ -27,6 +29,14 @@ public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> 
 
     public Map<Identifier, Integer> price() {
         return params.price;
+    }
+
+    public Map<Identifier, Integer> nearby() {
+        return params.nearby;
+    }
+
+    public int tier() {
+        return params.tier;
     }
 
     @Override
@@ -49,10 +59,28 @@ public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> 
 
     @Override
     public Component getDescriptionForAssembly() {
-        return Component.translatable("bloodforge.step." + kind.getId().getPath(), priceText());
+        return Component.translatable("bloodforge.step." + kind.getId().getPath(), needs().isEmpty() ? priceText() : priceText().append("; ").append(joined(needs())));
     }
 
-    public Component priceText() {
+    private static Component joined(List<Component> parts) {
+        MutableComponent text = Component.empty();
+        for (Component part : parts) {
+            if (!text.getSiblings().isEmpty()) text.append(", ");
+            text.append(part);
+        }
+        return text;
+    }
+
+    /** What has to be there but isn't used up: the forge's tier and the blocks around it. */
+    public List<Component> needs() {
+        List<Component> needs = new ArrayList<>();
+        if (tier() > 0) needs.add(Component.translatable("bloodforge.step.tier", tier()));
+        nearby().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> needs.add(
+                Component.translatable("bloodforge.step.nearby", entry.getValue(), BuiltInRegistries.BLOCK.getValue(entry.getKey()).getName())));
+        return needs;
+    }
+
+    public MutableComponent priceText() {
         MutableComponent text = Component.empty();
         price().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> {
             if (!text.getSiblings().isEmpty()) text.append(", ");
@@ -62,6 +90,6 @@ public class StepRecipe extends ProcessingRecipe<SingleRecipeInput, StepParams> 
     }
 
     private Component name(Identifier id) {
-        return Component.translatable(kind == StepKind.PEDESTAL ? id.toLanguageKey("aspect") : "bloodforge.price." + id.getPath());
+        return Component.translatable(kind == StepKind.PEDESTAL ? id.toLanguageKey("aspect") : "bloodforge.price." + (kind == StepKind.HEPHAESTUS_FORGE ? "essence." : "") + id.getPath());
     }
 }

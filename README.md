@@ -42,6 +42,7 @@ The tests need those mods, and what they depend on, in `run/tests/mods`.
 Usable alone or inside `create:sequenced_assembly`, on a belt or depot. JEI shows all three.
 
 - `bloodforge:chalk_circle`: a chalk circle drawn on the belt. `"price": {"neovitae:blood": 1000}`, paid by the network of whoever drew it. The circle stays.
+- `bloodforge:hephaestus_forge`: a Forbidden & Arcanus Hephaestus Forge two blocks above. No floor needed. `"price": {"forbidden_arcanus:aureal": 500}` with `aureal`, `ectoplasm`, `blood` and `experience` from the forge, and `"tier": 3` for the lowest forge that will do.
 - `bloodforge:hellfire_gate`: a Hellfire Forge two blocks above. `"price": {"neovitae:raw": 20}`, or `ruina`, `nihilum`, `invictus`, `vindicta`, from the gem in the forge.
 - `bloodforge:pedestal`: an arcane pedestal beside the belt. `"price": {"thaumaturge:lux": 8}`, any aspects, from jars within 12 blocks.
 
