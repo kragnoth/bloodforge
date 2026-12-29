@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- Endless resources closed:
+  - Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch.
+  - Creative Engineering's steel gear melts back into the one ingot it costs in Lineshaft's Casting Vat, not four.
+  - Thaumaturge's crucible asks more for iron nuggets (4 metallum), gold nuggets (3 metallum, 3 desiderium) and ink (5 aqua, 5 bestia), so dissolving the result no longer pays for the next.
+- Forbidden & Arcanus's soulbound items come back once after a death, not again on leaving the End, and are no longer lost when the Last Lantern or a charm prevents the death.
 - With Just Hammers and Hephaestus: both mods' hammers dig by the same rules, and no longer widen FTB Ultimine's shapes.
 - Swords, pickaxes, axes, shovels and armour of the five alloys, made at a crafting table. Weapons, tools and hammers carry their alloy's strike, and each piece of armour gives the bonus its plate gives a suit.
 - Blood Steel, Sanguine Thaumium and Auric Thaumium are easier to make than netherite, so their Hephaestus parts now mine what diamond mines (was netherite), and their platings have 2 toughness and no knockback resistance (was 3 and 0.1). Voidforged and Primordial keep theirs.

@@ -8,6 +8,7 @@ import com.kragnoth.bloodforge.casting.Slates;
 import com.kragnoth.bloodforge.casting.SpoutCasting;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
+import com.kragnoth.bloodforge.fix.Soulbound;
 import com.kragnoth.bloodforge.fuel.BurnerBlaze;
 import com.kragnoth.bloodforge.fuel.Ichor;
 import com.kragnoth.bloodforge.fuel.PurifyingPipe;
@@ -98,6 +99,9 @@ public class Bloodforge {
         }
         if (Feature.LAST_LANTERN.available()) {
             LastLantern.register(modBus);
+        }
+        if (Feature.SOULBOUND.available()) {
+            Soulbound.register();
         }
         if (ModList.get().isLoaded("hephaestus_tools")) {
             Traits.register(modBus);

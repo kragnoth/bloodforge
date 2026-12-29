@@ -408,5 +408,7 @@
   "item.bloodforge.primordial_reinforced_hammer": "Primordial Reinforced Hammer",
   "item.bloodforge.primordial_reinforced_impact_hammer": "Primordial Reinforced Impact Hammer",
   "item.bloodforge.primordial_destructor_hammer": "Primordial Destructor Hammer",
+  "bloodforge.configuration.vein_bonus": "No Motherlode bonus with Silk Touch",
+  "bloodforge.configuration.soulbound": "Soulbound items come back once",
   "bloodforge.configuration.hammer_digging": "One way of digging"
 }

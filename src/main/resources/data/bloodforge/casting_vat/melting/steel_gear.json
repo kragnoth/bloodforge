@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "lineshaft"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "creativeengineering"
+    }
+  ],
+  "items": [
+    "creativeengineering:steel_gear"
+  ],
+  "amount": 180,
+  "metal": "steel"
+}

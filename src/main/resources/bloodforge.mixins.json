@@ -4,6 +4,8 @@
   "plugin": "com.kragnoth.bloodforge.mixin.BloodforgeMixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "arcanus.EntityEventsMixin",
+    "arcanus.PlayerEventsMixin",
     "arsenal.GunItemMixin",
     "blightworks.GrinderHeadBlockEntityMixin",
     "blightworks.LoamConversionMixin",
@@ -18,6 +20,7 @@
     "hephaestus.ArsenalTableMenuMixin",
     "hephaestus.EntityMeltingModuleMixin",
     "hephaestus.HammerAoeBreakHandlerMixin",
+    "hephaestus.MasteryEventsMixin",
     "hephaestus.ToolAssemblyMixin",
     "justhammers.HammerItemMixin",
     "neovitae.AraVitaeTileMixin",

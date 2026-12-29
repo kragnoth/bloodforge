@@ -122,6 +122,11 @@ Just Hammers' hammers and Hephaestus's sledge hammers and excavators dig by the 
 
 The block tag `justhammers:hammer_no_smashy` holds for all of them. The switch is `hammer_digging`.
 
+## Loops closed
+- Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch (switch `vein_bonus`).
+- Forbidden & Arcanus's soulbound items come back once, and stay with you if the death is prevented (switch `soulbound`).
+- Steel gears melt into one ingot in Lineshaft's Casting Vat, and three crucible recipes of Thaumaturge cost more. Both are plain data files, so a datapack can change them back.
+
 ## Alloy rounds
 Pistol, magnum, rifle and heavy rounds for Creative Arsenal, pressed in a basin from plain rounds and an alloy nugget. A loaded gun takes no other tip until it's empty. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.
 
