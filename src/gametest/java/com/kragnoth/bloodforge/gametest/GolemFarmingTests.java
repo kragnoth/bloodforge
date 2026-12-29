@@ -91,7 +91,7 @@ final class GolemFarmingTests {
         crop.plant(wheat, ripe);
         BlockPos ground = new BlockPos(8, 0, 7);
         h.setBlock(ground, Blocks.FARMLAND);
-        FieldPlanting.plant(h.getLevel(), h.absolutePos(ground), wheat, ripe, true, null);
+        FieldPlanting.plant(h.getLevel(), h.absolutePos(ground), wheat, ripe, true, false, null);
         var field = h.getBlockEntity(ground.above(), FieldCropBlockEntity.class);
         check(h, crop.isMature() && field.isMature(), "crops should start ripe");
         work(h, Identifier.fromNamespaceAndPath("thaumaturge", "harvest"));

@@ -179,7 +179,7 @@ final class ClientShots {
                     int age = stage * ripe / 3;
                     BlockPos soil = new BlockPos(80 + stage + i * 5, GROUND, 6);
                     level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState());
-                    FieldPlanting.plant(level, soil, genome, age, true, null);
+                    FieldPlanting.plant(level, soil, genome, age, true, false, null);
                     BlockPos back = soil.south(3);
                     level.setBlockAndUpdate(back, Blocks.FARMLAND.defaultBlockState());
                     level.setBlockAndUpdate(back.above(), CropModule.TIMBER_TRELLIS.get().defaultBlockState());
