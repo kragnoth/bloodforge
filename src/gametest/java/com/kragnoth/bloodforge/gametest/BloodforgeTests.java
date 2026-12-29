@@ -3,11 +3,13 @@ package com.kragnoth.bloodforge.gametest;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.metal.Alloy;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -24,6 +26,9 @@ import java.util.function.Consumer;
 @EventBusSubscriber(modid = Bloodforge.MOD_ID)
 public final class BloodforgeTests {
     private static final Map<String, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
+
+    /** Ticks each test waits before it starts. */
+    private static final int SETUP = 40;
 
     static {
         TESTS.put("loads", GameTestHelper::succeed);
@@ -51,7 +56,13 @@ public final class BloodforgeTests {
 
     @SubscribeEvent
     static void functions(RegisterEvent event) {
-        TESTS.forEach((name, test) -> event.register(Registries.TEST_FUNCTION, Bloodforge.id(name), () -> test));
+        TESTS.forEach((name, test) -> event.register(Registries.TEST_FUNCTION, Bloodforge.id(name), () -> h -> {
+            // there are no players: mobs only move in chunks the test itself loads, so its structure has to cover where they stand.
+            // It gets walls and a ceiling of barriers, so leave more than a player's reach
+            for (BlockPos corner : List.of(BlockPos.ZERO, new BlockPos(9, 0, 9)))
+                h.assertTrue(h.getLevel().isPositionEntityTicking(h.absolutePos(corner)), Component.literal("nothing moves here: the structure is too small, or SETUP too short"));
+            test.accept(h);
+        }));
     }
 
     @SubscribeEvent
@@ -59,6 +70,6 @@ public final class BloodforgeTests {
         var env = event.registerEnvironment(Bloodforge.id("default"), new TestEnvironmentDefinition.AllOf(List.of()));
         TESTS.keySet().forEach(name -> event.registerTest(Bloodforge.id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, Bloodforge.id(name)),
-                new TestData<>(env, name.startsWith("golem_") || name.startsWith("line_") || name.startsWith("lantern_") || name.startsWith("rite_") || name.startsWith("altar_") || name.startsWith("link_") || name.startsWith("hammer_") ? Bloodforge.id("field") : Identifier.withDefaultNamespace("empty"), 1200, 0, true))));
+                new TestData<>(env, name.startsWith("golem_") || name.startsWith("line_") || name.startsWith("lantern_") || name.startsWith("rite_") || name.startsWith("altar_") || name.startsWith("link_") || name.startsWith("hammer_") || name.startsWith("fight_") ? Bloodforge.id("field") : Bloodforge.id("room"), 1200, SETUP, true))));
     }
 }

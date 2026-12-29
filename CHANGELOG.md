@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta.4
 - Endless resources closed:
   - Mobs in a Hephaestus smeltery melt into as much as the health they lose. Each hit paid in full before, so an armoured villager gave 20 times as much and one with Resistance V never ran out.
   - Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch.

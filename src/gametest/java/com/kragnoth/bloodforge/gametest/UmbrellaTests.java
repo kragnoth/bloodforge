@@ -1,5 +1,18 @@
 package com.kragnoth.bloodforge.gametest;
 
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import com.kragnoth.bloodforge.Bloodforge;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.metal.Umbrellas;
@@ -28,6 +41,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
+import java.util.WeakHashMap;
+import java.util.Set;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -65,7 +81,13 @@ final class UmbrellaTests {
 
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("umbrellas", UmbrellaTests::umbrellas);
-        tests.put("umbrella_blocks", UmbrellaTests::blocks);
+        NeoForge.EVENT_BUS.addListener((LivingShieldBlockEvent event) -> { if (event.getBlocked()) BLOCKED.merge(event.getEntity(), 1, Integer::sum); });
+        NeoForge.EVENT_BUS.addListener(UmbrellaTests::hurt);
+        tests.put("fight_zombie", h -> fight(h, EntityType.ZOMBIE, Items.AIR));
+        tests.put("fight_spider", h -> fight(h, EntityType.SPIDER, Items.AIR));
+        tests.put("fight_skeleton", h -> fight(h, EntityType.SKELETON, Items.BOW));
+        tests.put("fight_vindicator", h -> fight(h, EntityType.VINDICATOR, Items.IRON_AXE));
+        tests.put("fight_blast", UmbrellaTests::blast);
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) tests.put("umbrella_drifts", UmbrellaTests::drifts);
         if (Feature.WRENCHBRELLA.available()) {
             tests.put("wrenchbrella_turns", UmbrellaTests::turns);
@@ -119,24 +141,90 @@ final class UmbrellaTests {
         return player;
     }
 
-    private static void blocks(GameTestHelper h) {
+    /** Hits stopped by each holder's umbrella. */
+    private static final Map<Entity, Integer> BLOCKED = new WeakHashMap<>();
+
+    /** Holders hurt by something the game itself places in front of them. */
+    private static final Set<Entity> PIERCED = Collections.newSetFromMap(new WeakHashMap<>());
+
+    private static void hurt(LivingDamageEvent.Pre event) {
+        Vec3 from = event.getSource().getSourcePosition();
+        if (from == null || event.getNewDamage() <= 0 || !(event.getEntity() instanceof Player player)) return;
+        Vec3 to = from.subtract(player.position()).multiply(1, 0, 1);
+        if (to.dot(player.calculateViewVector(0, player.getYHeadRot())) > 0) PIERCED.add(player);
+    }
+
+    /** A mob fights a player by its own AI: nothing gets through from the front, and it hurts from behind. */
+    private static void fight(GameTestHelper h, EntityType<? extends Mob> type, Item weapon) {
         var level = h.getLevel();
-        var husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 1, 5));
-        husk.setYRot(0);
-        husk.yHeadRot = 0;
-        husk.setXRot(0);
-        husk.setItemInHand(InteractionHand.MAIN_HAND, stack("bloodforge:iron_umbrella"));
-        var ahead = EntityType.ARROW.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-        ahead.setPos(husk.position().add(0, 1, 3));
-        husk.startUsingItem(InteractionHand.MAIN_HAND);
+        level.getServer().setDifficulty(Difficulty.NORMAL, true);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(new Vec3(4.5, 1, 2.5)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack("bloodforge:iron_umbrella"));
+        level.addFreshEntity(player);
+        Mob mob = h.spawn(type, new BlockPos(4, 1, 7));
+        mob.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));  // the sun is out
+        mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(weapon));
+        if (mob instanceof AbstractSkeleton skeleton) skeleton.reassessWeaponGoal();
+        boolean axe = weapon == Items.IRON_AXE;
+        boolean[] away = {false};
+        h.onEachTick(() -> {
+            if (!player.isAlive() || h.testInfo.isDone()) return;
+            mob.setTarget(player);
+            if (h.getTick() % 100 == 99) {  // pushed into a corner, a spider climbs the wall and stays there
+                player.setPos(h.absoluteVec(new Vec3(4.5, 1, 2.5)));
+                mob.setPos(h.absoluteVec(new Vec3(4.5, 1, 7.5)));
+            }
+            Vec3 to = mob.position().subtract(player.position());
+            float turn = (float) Math.toDegrees(Math.atan2(-to.x, to.z)) + (away[0] ? 180 : 0);
+            player.setYRot(turn);
+            player.yHeadRot = player.yBodyRot = turn;
+            int blocked = BLOCKED.getOrDefault(player, 0);
+            if (axe && blocked > 0) {
+                check(h, player.getCooldowns().isOnCooldown(player.getMainHandItem()) && !player.isUsingItem(), "an axe doesn't knock it down");
+                check(h, player.getHealth() == 20, "the axe got through: " + player.getHealth());
+                end(h, player, mob);
+                return;
+            }
+            if (!player.isUsingItem()) player.startUsingItem(InteractionHand.MAIN_HAND);
+            if (!away[0]) {
+                check(h, !PIERCED.contains(player), "got through from the front after " + blocked + " blocked, held for " + player.getTicksUsingItem() + ": " + player.getHealth());
+                // an arrow over the top of the head lands behind it, and passes a vanilla shield as well
+                player.setHealth(20);
+                if (blocked >= 3) away[0] = true;
+            } else if (player.getHealth() < 20) end(h, player, mob);
+        });
+    }
+
+    private static void end(GameTestHelper h, Player player, Mob mob) {
+        player.discard();
+        mob.discard();
+        h.succeed();
+    }
+
+    private static void blast(GameTestHelper h) {
+        var level = h.getLevel();
+        level.getServer().setDifficulty(Difficulty.NORMAL, true);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(h.absoluteVec(new Vec3(4.5, 1, 4.5)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack("bloodforge:iron_umbrella"));
+        level.addFreshEntity(player);
+        player.setYRot(0);
+        player.yHeadRot = player.yBodyRot = 0;
+        player.startUsingItem(InteractionHand.MAIN_HAND);
         h.runAfterDelay(10, () -> {
-            check(h, com.kragnoth.bloodforge.metal.Umbrella.raised(husk), "isn't open");
-            float before = husk.getHealth();
-            husk.hurtServer(level, level.damageSources().arrow(ahead, null), 6);
-            check(h, husk.getHealth() == before, "an arrow from the front did " + (before - husk.getHealth()));
-            ahead.setPos(husk.position().add(0, 1, -3));
-            husk.hurtServer(level, level.damageSources().arrow(ahead, null), 6);
-            check(h, husk.getHealth() < before, "blocks from behind");
+            Vec3 at = player.position();
+            // shields only stop blasts that come from something
+            Mob creeper = h.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(4, 1, 6));
+            creeper.setPos(at.x, at.y, at.z + 2);
+            level.explode(creeper, at.x, at.y, at.z + 2, 3, Level.ExplosionInteraction.NONE);
+            check(h, player.getHealth() == 20 && BLOCKED.getOrDefault(player, 0) == 1, "a blast in front did " + (20 - player.getHealth()));
+            check(h, player.getMainHandItem().getDamageValue() > 0, "blocking is free");
+            creeper.setPos(at.x, at.y, at.z - 2);
+            level.explode(creeper, at.x, at.y, at.z - 2, 3, Level.ExplosionInteraction.NONE);
+            check(h, player.getHealth() < 20, "a blast behind did nothing");
+            player.discard();
+            creeper.discard();
             h.succeed();
         });
     }
