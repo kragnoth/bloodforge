@@ -53,7 +53,9 @@ public enum Feature implements StringRepresentable {
     VEIN_BONUS("Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch, which could mine the same ore over and over.", "hephaestus_tools"),
     SOULBOUND("Forbidden & Arcanus's soulbound items come back once after a death, and stay with you if something prevents the death.", "forbidden_arcanus"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge"),
-    HELD_LANTERN("Amendments holds the Last Lantern up in 3D, like its other lanterns. Takes a restart.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge", "amendments");
+    HELD_LANTERN("Amendments holds the Last Lantern up in 3D, like its other lanterns. Takes a restart.", "hephaestus", "create", "creativeengineering", "creative_arsenal", "neovitae", "thaumaturge", "amendments"),
+    SAW_ENCHANTMENT(false, "The Sawing enchantment turns up in loot. An axe with it takes a whole tree down like Create's saw, mangrove roots too. Sneak to cut one block. Loot follows after a restart or /reload."),
+    SAW_AXES(false, "Every axe takes a whole tree down like Create's saw, mangrove roots too, without any enchantment. Sneak to cut one block.");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
     public static final ModConfigSpec SPEC;
@@ -65,17 +67,23 @@ public enum Feature implements StringRepresentable {
         for (Feature feature : values()) {
             feature.enabled = (feature.mods.isEmpty() ? builder.comment(feature.about) : builder.comment(feature.about, "Needs: " + String.join(", ", feature.mods)))
                     .translation("bloodforge.configuration." + feature.getSerializedName())
-                    .define(feature.getSerializedName(), true);
+                    .define(feature.getSerializedName(), feature.byDefault);
         }
         builder.pop();
         SPEC = builder.build();
     }
 
+    private final boolean byDefault;
     private final String about;
     private final List<String> mods;
     private ModConfigSpec.BooleanValue enabled;
 
     Feature(String about, String... mods) {
+        this(true, about, mods);
+    }
+
+    Feature(boolean byDefault, String about, String... mods) {
+        this.byDefault = byDefault;
         this.about = about;
         this.mods = List.of(mods);
     }

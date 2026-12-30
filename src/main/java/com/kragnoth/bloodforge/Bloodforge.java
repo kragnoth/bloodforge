@@ -26,6 +26,7 @@ import com.kragnoth.bloodforge.metal.SuitPlating;
 import com.kragnoth.bloodforge.metal.Traits;
 import com.kragnoth.bloodforge.rite.Confession;
 import com.kragnoth.bloodforge.rite.EmptySuit;
+import com.kragnoth.bloodforge.tree.Saw;
 import com.kragnoth.bloodforge.wing.EldritchWing;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -45,6 +46,8 @@ public class Bloodforge {
         modBus.addListener((RegisterEvent event) ->
                 event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, id("feature"), () -> FeatureCondition.CODEC));
         Deeds.register(modBus);
+        Resting.register(modBus);
+        Tab.register(modBus);
         if (ModList.get().isLoaded("thaumaturge")) {
             Seals.register(modBus);
         }
@@ -53,6 +56,7 @@ public class Bloodforge {
             AlloyGear.register(modBus);
         }
         Umbrellas.register(modBus);
+        Saw.register(modBus);
         if (Feature.SPOUT_CASTING.available()) {
             SpoutCasting.register(modBus);
             Quenching.register(modBus);

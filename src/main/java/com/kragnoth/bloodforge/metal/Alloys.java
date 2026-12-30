@@ -1,12 +1,9 @@
 package com.kragnoth.bloodforge.metal;
 
 import com.kragnoth.bloodforge.Bloodforge;
-import com.kragnoth.bloodforge.casting.Slates;
-import com.kragnoth.bloodforge.config.Feature;
 import com.titammods.titamlib.fluid.FluidSet;
 import com.titammods.titamlib.fluid.HotFluidType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -23,7 +20,6 @@ import java.util.Map;
 public final class Alloys {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Bloodforge.MOD_ID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Bloodforge.MOD_ID);
-    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Bloodforge.MOD_ID);
     private static final FluidSet.Registers FLUIDS = new FluidSet.Registers(
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Bloodforge.MOD_ID),
             DeferredRegister.create(Registries.FLUID, Bloodforge.MOD_ID), BLOCKS, ITEMS);
@@ -38,24 +34,20 @@ public final class Alloys {
         for (Alloy alloy : Alloy.values()) {
             if (alloy.available()) ALL.put(alloy, forms(alloy));
         }
-        TABS.register("bloodforge", () -> CreativeModeTab.builder().title(Component.translatable("bloodforge.configuration.title"))
-                .icon(() -> ALL.values().iterator().next().ingot().toStack())
-                .displayItems((parameters, output) -> {
-                    if (Feature.SLATE_LINE.on()) output.accept(Slates.SEARED.get());
-                    if (!Feature.ALLOYS.on()) return;
-                    for (Forms forms : ALL.values()) {
-                        output.accept(forms.ingot());
-                        output.accept(forms.nugget());
-                        output.accept(forms.plate());
-                        output.accept(forms.block());
-                        output.accept(forms.molten().bucket);
-                    }
-                }).build());
         FLUIDS.types().register(modBus);
         FLUIDS.fluids().register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
-        if (!ALL.isEmpty()) TABS.register(modBus);
+    }
+
+    public static void show(CreativeModeTab.Output output) {
+        for (Forms forms : ALL.values()) {
+            output.accept(forms.ingot());
+            output.accept(forms.nugget());
+            output.accept(forms.plate());
+            output.accept(forms.block());
+            output.accept(forms.molten().bucket);
+        }
     }
 
     private static Forms forms(Alloy alloy) {

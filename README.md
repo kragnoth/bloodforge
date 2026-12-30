@@ -2,7 +2,7 @@
 
 A NeoForge 26.1.2 mod that links Hephaestus, NeoVitae, Thaumaturge, Create Reforged, Creative Engineering, Creative Arsenal, Cog & Cultivar, Blightworks, Tarbound, Lineshaft, Hallmarked and Creepy Crawlies. MIT; see `CREDITS.md` for the art.
 
-Every feature needs only the mods it links, and has its own switch in `config/bloodforge-common.toml` or the in-game config screen. A feature that is off has no recipes or research.
+Every feature needs only the mods it links, and has its own switch in `config/bloodforge-common.toml` or the in-game config screen. A feature that is off has no recipes or research. Items that can't be had without a missing mod keep their ids, so worlds keep them, but they show up in no creative tab, recipe or tag.
 
 ## What works now
 **Blood from the smeltery.** Mobs melted in a Hephaestus smeltery give Essentia Vitae at NeoVitae's own sacrifice rates: a zombie gives 100 mB a second. Blazes and magma cubes keep their own fluids, and the dragon, wither and warden give no blood. Eighteen Thaumaturge mobs have rates too, in the smeltery and for NeoVitae's rituals. JEI shows it all under Hephaestus's mob melting.
@@ -114,6 +114,15 @@ The alloys also make spears, as fast as a diamond spear, or a netherite one for 
 
 ## Hammers
 With Just Hammers, its five sizes also come in copper, blister steel (Creative Engineering), thaumium and void metal (Thaumaturge), sentient metal (NeoVitae) and the five alloys. Each has the numbers of its own mod's tools. Void hammers mend themselves and carry warp. Sentient hammers are made from iron ones in a Hellfire Forge, each size with a bigger Spiritus gem, and Spiritus strengthens them like the sentient pickaxe.
+
+## Sawing
+Off by default, with two switches:
+- `saw_enchantment` puts the Sawing enchantment in loot. An axe with it takes a whole tree down like Create's saw. It isn't in the enchanting table.
+- `saw_axes` gives that to every axe.
+
+The tree pops apart from the cut upwards, and leaves that no other tree holds follow. Mangrove roots go with the last of their trunk. Where trees have grown into each other, only the one you cut falls. Sneak to cut a single block. Logs without grown leaves around them are left alone, so buildings stay. Each log wears the axe by one, but a tree never breaks it. The first block is taken by the saw as well, so other tree mods don't fell the same tree.
+
+The block tags `bloodforge:tree_roots` and `bloodforge:tree_ground` say what counts as roots, and what trunks stand on.
 
 ## One way of digging
 Just Hammers' hammers and Hephaestus's sledge hammers and excavators dig by the same rules, each in its own size:

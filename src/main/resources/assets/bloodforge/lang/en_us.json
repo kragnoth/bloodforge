@@ -432,6 +432,10 @@
   "item.bloodforge.wrenchbrella_hook": "Wrenchbrella (Hook Out)",
   "bloodforge.configuration.umbrellas": "Umbrella spears",
   "bloodforge.configuration.wrenchbrella": "Wrenchbrella",
+  "bloodforge.configuration.saw_enchantment": "Sawing enchantment in loot",
+  "bloodforge.configuration.saw_axes": "Every axe saws whole trees",
+  "enchantment.bloodforge.sawing": "Sawing",
+  "enchantment.bloodforge.sawing.desc": "Takes a whole tree down at once, roots too. Sneak to cut one block.",
   "tooltip.bloodforge.wrenchbrella": "Sneak and use in the air to turn it around",
   "tooltip.bloodforge.umbrella": "Use to open it and block",
   "tooltip.bloodforge.umbrella.belt": "On your belt it opens when you fall. Sneak to drop"

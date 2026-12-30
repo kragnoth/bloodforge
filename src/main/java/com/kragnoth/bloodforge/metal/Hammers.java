@@ -46,15 +46,18 @@ public final class Hammers {
         BLOOD_STEEL(Alloy.BLOOD_STEEL), SANGUINE_THAUMIUM(Alloy.SANGUINE_THAUMIUM), AURIC_THAUMIUM(Alloy.AURIC_THAUMIUM),
         VOIDFORGED(Alloy.VOIDFORGED), PRIMORDIAL(Alloy.PRIMORDIAL);
 
+        private final boolean alloyed;
         private final BooleanSupplier present;
         private final Supplier<ToolMaterial> material;
 
         Metal(String mod, Supplier<ToolMaterial> material) {
+            this.alloyed = false;
             this.present = () -> ModList.get().isLoaded(mod);
             this.material = material;
         }
 
         Metal(Alloy alloy) {
+            this.alloyed = true;
             this.present = alloy::available;
             this.material = () -> AlloyGear.material(alloy);
         }
@@ -64,7 +67,7 @@ public final class Hammers {
         }
     }
 
-    private static final List<DeferredItem<HammerItem>> ALL = new ArrayList<>();
+    private static final List<DeferredItem<HammerItem>> PLAIN = new ArrayList<>(), ALLOYED = new ArrayList<>();
 
     private Hammers() {}
 
@@ -76,12 +79,14 @@ public final class Hammers {
         DeferredRegister.Items items = DeferredRegister.createItems(Bloodforge.MOD_ID);
         for (Size size : Size.values()) {
             for (Metal metal : Metal.values()) {
-                if (metal.available()) ALL.add(items.registerItem(name(metal, size), props -> hammer(metal, size, props)));
+                if (metal.available()) (metal.alloyed ? ALLOYED : PLAIN).add(items.registerItem(name(metal, size), props -> hammer(metal, size, props)));
             }
         }
         items.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey().identifier().getNamespace().equals("justhammers") && Feature.HAMMERS.on()) ALL.forEach(event::accept);
+            if (!event.getTabKey().identifier().getNamespace().equals("justhammers") || !Feature.HAMMERS.on()) return;
+            PLAIN.forEach(event::accept);
+            if (Feature.ALLOYS.on()) ALLOYED.forEach(event::accept);
         });
     }
 
@@ -89,10 +94,23 @@ public final class Hammers {
         ToolMaterial material = metal.material.get();
         int level = size.ordinal() + 1;
         return switch (metal) {
-            case VOID -> new VoidHammer(props, material, size.width, size.depth, level);
-            case SENTIENT -> new SentientHammer(props, material, size.width, size.depth, level);
+            case VOID -> WithThaumaturge.hammer(props, material, size.width, size.depth, level);
+            case SENTIENT -> WithNeoVitae.hammer(props, material, size.width, size.depth, level);
             case PRIMORDIAL -> new HammerItem(props.fireResistant(), material, size.width, size.depth, level);
             default -> new HammerItem(props, material, size.width, size.depth, level);
         };
+    }
+
+    // Java looks up a class returned as a HammerItem as soon as it loads the class around it, and these two need their own mod for that.
+    private static final class WithThaumaturge {
+        static HammerItem hammer(Item.Properties props, ToolMaterial material, int width, int depth, int level) {
+            return new VoidHammer(props, material, width, depth, level);
+        }
+    }
+
+    private static final class WithNeoVitae {
+        static HammerItem hammer(Item.Properties props, ToolMaterial material, int width, int depth, int level) {
+            return new SentientHammer(props, material, width, depth, level);
+        }
     }
 }

@@ -139,7 +139,7 @@ for name, (shape, choose) in LOOK.items():
     lang |= {f"block.bloodforge.{block}": f"Block of {title}", f"block.bloodforge.{fluid}_block": f"Molten {title}",
              f"fluid_type.bloodforge.{fluid}": f"Molten {title}", f"item.bloodforge.{fluid}_bucket": f"Molten {title} Bucket",
              f"material.hephaestus_tools.{name}": title}
-    save(DATA / f"bloodforge/loot_table/blocks/{block}.json", {"neoforge:conditions": alone, "type": "minecraft:block", "pools": [{
+    save(DATA / f"bloodforge/loot_table/blocks/{block}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"bloodforge:{block}"}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     for small, big in (("nugget", "ingot"), ("ingot", "block")):

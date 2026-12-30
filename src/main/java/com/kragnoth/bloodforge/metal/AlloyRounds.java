@@ -48,7 +48,7 @@ public final class AlloyRounds {
                 .flatMap(alloy -> CALIBERS.stream().map(caliber -> items.registerItem(alloy.id() + "_" + caliber, props -> new Round(alloy, props)))).toList();
         items.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey().identifier().equals(Bloodforge.id("bloodforge")) && Feature.ALLOY_ROUNDS.on()) rounds.forEach(round -> event.accept(round.get()));
+            if (event.getTabKey().identifier().equals(Bloodforge.id("bloodforge")) && Feature.ALLOY_ROUNDS.on() && Feature.ALLOYS.on()) rounds.forEach(round -> event.accept(round.get()));
         });
     }
 

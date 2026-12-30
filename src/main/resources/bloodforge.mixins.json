@@ -24,6 +24,7 @@
     "hephaestus.MasteryEventsMixin",
     "hephaestus.ToolAssemblyMixin",
     "justhammers.HammerItemMixin",
+    "minecraft.TagLoaderMixin",
     "neovitae.AraVitaeTileMixin",
     "neovitae.MasterRitualStoneMixin",
     "thaumaturge.GogglesAccessMixin",

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- Fixed: the game didn't start with Just Hammers but without NeoVitae or Thaumaturge.
+- Items whose mods are missing keep their ids, as plain stand-ins that no creative tab, recipe or tag shows. Blocks of the alloys and the loams drop themselves or dirt even then. Before, taking a mod out deleted them from the world.
+- Bloodforge's creative tab is there without the alloys too. Umbrella spears had no tab before.
+- With the alloys switched off, their rounds and hammers leave the creative tabs as well.
+- Sawing: axes that take whole trees down, mangrove roots too. As an enchantment in loot (`saw_enchantment`) or for every axe (`saw_axes`). Both are off by default.
+
 ## 1.0.0-beta.4
 - Endless resources closed:
   - Mobs in a Hephaestus smeltery melt into as much as the health they lose. Each hit paid in full before, so an armoured villager gave 20 times as much and one with Resistance V never ran out.

@@ -53,8 +53,7 @@ for name, image, title, mod in (("tainted_loam", tainted, "Tainted Loam", "thaum
     save(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"bloodforge:block/{name}"}})
     lang[f"block.bloodforge.{name}"] = title
     silk = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
-    save(DATA / f"bloodforge/loot_table/blocks/{name}.json", {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": m} for m in ("blightworks", mod)],
-         "type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [
+    save(DATA / f"bloodforge/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [
              {"type": "minecraft:item", "name": f"bloodforge:{name}", "conditions": [silk]},
              {"type": "minecraft:item", "name": "minecraft:dirt", "conditions": [{"condition": "minecraft:survives_explosion"}]}]}]}]})
 LOAMS = {"values": [{"id": f"bloodforge:{n}", "required": False} for n in ("tainted_loam", "demon_loam")]}
