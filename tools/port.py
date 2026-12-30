@@ -124,6 +124,14 @@ def main():
     resources = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources"
     assets, data = resources / "assets/bloodforge", resources / "data"
     models = assets / "models/item"
+    atlas = resources / "assets/minecraft/atlases/items.json"
+    if atlas.exists():  # one atlas for everything, and a fixed "_" before a colour's name
+        value = json.loads(atlas.read_text())
+        for source in value["sources"]:
+            separator = source.pop("separator", "_")
+            source["permutations"] = {separator[1:] + key: palette for key, palette in source["permutations"].items()}
+        save(atlas.with_name("blocks.json"), value)
+        atlas.unlink()
     for path in sorted((assets / "items").glob("*.json")):
         model = json.loads(path.read_text())["model"]
         value = held_item(path.stem, model, models) if model.get("property") == "minecraft:display_context" else item_model(path.stem, model)

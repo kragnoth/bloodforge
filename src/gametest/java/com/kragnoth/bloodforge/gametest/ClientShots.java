@@ -1,6 +1,7 @@
 package com.kragnoth.bloodforge.gametest;
 
 import com.kragnoth.bloodforge.Bloodforge;
+import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.lantern.Flame;
 import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.cultivar.api.genetics.Genome;
@@ -74,8 +75,9 @@ final class ClientShots {
 
     @SubscribeEvent
     static void tick(ClientTickEvent.Post event) {
-        if (!ON || wait-- > 0) return;
         Minecraft mc = Minecraft.getInstance();
+        if (ON) mc.getToasts().clear();
+        if (!ON || wait-- > 0) return;
         if (!started) {
             if (mc.getOverlay() != null || mc.screen == null) return;
             started = true;
@@ -114,6 +116,7 @@ final class ClientShots {
         if (wanted("world")) world(mc);
         if (wanted("hand")) hand(mc);
         if (wanted("gear")) gear(mc);
+        if (wanted("umbrella") && Feature.UMBRELLAS.available()) umbrellas(mc);
         if (wanted("dig")) digging(mc);
         if (wanted("screens")) screens(mc);
         if (wanted("advancements")) advancements(mc);
@@ -214,7 +217,7 @@ final class ClientShots {
         step(40, () -> {
             for (int i = 0; i < alloys.length; i++) {
                 String a = "bloodforge:" + alloys[i] + "_";
-                String suit = "equipment:{head:{id:\"" + a + "helmet\"},chest:{id:\"" + a + "chestplate\"},legs:{id:\"" + a + "leggings\"},feet:{id:\"" + a + "boots\"},mainhand:{id:\"" + a + (i % 2 == 0 ? "sword" : "destructor_hammer") + "\"}}";
+                String suit = "ArmorItems:[{id:\"" + a + "boots\"},{id:\"" + a + "leggings\"},{id:\"" + a + "chestplate\"},{id:\"" + a + "helmet\"}],HandItems:[{id:\"" + a + (i % 2 == 0 ? "sword" : "destructor_hammer") + "\"},{}]";
                 commands(mc, "summon minecraft:armor_stand " + (163.5 - i * 1.5) + " " + (GROUND + 1) + " 4.5 {ShowArms:1b,Rotation:[180f,0f]," + suit + "}",
                         "summon minecraft:husk " + (163.5 - i * 1.5) + " " + (GROUND + 1) + " 2.8 {IsBaby:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]," + suit + "}");
             }
@@ -294,6 +297,43 @@ final class ClientShots {
         step(2, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         step(5, () -> {
             commands(mc, "clear @p");
+        });
+    }
+
+    /** Closed and open in both views, at the hip, and on the way down. */
+    private static void umbrellas(Minecraft mc) {
+        var first = net.minecraft.client.CameraType.FIRST_PERSON;
+        step(5, () -> mc.setScreen(null));
+        step(20, () -> {
+            commands(mc, "difficulty peaceful", "gamemode creative @p", "clear @p", "time set noon", "effect give @p minecraft:night_vision infinite 0 true");
+            look(mc, 220.5, GROUND + 1, 0.5, 0, 0);
+        });
+        for (String held : new String[] {"minecraft:iron_spear", "bloodforge:primordial_spear", "bloodforge:iron_umbrella", "bloodforge:wrenchbrella", "bloodforge:wrenchbrella_hook"}) {
+            String name = "umbrella_" + held.substring(held.indexOf(':') + 1);
+            step(30, () -> commands(mc, "item replace entity @p weapon.mainhand with " + held));
+            for (boolean use : new boolean[] {false, true}) {
+                for (var view : net.minecraft.client.CameraType.values()) {
+                    step(12, () -> {
+                        mc.options.setCameraType(view);
+                        mc.options.keyUse.setDown(use);
+                    });
+                    step(2, () -> shot(mc, name + (use ? "_used_" : "_") + view.name().toLowerCase()));
+                }
+            }
+            step(5, () -> mc.options.keyUse.setDown(false));
+        }
+        for (String worn : new String[] {"iron_umbrella", "wrenchbrella_hook"}) {
+            step(20, () -> {
+                commands(mc, "clear @p", "gamemode survival @p", "tp @p 220.5 " + (GROUND + 1) + " 0.5 0 0", "curios replace belt 0 @p with bloodforge:" + worn);
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            });
+            step(2, () -> shot(mc, "umbrella_belt_" + worn));
+            step(30, () -> commands(mc, "tp @p 220.5 " + (GROUND + 61) + " 0.5 0 0"));
+            step(2, () -> shot(mc, "umbrella_drift_" + worn));
+        }
+        step(20, () -> {
+            commands(mc, "gamemode creative @p");
+            mc.options.setCameraType(first);
         });
     }
 

@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "bloodforge:palette/hammer/iron",
+      "textures": [
+        "justhammers:item/iron_hammer",
+        "justhammers:item/iron_impact_hammer",
+        "justhammers:item/iron_reinforced_hammer",
+        "justhammers:item/iron_reinforced_impact_hammer",
+        "justhammers:item/iron_destructor_hammer"
+      ],
+      "permutations": {
+        "bloodforge_copper": "bloodforge:palette/hammer/copper",
+        "bloodforge_blister_steel": "bloodforge:palette/hammer/blister_steel",
+        "bloodforge_thaumium": "bloodforge:palette/hammer/thaumium",
+        "bloodforge_void": "bloodforge:palette/hammer/void",
+        "bloodforge_sentient": "bloodforge:palette/hammer/sentient",
+        "bloodforge_sentient_active": "bloodforge:palette/hammer/sentient_active",
+        "bloodforge_blood_steel": "bloodforge:palette/hammer/blood_steel",
+        "bloodforge_sanguine_thaumium": "bloodforge:palette/hammer/sanguine_thaumium",
+        "bloodforge_auric_thaumium": "bloodforge:palette/hammer/auric_thaumium",
+        "bloodforge_voidforged": "bloodforge:palette/hammer/voidforged",
+        "bloodforge_primordial": "bloodforge:palette/hammer/primordial"
+      }
+    }
+  ]
+}

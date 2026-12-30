@@ -39,6 +39,7 @@ public final class Resting {
             if (!alloy.equals("primordial")) for (String round : List.of("pistol", "magnum", "rifle", "heavy")) ITEMS.add(alloy + "_" + round + "_round");
             hammers(alloy);
         }
+        List.of("wooden", "copper", "iron", "golden", "diamond", "netherite").forEach(metal -> ITEMS.add(metal + "_umbrella"));
         List.of("copper", "blister_steel", "thaumium", "void", "sentient").forEach(Resting::hammers);
         ITEMS.addAll(BLOCKS);
     }
