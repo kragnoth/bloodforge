@@ -1,6 +1,6 @@
 # Handover: 26.1.2 features on 1.21.1
 
-Branch `backport-1.21.1`, from `mc1.21.1` (1.0.0-beta.3). It brings over what `mc26.1.2` got since then, up to and including sawing and the missing-mods work. Not merged, not released. Delete this file once the untested list is done.
+Made on branch `backport-1.21.1`, from 1.0.0-beta.3. Merged into `mc1.21.1` on 2026-12-30, not released. It brings over what `mc26.1.2` got since then, up to and including sawing and the missing-mods work. Delete this file once the untested list is done.
 
 ## Left out
 - Blood Arbor, ritual gears and the Lineshaft recipes: their mods, or the parts they need, aren't on 1.21.1.
