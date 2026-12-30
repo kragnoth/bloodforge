@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloy_gear"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "a",
+    "a",
+    "s"
+  ],
+  "key": {
+    "a": {
+      "tag": "c:ingots/sanguine_thaumium"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "bloodforge:sanguine_thaumium_sword"
+  }
+}

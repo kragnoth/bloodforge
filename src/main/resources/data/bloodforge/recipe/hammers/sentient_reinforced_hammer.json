@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "hammers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "neovitae:hellfire_forge_transform",
+  "catalysts": [
+    "neovitae:spiritus_gem_common"
+  ],
+  "transformInput": "justhammers:iron_reinforced_hammer",
+  "output": {
+    "id": "bloodforge:sentient_reinforced_hammer"
+  },
+  "minDrain": 0.0,
+  "drain": 0.0
+}

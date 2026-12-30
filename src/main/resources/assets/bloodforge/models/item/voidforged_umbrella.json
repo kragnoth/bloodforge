@@ -1,0 +1,35 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "bloodforge:item/gear/voidforged_umbrella"
+  },
+  "base": {
+    "parent": "bloodforge:item/voidforged_umbrella_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "bloodforge:item/voidforged_umbrella_flat"
+    },
+    "ground": {
+      "parent": "bloodforge:item/voidforged_umbrella_flat"
+    },
+    "fixed": {
+      "parent": "bloodforge:item/voidforged_umbrella_flat"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bloodforge:umbrella_raised": 0.5
+      },
+      "model": "bloodforge:item/voidforged_umbrella_half"
+    },
+    {
+      "predicate": {
+        "bloodforge:umbrella_raised": 1
+      },
+      "model": "bloodforge:item/voidforged_umbrella_open"
+    }
+  ]
+}

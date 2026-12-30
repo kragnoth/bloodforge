@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "justhammers:item/iron_reinforced_hammer_bloodforge_void",
+    "layer1": "bloodforge:item/hammer/void_reinforced_hammer"
+  }
+}

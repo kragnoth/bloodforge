@@ -16,6 +16,7 @@ public class BloodforgeMixins implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
         return present(target) && (!mixin.contains(".cultivar.") || present("com.kragnoth.cultivar.api.crop.PlantHolder"))
+                && (!mixin.contains(".vanillabackport.") && !mixin.contains("Wrench") || present("com.blackgear.vanillabackport.common.level.items.spear.SpearItem"))
                 && (!mixin.endsWith(".AraVitaeTileMixin") || present("com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation"));
     }
 

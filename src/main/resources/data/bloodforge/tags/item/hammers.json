@@ -1,0 +1,204 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:copper_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:copper_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:copper_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:copper_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:copper_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blister_steel_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blister_steel_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blister_steel_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blister_steel_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blister_steel_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:thaumium_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:thaumium_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:thaumium_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:thaumium_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:thaumium_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:void_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:void_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:void_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:void_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:void_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sentient_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sentient_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sentient_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sentient_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sentient_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:blood_steel_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_destructor_hammer",
+      "required": false
+    }
+  ]
+}

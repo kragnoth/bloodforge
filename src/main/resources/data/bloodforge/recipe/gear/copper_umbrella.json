@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "umbrellas"
+    }
+  ],
+  "type": "bloodforge:remake",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_spear"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "result": {
+    "id": "bloodforge:copper_umbrella"
+  }
+}

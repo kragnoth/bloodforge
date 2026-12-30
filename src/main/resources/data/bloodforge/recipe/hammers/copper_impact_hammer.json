@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "hammers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aca",
+    " ba",
+    " b "
+  ],
+  "key": {
+    "a": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "b": {
+      "tag": "c:rods/wooden"
+    },
+    "c": {
+      "item": "justhammers:impact_core"
+    }
+  },
+  "result": {
+    "id": "bloodforge:copper_impact_hammer"
+  }
+}

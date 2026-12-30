@@ -18,6 +18,7 @@ public enum Feature implements StringRepresentable {
     CHALK_CIRCLES("A chalk circle drawn over a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
     HELLFIRE_GATE("A Hellfire Forge above a belt or depot is a step in Create's assembly lines.", "create", "neovitae"),
     PEDESTAL_STATION("An arcane pedestal beside a belt or depot is a step in Create's assembly lines.", "create", "thaumaturge"),
+    HEPHAESTUS_FORGE("A Forbidden & Arcanus Hephaestus Forge above a belt or depot is a step in Create's assembly lines. It needs no floor there.", "create", "forbidden_arcanus"),
     SPOUT_CASTING("Spouts cast smeltery metals into moulds on depots, and fill casting tables and basins.", "create", "hephaestus"),
     BLOOD_QUENCHING("Blood from a spout sets a cooling cast at once, and hardens tool parts.", "create", "hephaestus", "neovitae"),
     SLATE_LINE("NeoVitae's first three tabulae made from seared stone on an assembly line.", "create", "hephaestus", "neovitae"),
@@ -40,8 +41,18 @@ public enum Feature implements StringRepresentable {
     WARP_BUGS("More bugs on your screen for each stage of warp.", "creepycrawlies", "thaumaturge"),
     SEEP_FILLER("Tarbound's Weeping Seep makes cheap materials of the linked mods.", "tarbound"),
     VOTIVE_INFUSION("Tarbound's Votive Skulls and racks steady infusions.", "tarbound", "thaumaturge"),
+    ALLOY_GEAR("Swords, tools and armour of the alloys, made at a crafting table.", "hephaestus"),
+    UMBRELLAS("Umbrella spears: vanilla's materials and the alloys. Each fights like its material's spear.", "vanillabackport"),
+    WRENCHBRELLA("An umbrella spear that turns around into a wrench for Create.", "create", "vanillabackport"),
+    HAMMERS("Just Hammers' hammers in copper, blister steel, thaumium, void metal, sentient metal and the alloys. Each metal needs its own mods.", "justhammers"),
+    HAMMER_DIGGING("Just Hammers' hammers and Hephaestus's area tools dig by the same rules, and don't widen FTB Ultimine's shapes.", "justhammers", "hephaestus_tools"),
+    MELT_BY_HARM("Mobs in a Hephaestus smeltery melt into as much as the health they lose. Without it armour and Resistance multiply what they give.", "hephaestus"),
+    VEIN_BONUS("Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch, which could mine the same ore over and over.", "hephaestus_tools"),
+    SOULBOUND("Forbidden & Arcanus's soulbound items come back once after a death, and stay with you if something prevents the death.", "forbidden_arcanus"),
     LAST_LANTERN("The Last Lantern, built through all six mods.", "hephaestus", "create", "creativeengineering", "neovitae", "thaumaturge"),
-    HELD_LANTERN("Amendments holds the Last Lantern up in 3D, like its other lanterns. Takes a restart.", "hephaestus", "create", "creativeengineering", "neovitae", "thaumaturge", "amendments");
+    HELD_LANTERN("Amendments holds the Last Lantern up in 3D, like its other lanterns. Takes a restart.", "hephaestus", "create", "creativeengineering", "neovitae", "thaumaturge", "amendments"),
+    SAW_ENCHANTMENT(false, "The Sawing enchantment turns up in loot. An axe with it takes a whole tree down like Create's saw, mangrove roots too. Sneak to cut one block. Loot follows after a restart or /reload."),
+    SAW_AXES(false, "Every axe takes a whole tree down like Create's saw, mangrove roots too, without any enchantment. Sneak to cut one block.");
 
     public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
     public static final ModConfigSpec SPEC;
@@ -51,19 +62,25 @@ public enum Feature implements StringRepresentable {
         builder.comment("Each feature on its own. One whose mods are missing stays off whatever is set here.",
                 "Recipes and research follow after a restart or /reload.").push("features");
         for (Feature feature : values()) {
-            feature.enabled = builder.comment(feature.about, "Needs: " + String.join(", ", feature.mods))
+            feature.enabled = (feature.mods.isEmpty() ? builder.comment(feature.about) : builder.comment(feature.about, "Needs: " + String.join(", ", feature.mods)))
                     .translation("bloodforge.configuration." + feature.getSerializedName())
-                    .define(feature.getSerializedName(), true);
+                    .define(feature.getSerializedName(), feature.byDefault);
         }
         builder.pop();
         SPEC = builder.build();
     }
 
+    private final boolean byDefault;
     private final String about;
     private final List<String> mods;
     private ModConfigSpec.BooleanValue enabled;
 
     Feature(String about, String... mods) {
+        this(true, about, mods);
+    }
+
+    Feature(boolean byDefault, String about, String... mods) {
+        this.byDefault = byDefault;
         this.about = about;
         this.mods = List.of(mods);
     }

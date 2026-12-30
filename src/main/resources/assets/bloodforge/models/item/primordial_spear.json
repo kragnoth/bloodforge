@@ -1,0 +1,21 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "bloodforge:item/gear/primordial_spear"
+  },
+  "base": {
+    "parent": "bloodforge:item/primordial_spear_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "bloodforge:item/primordial_spear_flat"
+    },
+    "ground": {
+      "parent": "bloodforge:item/primordial_spear_flat"
+    },
+    "fixed": {
+      "parent": "bloodforge:item/primordial_spear_flat"
+    }
+  }
+}

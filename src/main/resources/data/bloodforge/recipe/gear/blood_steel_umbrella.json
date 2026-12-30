@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "umbrellas"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloy_gear"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "bloodforge:remake",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "bloodforge:blood_steel_spear"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "result": {
+    "id": "bloodforge:blood_steel_umbrella"
+  }
+}

@@ -25,6 +25,9 @@ def own(name):
     return f"bloodforge:molten_{name}"
 
 
+# harder to make than netherite, so as strong; the others sit between diamond and netherite. Same split as Alloy.strong() in the mod.
+STRONG = {"voidforged", "primordial"}
+
 # inputs flagged as metal count towards the balance check
 ALLOYS = {
     "blood_steel": {
@@ -169,7 +172,7 @@ def materials(name, alloy):
         "ingredient": {"tag": f"c:ingots/{name}"},
         "color": alloy["color"],
         "head_stats": {"durability": durability, "mining_speed": speed, "attack_damage": damage, "attack_speed": 1.0,
-                       "tier": 5, "enchantability": enchant, **traits(TOOLS, slot.get("head"))},
+                       "tier": 5 if name in STRONG else 3, "enchantability": enchant, **traits(TOOLS, slot.get("head"))},
         "handle_stats": {"durability_mult": d, "speed_mult": s, "damage_mult": a, "attack_speed_mult": 0.0,
                          **traits(TOOLS, slot.get("handle"))},
         "binding_stats": {"durability": durability // 5, **traits(TOOLS, slot.get("binding"))},
@@ -178,7 +181,7 @@ def materials(name, alloy):
     write(DATA / f"bloodforge/hephaestus_armory/armor_materials/{name}.json", {
         "neoforge:conditions": [FEATURE] + loaded(HEPH, TOOLS, ARMORY, *alloy["mods"]),
         "material": f"hephaestus_tools:{name}",
-        **{piece: {"durability": base * factor, "armor": armor, "toughness": 3.0, "knockback_resistance": 0.1,
+        **{piece: {"durability": base * factor, "armor": armor, "toughness": 3.0 if name in STRONG else 2.0, **({"knockback_resistance": 0.1} if name in STRONG else {}),
                    "enchantability": enchant, **traits(ARMORY, alloy["armor_traits"])}
            for piece, (base, armor) in ARMOR.items()},
     })

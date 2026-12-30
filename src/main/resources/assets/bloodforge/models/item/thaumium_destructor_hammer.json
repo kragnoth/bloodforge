@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "justhammers:item/iron_destructor_hammer_bloodforge_thaumium",
+    "layer1": "bloodforge:item/hammer/thaumium_destructor_hammer"
+  }
+}

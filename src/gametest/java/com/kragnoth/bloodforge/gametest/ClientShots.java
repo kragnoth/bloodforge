@@ -113,6 +113,8 @@ final class ClientShots {
         if (ONLY.contains("steps")) JeiShots.steps(ClientShots::step, name -> shot(mc, name));
         if (wanted("world")) world(mc);
         if (wanted("hand")) hand(mc);
+        if (wanted("gear")) gear(mc);
+        if (wanted("dig")) digging(mc);
         if (wanted("screens")) screens(mc);
         if (wanted("advancements")) advancements(mc);
         step(20, () -> mc.setScreen(null));
@@ -178,7 +180,7 @@ final class ClientShots {
                     int age = stage * ripe / 3;
                     BlockPos soil = new BlockPos(80 + stage + i * 5, GROUND, 6);
                     level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState());
-                    FieldPlanting.plant(level, soil, genome, age, true, null);
+                    FieldPlanting.plant(level, soil, genome, age, true, false, null);
                     BlockPos back = soil.south(3);
                     level.setBlockAndUpdate(back, Blocks.FARMLAND.defaultBlockState());
                     level.setBlockAndUpdate(back.above(), CropModule.TIMBER_TRELLIS.get().defaultBlockState());
@@ -202,6 +204,53 @@ final class ClientShots {
             step(2, () -> shot(mc, room + "_inside"));
         }
         step(5, () -> mc.options.hideGui = false);
+    }
+
+    /** The alloys' suits on stands with a sword, on a child, and tools in the hand. */
+    private static void gear(Minecraft mc) {
+        String[] alloys = {"blood_steel", "sanguine_thaumium", "auric_thaumium", "voidforged", "primordial"};
+        step(5, () -> mc.setScreen(null));
+        step(5, () -> commands(mc, "difficulty easy", "kill @e[type=minecraft:armor_stand]"));
+        step(40, () -> {
+            for (int i = 0; i < alloys.length; i++) {
+                String a = "bloodforge:" + alloys[i] + "_";
+                String suit = "equipment:{head:{id:\"" + a + "helmet\"},chest:{id:\"" + a + "chestplate\"},legs:{id:\"" + a + "leggings\"},feet:{id:\"" + a + "boots\"},mainhand:{id:\"" + a + (i % 2 == 0 ? "sword" : "destructor_hammer") + "\"}}";
+                commands(mc, "summon minecraft:armor_stand " + (163.5 - i * 1.5) + " " + (GROUND + 1) + " 4.5 {ShowArms:1b,Rotation:[180f,0f]," + suit + "}",
+                        "summon minecraft:husk " + (163.5 - i * 1.5) + " " + (GROUND + 1) + " 2.8 {IsBaby:1b,NoAI:1b,Silent:1b,Rotation:[180f,0f]," + suit + "}");
+            }
+            commands(mc, "effect give @p minecraft:night_vision infinite 0 true");
+            look(mc, 160.5, GROUND + 1, -0.2, 0, 14);
+            mc.options.hideGui = true;
+        });
+        step(2, () -> shot(mc, "gear_worn"));
+        step(5, () -> mc.options.hideGui = false);
+        for (String held : new String[] {"bloodforge:primordial_pickaxe", "bloodforge:voidforged_reinforced_hammer", "bloodforge:sentient_reinforced_hammer"}) {
+            step(30, () -> commands(mc, "item replace entity @p weapon.mainhand with " + held, "give @p neovitae:raw_spiritus[neovitae:spiritus_amount=500.0]", "give @p neovitae:raw_spiritus[neovitae:spiritus_amount=500.0]"));
+            step(2, () -> shot(mc, "gear_" + held.substring(11)));
+        }
+    }
+
+    /** The outline of what goes: a furnace and obsidian in the wall stay out of it. */
+    private static void digging(Minecraft mc) {
+        step(5, () -> mc.setScreen(null));
+        step(40, () -> look(mc, 181.5, GROUND + 1, 1.5, 0, 0));
+        step(40, () -> {
+            int y = GROUND + 1;
+            commands(mc, "fill 178 " + y + " 4 184 " + (y + 4) + " 6 minecraft:stone", "setblock 182 " + (y + 1) + " 4 minecraft:furnace", "setblock 180 " + (y + 2) + " 4 minecraft:obsidian",
+                    "effect give @p minecraft:night_vision infinite 0 true");
+            look(mc, 181.5, y, 1.5, 0, 0);
+            mc.options.hideGui = false;
+        });
+        for (String held : new String[] {"bloodforge:voidforged_hammer", "bloodforge:voidforged_destructor_hammer"}) {
+            step(30, () -> commands(mc, "item replace entity @p weapon.mainhand with " + held));
+            step(2, () -> shot(mc, "dig_" + held.substring(11)));
+        }
+        step(30, () -> mc.getSingleplayerServer().execute(() -> {
+            var steel = com.titammods.hephaestus_tools.materials.MaterialId.of("hephaestus_tools", "netherite");
+            var sledge = com.titammods.hephaestus_tools.tools.nbt.ToolStack.createTool(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("hephaestus_tools:sledge_hammer"))), java.util.List.of(steel, steel, steel, steel));
+            mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, sledge);
+        }));
+        step(2, () -> shot(mc, "dig_sledge"));
     }
 
     private static void hand(Minecraft mc) {

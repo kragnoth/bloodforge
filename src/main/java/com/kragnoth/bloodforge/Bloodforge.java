@@ -7,6 +7,7 @@ import com.kragnoth.bloodforge.casting.Slates;
 import com.kragnoth.bloodforge.casting.SpoutCasting;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.config.FeatureCondition;
+import com.kragnoth.bloodforge.fix.Soulbound;
 import com.kragnoth.bloodforge.fuel.BurnerBlaze;
 import com.kragnoth.bloodforge.fuel.Ichor;
 import com.kragnoth.bloodforge.fuel.PurifyingPipe;
@@ -14,12 +15,17 @@ import com.kragnoth.bloodforge.gauge.AltarDisplaySource;
 import com.kragnoth.bloodforge.golem.Seals;
 import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.kragnoth.bloodforge.line.Stations;
+import com.kragnoth.bloodforge.metal.AlloyGear;
 import com.kragnoth.bloodforge.metal.AlloyRounds;
 import com.kragnoth.bloodforge.metal.Alloys;
+import com.kragnoth.bloodforge.metal.HammerDig;
+import com.kragnoth.bloodforge.metal.Hammers;
+import com.kragnoth.bloodforge.metal.Umbrellas;
 import com.kragnoth.bloodforge.metal.SuitPlating;
 import com.kragnoth.bloodforge.metal.Traits;
 import com.kragnoth.bloodforge.rite.Confession;
 import com.kragnoth.bloodforge.rite.EmptySuit;
+import com.kragnoth.bloodforge.tree.Saw;
 import com.kragnoth.bloodforge.wing.EldritchWing;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -39,12 +45,19 @@ public class Bloodforge {
         modBus.addListener((RegisterEvent event) ->
                 event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, id("feature"), () -> FeatureCondition.CODEC));
         Deeds.register(modBus);
+        Resting.register(modBus);
+        Tab.register(modBus);
         if (ModList.get().isLoaded("thaumaturge")) {
             Seals.register(modBus);
         }
         if (ModList.get().isLoaded("hephaestus")) {
             Alloys.register(modBus);
+            AlloyGear.register(modBus);
         }
+        if (Feature.UMBRELLAS.available()) {
+            Umbrellas.register(modBus);
+        }
+        Saw.register(modBus);
         if (Feature.SPOUT_CASTING.available()) {
             SpoutCasting.register(modBus);
             Quenching.register(modBus);
@@ -76,6 +89,12 @@ public class Bloodforge {
         if (Feature.ALLOY_ROUNDS.available()) {
             AlloyRounds.register(modBus);
         }
+        if (Feature.HAMMERS.available()) {
+            Hammers.register(modBus);
+        }
+        if (Feature.HAMMER_DIGGING.available()) {
+            HammerDig.register();
+        }
         if (Feature.TAINTED_LOAM.available() || Feature.DEMON_LOAM.available()) {
             Loams.register(modBus);
         }
@@ -84,6 +103,9 @@ public class Bloodforge {
         }
         if (Feature.LAST_LANTERN.available()) {
             LastLantern.register(modBus);
+        }
+        if (Feature.SOULBOUND.available()) {
+            Soulbound.register();
         }
         if (ModList.get().isLoaded("hephaestus_tools")) {
             Traits.register(modBus);

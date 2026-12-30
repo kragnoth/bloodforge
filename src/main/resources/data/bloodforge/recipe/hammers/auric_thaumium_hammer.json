@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "hammers"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    " ba",
+    " b "
+  ],
+  "key": {
+    "a": {
+      "tag": "c:ingots/auric_thaumium"
+    },
+    "b": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "bloodforge:auric_thaumium_hammer"
+  }
+}

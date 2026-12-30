@@ -1,0 +1,81 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bloodforge:models/item/held/voidforged_spear_in_hand.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "gui_light": "front",
+  "textures": {
+    "t": "bloodforge:item/gear/voidforged_spear_in_hand",
+    "particle": "bloodforge:item/gear/voidforged_spear_in_hand"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        5,
+        270,
+        5
+      ],
+      "translation": [
+        0.0,
+        2.0,
+        2.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        5,
+        -270,
+        -5
+      ],
+      "translation": [
+        0.0,
+        2.0,
+        2.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -20,
+        90,
+        10
+      ],
+      "translation": [
+        3.13,
+        2.0,
+        0.13
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        0.64
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -20,
+        -90,
+        -10
+      ],
+      "translation": [
+        3.13,
+        2.0,
+        0.13
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        0.64
+      ]
+    }
+  }
+}

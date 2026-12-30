@@ -1,0 +1,81 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bloodforge:models/item/held/wrenchbrella_open.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "gui_light": "front",
+  "textures": {
+    "t": "bloodforge:item/gear/wrenchbrella_open",
+    "particle": "bloodforge:item/gear/wrenchbrella_open"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        131.93,
+        3.42,
+        -156.97
+      ],
+      "translation": [
+        4.1,
+        6.64,
+        -7.03
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        131.93,
+        3.42,
+        -156.97
+      ],
+      "translation": [
+        4.1,
+        6.64,
+        -7.03
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -9.02,
+        -21.42,
+        -71.83
+      ],
+      "translation": [
+        4.98,
+        3.21,
+        2.01
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -9.02,
+        -21.42,
+        -71.83
+      ],
+      "translation": [
+        4.98,
+        3.21,
+        2.01
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

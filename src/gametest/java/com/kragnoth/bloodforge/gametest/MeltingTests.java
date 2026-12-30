@@ -7,6 +7,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -26,6 +34,7 @@ final class MeltingTests {
     static void add(Map<String, Consumer<GameTestHelper>> tests) {
         tests.put("mobs_melt_into_blood", MeltingTests::mobsMeltIntoBlood);
         tests.put("exceptions_keep_their_fluid", MeltingTests::exceptionsKeepTheirFluid);
+        tests.put("armour_melts_into_no_more", MeltingTests::armour);
         tests.put("melting_pays_the_sacrifice_rate", MeltingTests::meltingPaysTheSacrificeRate);
     }
 
@@ -37,12 +46,7 @@ final class MeltingTests {
         mob.moveTo(h.absolutePos(BlockPos.ZERO).above(), 0, 0);
         h.getLevel().addFreshEntity(mob);
         FluidTank tank = new FluidTank(100_000);
-        var module = new EntityMeltingModule(new EntityMeltingModule.SmelteryParent() {
-            public Level getLevel() { return h.getLevel(); }
-            public BlockPos getBlockPos() { return h.absolutePos(BlockPos.ZERO); }
-            public boolean isFormed() { return true; }
-            public boolean hasFuel() { return true; }
-        }, tank, stack -> stack);
+        var module = module(h, tank);
         float before = mob.getHealth();
         boolean melted = module.interactWithEntities(mob.getBoundingBox());
         h.assertTrue(melted && mob.getHealth() < before, id + " was not hurt");
@@ -50,10 +54,64 @@ final class MeltingTests {
         return tank.getFluid();
     }
 
+    @SuppressWarnings("removal")
+    private static EntityMeltingModule module(GameTestHelper h, FluidTank tank) {
+        return new EntityMeltingModule(new EntityMeltingModule.SmelteryParent() {
+            public Level getLevel() { return h.getLevel(); }
+            public BlockPos getBlockPos() { return h.absolutePos(BlockPos.ZERO); }
+            public boolean isFormed() { return true; }
+            public boolean hasFuel() { return true; }
+        }, tank, stack -> stack);
+    }
+
+    /** Melts a mob to the end, or for 300 hits. */
+    @SuppressWarnings("removal")
+    private static int total(GameTestHelper h, EntityType<? extends Mob> type, Consumer<Mob> dress) {
+        Mob mob = type.create(h.getLevel(), EntitySpawnReason.COMMAND);
+        mob.snapTo(h.absolutePos(BlockPos.ZERO).above(), 0, 0);
+        mob.setNoAi(true);
+        h.getLevel().addFreshEntity(mob);
+        mob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+        mob.setHealth(20);
+        dress.accept(mob);
+        mob.tick();
+        FluidTank tank = new FluidTank(10_000_000);
+        var module = module(h, tank);
+        for (int i = 0; i < 300 && mob.isAlive(); i++) {
+            mob.invulnerableTime = 0;
+            module.interactWithEntities(mob.getBoundingBox());
+        }
+        mob.discard();
+        return tank.getFluidAmount();
+    }
+
+    private static void armour(GameTestHelper h) {
+        Consumer<Mob> suit = mob -> {
+            var protection = h.getLevel().registryAccess().holderOrThrow(Enchantments.FIRE_PROTECTION);
+            for (var piece : List.of(Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS)) {
+                ItemStack stack = new ItemStack(piece);
+                stack.enchant(protection, 4);
+                mob.setItemSlot(mob.getEquipmentSlotForItem(stack), stack);
+            }
+        };
+        Consumer<Mob> resistance = mob -> mob.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 9999, 4));
+        int villager = total(h, EntityType.VILLAGER, mob -> {}), dressed = total(h, EntityType.VILLAGER, suit);
+        h.assertTrue(villager == 2000, Component.literal("a villager gives " + villager));
+        // a killing blow counts in full, so up to one hit more
+        h.assertTrue(dressed > 1500 && dressed <= villager + 200, Component.literal("in netherite it gives " + dressed));
+        int horse = total(h, EntityType.HORSE, mob -> {}), armoured = total(h, EntityType.HORSE, mob -> mob.setBodyArmorItem(new ItemStack(Items.NETHERITE_HORSE_ARMOR)));
+        h.assertTrue(horse > 0 && armoured > horse / 2 && armoured <= horse + horse / 5, Component.literal("a horse gives " + horse + ", in armour " + armoured));
+        h.assertTrue(total(h, EntityType.VILLAGER, resistance) == 0, Component.literal("an unharmed villager pays"));
+        h.assertTrue(total(h, EntityType.WOLF, mob -> mob.setBodyArmorItem(new ItemStack(Items.WOLF_ARMOR))) <= total(h, EntityType.WOLF, mob -> {}) + 200, Component.literal("an armoured wolf pays more"));
+        h.succeed();
+    }
+
+    /** A little less from mobs with armour of their own: the hit takes less health. */
     private static void expect(GameTestHelper h, String mob, String fluid, int amount) {
         FluidStack got = melt(h, mob);
         String name = BuiltInRegistries.FLUID.getKey(got.getFluid()).toString();
-        h.assertTrue(name.equals(fluid) && got.getAmount() == amount, mob + " gave " + got.getAmount() + " " + name + ", wanted " + amount + " " + fluid);
+        h.assertTrue(name.equals(fluid) && got.getAmount() <= amount && got.getAmount() >= amount * 0.85,
+                (mob + " gave " + got.getAmount() + " " + name + ", wanted " + amount + " " + fluid));
     }
 
     private static void mobsMeltIntoBlood(GameTestHelper h) {

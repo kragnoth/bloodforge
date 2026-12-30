@@ -1,0 +1,21 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "bloodforge:item/gear/wrenchbrella_hook"
+  },
+  "base": {
+    "parent": "bloodforge:item/wrenchbrella_hook_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "bloodforge:item/wrenchbrella_hook_flat"
+    },
+    "ground": {
+      "parent": "bloodforge:item/wrenchbrella_hook_flat"
+    },
+    "fixed": {
+      "parent": "bloodforge:item/wrenchbrella_hook_flat"
+    }
+  }
+}

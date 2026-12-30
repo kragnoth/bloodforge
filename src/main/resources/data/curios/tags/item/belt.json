@@ -3,6 +3,7 @@
     {
       "id": "bloodforge:last_lantern",
       "required": false
-    }
+    },
+    "#bloodforge:umbrellas"
   ]
 }

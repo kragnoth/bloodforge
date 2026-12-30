@@ -1,0 +1,35 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "bloodforge:item/gear/wrenchbrella"
+  },
+  "base": {
+    "parent": "bloodforge:item/wrenchbrella_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "bloodforge:item/wrenchbrella_flat"
+    },
+    "ground": {
+      "parent": "bloodforge:item/wrenchbrella_flat"
+    },
+    "fixed": {
+      "parent": "bloodforge:item/wrenchbrella_flat"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bloodforge:umbrella_raised": 0.5
+      },
+      "model": "bloodforge:item/wrenchbrella_half"
+    },
+    {
+      "predicate": {
+        "bloodforge:umbrella_raised": 1
+      },
+      "model": "bloodforge:item/wrenchbrella_open"
+    }
+  ]
+}

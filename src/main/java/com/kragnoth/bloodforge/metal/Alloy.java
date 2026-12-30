@@ -30,6 +30,11 @@ public enum Alloy implements StringRepresentable {
         return ModList.get().isLoaded("hephaestus") && mods.stream().allMatch(ModList.get()::isLoaded);
     }
 
+    /** Harder to make than netherite, and as strong. The others sit between diamond and netherite. */
+    public boolean strong() {
+        return this == VOIDFORGED || this == PRIMORDIAL;
+    }
+
     @Override
     public String getSerializedName() {
         return id();

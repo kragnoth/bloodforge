@@ -64,20 +64,25 @@ public final class Stations {
     }
 
     private static List<Station> look(Level level, BlockPos line, @Nullable BlockEntity above, List<Station> known) {
-        List<Station> found = new ArrayList<>(3);
+        List<Station> found = new ArrayList<>(4);
         for (StepKind kind : StepKind.values()) {
             if (!kind.feature.on()) continue;
             BlockEntity block = switch (kind) {
                 case CHALK_CIRCLE -> NeoVitaeStations.circle(level, line);
                 case HELLFIRE_GATE -> NeoVitaeStations.gate(above);
                 case PEDESTAL -> PedestalStation.find(level, line);
+                case HEPHAESTUS_FORGE -> ForgeStation.find(above);
             };
             if (block == null) continue;
             Station station = null;
             for (Station old : known) {
                 if (old.kind == kind && old.block == block) station = old;
             }
-            if (station == null) station = kind == StepKind.PEDESTAL ? new PedestalStation(level, line, block) : NeoVitaeStations.station(kind, level, line, block);
+            if (station == null) station = switch (kind) {
+                case PEDESTAL -> new PedestalStation(level, line, block);
+                case HEPHAESTUS_FORGE -> new ForgeStation(level, line, block);
+                case CHALK_CIRCLE, HELLFIRE_GATE -> NeoVitaeStations.station(kind, level, line, block);
+            };
             found.add(station);
         }
         return found.isEmpty() || BlockEntityBehaviour.get(level, line, TransportedItemStackHandlerBehaviour.TYPE) == null ? List.of() : found;

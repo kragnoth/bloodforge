@@ -1,0 +1,1 @@
+From github.com/mekanism/Mekanism, commit bd3fb1a51a883c94feb593fe6a6426ddf8988c8c, src/tools/resources/assets/mekanismtools/textures. Steel tools, helmet and boots; bronze chestplate and leggings.

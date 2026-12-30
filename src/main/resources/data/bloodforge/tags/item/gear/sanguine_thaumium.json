@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:sanguine_thaumium_sword",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_axe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_shovel",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_destructor_hammer",
+      "required": false
+    }
+  ]
+}

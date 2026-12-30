@@ -4,18 +4,28 @@
   "plugin": "com.kragnoth.bloodforge.mixin.BloodforgeMixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "arcanus.EntityEventsMixin",
+    "arcanus.PlayerEventsMixin",
     "arsenal.GunItemMixin",
     "blightworks.LoamConversionMixin",
     "create.AbstractBellBlockMixin",
     "create.BlazeBurnerBlockEntityMixin",
     "create.BlockEntityBehaviourMixin",
     "create.SpoutBlockEntityMixin",
+    "create.BogeyWrenchMixin",
+    "create.WrenchChecksMixin",
+    "create.WrenchItemChecksMixin",
     "cultivar.CropUtilsMixin",
     "cultivar.HarvestBehaviorMixin",
     "hallmarked.DataStoreMixin",
+    "hephaestus.AoeBoxMixin",
     "hephaestus.ArsenalTableMenuMixin",
     "hephaestus.EntityMeltingModuleMixin",
+    "hephaestus.HammerAoeBreakHandlerMixin",
+    "hephaestus.MasteryEventsMixin",
     "hephaestus.ToolAssemblyMixin",
+    "justhammers.HammerItemMixin",
+    "minecraft.TagLoaderMixin",
     "neovitae.AraVitaeTileMixin",
     "neovitae.MasterRitualStoneMixin",
     "thaumaturge.GogglesAccessMixin",
@@ -32,6 +42,8 @@
   "client": [
     "amendments.ItemHoldingAnimationsManagerMixin",
     "amendments.LanternRendererExtensionMixin",
-    "creepycrawlies.HallucinationMixin"
+    "creepycrawlies.HallucinationMixin",
+    "justhammers.SelectionOutlineRenderMixin",
+    "vanillabackport.PlayerRendererMixin"
   ]
 }

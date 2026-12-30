@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "justhammers:item/iron_hammer_bloodforge_sentient",
+    "layer1": "bloodforge:item/hammer/sentient_hammer"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "neovitae:sigil_activated": 1.0
+      },
+      "model": "bloodforge:item/sentient_hammer_active"
+    }
+  ]
+}

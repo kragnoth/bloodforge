@@ -1,0 +1,81 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bloodforge:models/item/held/wooden_umbrella_in_hand.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "gui_light": "front",
+  "textures": {
+    "t": "bloodforge:item/gear/wooden_umbrella_in_hand",
+    "particle": "bloodforge:item/gear/wooden_umbrella_in_hand"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        5,
+        270,
+        5
+      ],
+      "translation": [
+        0.0,
+        12.5,
+        2.0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        5,
+        -270,
+        -5
+      ],
+      "translation": [
+        -0.0,
+        12.5,
+        2.0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -20,
+        90,
+        10
+      ],
+      "translation": [
+        3.13,
+        9.386,
+        -1.172
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -20,
+        -90,
+        -10
+      ],
+      "translation": [
+        3.13,
+        9.386,
+        -1.172
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

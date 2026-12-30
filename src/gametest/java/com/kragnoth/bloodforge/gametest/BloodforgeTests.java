@@ -20,8 +20,13 @@ import java.util.function.Consumer;
 public final class BloodforgeTests {
     private static final Map<String, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
 
+    /** Ticks each test waits before it starts. */
+    private static final int SETUP = 40;
+
     static {
         TESTS.put("loads", GameTestHelper::succeed);
+        UmbrellaTests.add(TESTS);
+        SawTests.add(TESTS);
         if (Feature.MOB_MELTING.available()) MeltingTests.add(TESTS);
         if (ModList.get().isLoaded("thaumaturge")) SealTests.add(TESTS);
         if (Feature.ACOLYTE_SEAL.available()) AcolyteTests.add(TESTS);
@@ -32,10 +37,25 @@ public final class BloodforgeTests {
         if (Feature.EMPTY_SUIT.available() && Feature.ICHOR.available() && Feature.BURNER_BLAZE.available() && Feature.PURIFYING_PIPE.available()) ExtraTests.add(TESTS);
         if (Feature.TAINTED_LOAM.available() && Feature.DEMON_LOAM.available() && ModList.get().isLoaded("tarbound") && Feature.ALLOY_INLAYS.available() && Feature.VOTIVE_INFUSION.available()
                 && Feature.BLOOD_CROPS.available() && Feature.AURA_CROPS.available()) LinkTests.add(TESTS);
+        if (Alloy.PRIMORDIAL.available()) GearTests.add(TESTS);
+        if (Feature.HAMMERS.available() && Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("thaumaturge") && ModList.get().isLoaded("neovitae") && ModList.get().isLoaded("creativeengineering")) HammerTests.add(TESTS);
+        if (Feature.HAMMER_DIGGING.available() && Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("ftbultimine")) DigTests.add(TESTS);
+        if (Feature.VEIN_BONUS.available() && ModList.get().isLoaded("lineshaft") && ModList.get().isLoaded("creativeengineering") && ModList.get().isLoaded("thaumaturge")) LoopTests.add(TESTS);
+        if (Feature.SOULBOUND.available()) SoulboundTests.add(TESTS);
         if (Feature.ALTAR_GAUGE.available()) AltarGaugeTests.add(TESTS);
         if (Feature.LAST_LANTERN.available()) LanternTests.add(TESTS);
         if (Feature.LAST_LANTERN.available() && Feature.TAINTED_LOAM.available() && Feature.DEMON_LOAM.available() && Feature.BLOOD_CROPS.available() && Feature.AURA_CROPS.available()) AdvancementTests.add(TESTS);
         if (Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("hephaestus_armory")) AlloyTests.add(TESTS);
+        boolean allies = Alloy.PRIMORDIAL.available() && ModList.get().isLoaded("vanillabackport");
+        if (allies && ModList.get().isLoaded("justhammers")) {
+            GearTests.add(TESTS);
+            HammerTests.add(TESTS);
+        }
+        if (allies && ModList.get().isLoaded("justhammers") && ModList.get().isLoaded("hephaestus_tools") && ModList.get().isLoaded("ftbultimine")) DigTests.add(TESTS);
+        if (Feature.UMBRELLAS.available()) UmbrellaTests.add(TESTS);
+        if (Feature.SOULBOUND.available()) SoulboundTests.add(TESTS);
+        if (ModList.get().isLoaded("thaumaturge") && ModList.get().isLoaded("hephaestus_tools")) LoopTests.add(TESTS);
+        SawTests.add(TESTS);
     }
 
     @GameTestGenerator

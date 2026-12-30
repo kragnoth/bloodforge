@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:blood_steel_shovel",
+      "required": false
+    },
+    {
+      "id": "bloodforge:sanguine_thaumium_shovel",
+      "required": false
+    },
+    {
+      "id": "bloodforge:auric_thaumium_shovel",
+      "required": false
+    },
+    {
+      "id": "bloodforge:voidforged_shovel",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_shovel",
+      "required": false
+    }
+  ]
+}

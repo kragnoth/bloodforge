@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "wrenchbrella"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "bloodforge:remake",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "bloodforge:iron_umbrella"
+    },
+    {
+      "item": "create:wrench"
+    }
+  ],
+  "result": {
+    "id": "bloodforge:wrenchbrella"
+  }
+}

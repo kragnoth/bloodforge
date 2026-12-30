@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "justhammers:item/iron_hammer_bloodforge_blood_steel",
+    "layer1": "bloodforge:item/hammer/blood_steel_hammer"
+  }
+}

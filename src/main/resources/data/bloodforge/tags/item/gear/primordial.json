@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "bloodforge:primordial_sword",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_pickaxe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_axe",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_shovel",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_spear",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_umbrella",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "bloodforge:primordial_destructor_hammer",
+      "required": false
+    }
+  ]
+}

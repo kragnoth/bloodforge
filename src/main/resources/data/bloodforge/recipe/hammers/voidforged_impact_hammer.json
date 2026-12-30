@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "bloodforge:feature",
+      "feature": "hammers"
+    },
+    {
+      "type": "bloodforge:feature",
+      "feature": "alloys"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aca",
+    " ba",
+    " b "
+  ],
+  "key": {
+    "a": {
+      "tag": "c:storage_blocks/voidforged"
+    },
+    "b": {
+      "tag": "c:rods/wooden"
+    },
+    "c": {
+      "item": "justhammers:impact_core"
+    }
+  },
+  "result": {
+    "id": "bloodforge:voidforged_impact_hammer"
+  }
+}
