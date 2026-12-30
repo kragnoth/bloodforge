@@ -152,7 +152,7 @@ final class DigTests {
         StringBuilder seen = new StringBuilder();
         boolean good = true, widened = false;
         Set<String> shapes = new HashSet<>();
-        for (int i = 0; i < ShapeRegistry.getInstance(false).shapeCount(); i++) {
+        for (int i = 0; i < ShapeRegistry.INSTANCE.shapeCount(); i++) {
             data.setShapeIndex(i);
             if (!shapes.add(data.getCurrentShape().getName().getPath())) break;
             int plain = ultimined(h, player, just("minecraft:diamond_pickaxe"));

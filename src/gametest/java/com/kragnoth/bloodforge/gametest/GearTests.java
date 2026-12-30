@@ -68,7 +68,7 @@ final class GearTests {
                 check(h, !stack.isEmpty() && stack.getMaxDamage() > 300, alloy.id() + " " + piece + " is missing");
                 check(h, stack.is(ItemTags.DURABILITY_ENCHANTABLE), alloy.id() + " " + piece + " can't be enchanted");
                 check(h, h.getLevel().getRecipeManager().byKey((Bloodforge.id("gear/" + alloy.id() + "_" + piece))).isPresent(), alloy.id() + " " + piece + " has no recipe");
-                check(h, stack.isValidRepairItem(stack("bloodforge:" + alloy.id() + "_ingot")), alloy.id() + " " + piece + " can't be repaired");
+                check(h, stack.getItem().isValidRepairItem(stack, stack("bloodforge:" + alloy.id() + "_ingot")), alloy.id() + " " + piece + " can't be repaired");
                 check(h, stack.has(DataComponents.FIRE_RESISTANT) == (alloy == Alloy.PRIMORDIAL), alloy.id() + " " + piece + " in fire");
                 if (stack.getItem() instanceof net.minecraft.world.item.ArmorItem) {
                     var modifiers = stack.getAttributeModifiers().modifiers();

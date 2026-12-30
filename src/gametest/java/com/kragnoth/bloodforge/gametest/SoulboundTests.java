@@ -3,7 +3,7 @@ package com.kragnoth.bloodforge.gametest;
 import com.kragnoth.bloodforge.config.Feature;
 import com.kragnoth.bloodforge.lantern.LastLantern;
 import com.mojang.authlib.GameProfile;
-import com.stal111.forbidden_arcanus.common.item.modifier.BuiltInItemModifiers;
+import com.stal111.forbidden_arcanus.data.ModItemModifiers;
 import com.stal111.forbidden_arcanus.common.item.modifier.ModifierHelper;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,7 +37,7 @@ final class SoulboundTests {
     private static ServerPlayer owner(GameTestHelper h) {
         ServerPlayer player = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "owner"));
         ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
-        ModifierHelper.setModifier(sword, h.getLevel().holderOrThrow(BuiltInItemModifiers.SOULBOUND));
+        ModifierHelper.setModifier(sword, h.getLevel().holderOrThrow(ModItemModifiers.SOULBOUND));
         player.getInventory().setItem(5, sword);
         return player;
     }

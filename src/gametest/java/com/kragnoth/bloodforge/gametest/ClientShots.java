@@ -180,7 +180,7 @@ final class ClientShots {
                     int age = stage * ripe / 3;
                     BlockPos soil = new BlockPos(80 + stage + i * 5, GROUND, 6);
                     level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState());
-                    FieldPlanting.plant(level, soil, genome, age, true, false, null);
+                    FieldPlanting.plant(level, soil, genome, age, true, null);
                     BlockPos back = soil.south(3);
                     level.setBlockAndUpdate(back, Blocks.FARMLAND.defaultBlockState());
                     level.setBlockAndUpdate(back.above(), CropModule.TIMBER_TRELLIS.get().defaultBlockState());
@@ -247,7 +247,7 @@ final class ClientShots {
         }
         step(30, () -> mc.getSingleplayerServer().execute(() -> {
             var steel = com.titammods.hephaestus_tools.materials.MaterialId.of("hephaestus_tools", "netherite");
-            var sledge = com.titammods.hephaestus_tools.tools.nbt.ToolStack.createTool(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("hephaestus_tools:sledge_hammer"))), java.util.List.of(steel, steel, steel, steel));
+            var sledge = com.titammods.hephaestus_tools.tools.nbt.ToolStack.createTool(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("hephaestus_tools:sledge_hammer"))), java.util.List.of(steel, steel, steel, steel));
             mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, sledge);
         }));
         step(2, () -> shot(mc, "dig_sledge"));

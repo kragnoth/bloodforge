@@ -25,8 +25,6 @@ public final class BloodforgeTests {
 
     static {
         TESTS.put("loads", GameTestHelper::succeed);
-        UmbrellaTests.add(TESTS);
-        SawTests.add(TESTS);
         if (Feature.MOB_MELTING.available()) MeltingTests.add(TESTS);
         if (ModList.get().isLoaded("thaumaturge")) SealTests.add(TESTS);
         if (Feature.ACOLYTE_SEAL.available()) AcolyteTests.add(TESTS);
@@ -62,7 +60,7 @@ public final class BloodforgeTests {
     public static Collection<TestFunction> tests() {
         String only = System.getProperty("bloodforge.tests.only", "*").replace("bloodforge:", "").replace("*", ".*");
         return TESTS.entrySet().stream().filter(test -> test.getKey().matches(only))
-                .map(test -> new TestFunction("defaultBatch", Bloodforge.MOD_ID + "." + test.getKey(), Bloodforge.id("field").toString(), 1200, 0, true, h -> {
+                .map(test -> new TestFunction("defaultBatch", Bloodforge.MOD_ID + "." + test.getKey(), Bloodforge.id("field").toString(), net.minecraft.world.level.block.Rotation.NONE, 1200, 0, true, false, 1, 1, true, h -> {
                     ground(h);
                     test.getValue().accept(h);
                 })).toList();

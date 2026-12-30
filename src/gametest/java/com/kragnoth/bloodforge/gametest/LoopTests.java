@@ -100,8 +100,8 @@ final class LoopTests {
     private static void gains(GameTestHelper h, String name, Item made, Item better, double each) {
         var key = (ResourceLocation.fromNamespaceAndPath("thaumaturge", "crucible/" + name));
         var recipe = (CrucibleRecipe) h.getLevel().getServer().getRecipeManager().byKey(key).orElseThrow().value();
-        int more = recipe.rawResult().count() - 1;
-        check(h, recipe.rawResult().item().value() == made && more > 0, name + " makes something else");
+        int more = recipe.rawResult().getCount() - 1;
+        check(h, recipe.rawResult().is(made) && more > 0, name + " makes something else");
         boolean loses = false;
         for (AspectInstance paid : recipe.aspects().entries()) {
             double back = Math.max(AspectIndexAccess.of(made).amountOf(paid.aspect()), AspectIndexAccess.of(better).amountOf(paid.aspect()) * each) * more;

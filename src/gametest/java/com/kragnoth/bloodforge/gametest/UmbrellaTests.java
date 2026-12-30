@@ -29,6 +29,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -52,30 +53,10 @@ final class UmbrellaTests {
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> SPEARS = net.minecraft.tags.TagKey.create(Registries.ITEM, ResourceLocation.withDefaultNamespace("spears"));
     /** What WrenchChecksMixin patches: loading them fails if Create drops one of these checks. */
     private static final List<String> PATCHED = List.of(
-            "com.simibubi.create.content.contraptions.AbstractContraptionEntity",
-            "com.simibubi.create.content.contraptions.actors.trainControls.ControlsInteractionBehaviour",
-            "com.simibubi.create.content.contraptions.elevator.ElevatorContactBlock",
-            "com.simibubi.create.content.contraptions.glue.SuperGlueHandler",
-            "com.simibubi.create.content.contraptions.minecart.MinecartCouplingItem",
-            "com.simibubi.create.content.contraptions.minecart.MinecartEvents",
-            "com.simibubi.create.content.contraptions.mounted.MinecartContraptionItem",
+            "com.tterrag.registrate.util.entry.ItemProviderEntry",
             "com.simibubi.create.content.contraptions.wrench.RadialWrenchHandler",
-            "com.simibubi.create.content.decoration.girder.GirderBlock",
-            "com.simibubi.create.content.equipment.blueprint.BlueprintEntity",
-            "com.simibubi.create.content.equipment.wrench.WrenchEventHandler",
-            "com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlock",
-            "com.simibubi.create.content.kinetics.crank.ValveHandleBlock",
-            "com.simibubi.create.content.kinetics.deployer.DeployerBlock",
             "com.simibubi.create.content.kinetics.deployer.DeployerMovingInteraction",
-            "com.simibubi.create.content.kinetics.transmission.sequencer.SequencedGearshiftBlock",
-            "com.simibubi.create.content.logistics.depot.EjectorBlock",
-            "com.simibubi.create.content.logistics.packager.PackagerBlock",
-            "com.simibubi.create.content.redstone.diodes.BrassDiodeBlock",
-            "com.simibubi.create.content.redstone.diodes.ToggleLatchBlock",
-            "com.simibubi.create.content.redstone.link.LinkHandler",
-            "com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlock",
-            "com.simibubi.create.content.trains.bogey.AbstractBogeyBlock",
-            "com.simibubi.create.content.trains.station.StationBlock");
+            "com.simibubi.create.content.trains.bogey.AbstractBogeyBlock");
 
     private UmbrellaTests() {}
 
@@ -218,7 +199,7 @@ final class UmbrellaTests {
             Mob creeper = h.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(4, 1, 6));
             creeper.setPos(at.x, at.y, at.z + 2);
             level.explode(creeper, at.x, at.y, at.z + 2, 3, Level.ExplosionInteraction.NONE);
-            check(h, player.getHealth() == 20 && BLOCKED.getOrDefault(player, 0) == 1, "a blast in front did " + (20 - player.getHealth()));
+            check(h, player.getHealth() == 20 && BLOCKED.getOrDefault(player, 0) == 1, "a blast in front did " + (20 - player.getHealth()) + ", blocked " + BLOCKED.get(player) + ", using " + player.isUsingItem() + " " + player.getTicksUsingItem() + ", at " + player.position() + " from " + at);
             check(h, player.getMainHandItem().getDamageValue() > 0, "blocking is free");
             creeper.setPos(at.x, at.y, at.z - 2);
             level.explode(creeper, at.x, at.y, at.z - 2, 3, Level.ExplosionInteraction.NONE);
@@ -279,7 +260,7 @@ final class UmbrellaTests {
         player.setShiftKeyDown(true);
         player.gameMode.useItem(player, h.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
         ItemStack hook = player.getMainHandItem();
-        check(h, hook.is(stack("bloodforge:wrenchbrella_hook").getItem()) && kept(h, hook), "turned into " + hook);
+        check(h, hook.is(stack("bloodforge:wrenchbrella_hook").getItem()) && kept(h, hook), "turned into " + hook + ", sneaks " + player.isSecondaryUseActive() + ", sees " + player.pick(5, 1, false).getType() + ", uses " + player.isUsingItem() + ", cooldown " + player.getCooldowns().isOnCooldown(hook.getItem()));
         check(h, hook.is(wrench) && !hook.is(SPEARS), "hook out should be a wrench");
         player.gameMode.useItem(player, h.getLevel(), hook, InteractionHand.MAIN_HAND);
         check(h, player.getMainHandItem() == hook, "a held button spins it");

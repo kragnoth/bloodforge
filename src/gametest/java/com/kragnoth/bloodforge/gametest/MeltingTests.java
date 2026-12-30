@@ -67,8 +67,8 @@ final class MeltingTests {
     /** Melts a mob to the end, or for 300 hits. */
     @SuppressWarnings("removal")
     private static int total(GameTestHelper h, EntityType<? extends Mob> type, Consumer<Mob> dress) {
-        Mob mob = type.create(h.getLevel(), EntitySpawnReason.COMMAND);
-        mob.snapTo(h.absolutePos(BlockPos.ZERO).above(), 0, 0);
+        Mob mob = type.create(h.getLevel());
+        mob.moveTo(h.absolutePos(BlockPos.ZERO).above(), 0, 0);
         mob.setNoAi(true);
         h.getLevel().addFreshEntity(mob);
         mob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
@@ -94,15 +94,15 @@ final class MeltingTests {
                 mob.setItemSlot(mob.getEquipmentSlotForItem(stack), stack);
             }
         };
-        Consumer<Mob> resistance = mob -> mob.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 9999, 4));
+        Consumer<Mob> resistance = mob -> mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 9999, 4));
         int villager = total(h, EntityType.VILLAGER, mob -> {}), dressed = total(h, EntityType.VILLAGER, suit);
-        h.assertTrue(villager == 2000, Component.literal("a villager gives " + villager));
+        h.assertTrue(villager == 2000, "a villager gives " + villager);
         // a killing blow counts in full, so up to one hit more
-        h.assertTrue(dressed > 1500 && dressed <= villager + 200, Component.literal("in netherite it gives " + dressed));
-        int horse = total(h, EntityType.HORSE, mob -> {}), armoured = total(h, EntityType.HORSE, mob -> mob.setBodyArmorItem(new ItemStack(Items.NETHERITE_HORSE_ARMOR)));
-        h.assertTrue(horse > 0 && armoured > horse / 2 && armoured <= horse + horse / 5, Component.literal("a horse gives " + horse + ", in armour " + armoured));
-        h.assertTrue(total(h, EntityType.VILLAGER, resistance) == 0, Component.literal("an unharmed villager pays"));
-        h.assertTrue(total(h, EntityType.WOLF, mob -> mob.setBodyArmorItem(new ItemStack(Items.WOLF_ARMOR))) <= total(h, EntityType.WOLF, mob -> {}) + 200, Component.literal("an armoured wolf pays more"));
+        h.assertTrue(dressed > 1500 && dressed <= villager + 200, "in netherite it gives " + dressed);
+        int horse = total(h, EntityType.HORSE, mob -> {}), armoured = total(h, EntityType.HORSE, mob -> mob.setBodyArmorItem(new ItemStack(Items.DIAMOND_HORSE_ARMOR)));
+        h.assertTrue(horse > 0 && armoured > horse / 2 && armoured <= horse + horse / 5, "a horse gives " + horse + ", in armour " + armoured);
+        h.assertTrue(total(h, EntityType.VILLAGER, resistance) == 0, "an unharmed villager pays");
+        h.assertTrue(total(h, EntityType.WOLF, mob -> mob.setBodyArmorItem(new ItemStack(Items.WOLF_ARMOR))) <= total(h, EntityType.WOLF, mob -> {}) + 200, "an armoured wolf pays more");
         h.succeed();
     }
 
