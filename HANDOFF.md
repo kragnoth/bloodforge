@@ -1,32 +1,33 @@
-# Handover: sawing and missing mods
+# Handover: 26.1.2 features on 1.21.1
 
-Branched from 1.0.0-beta.4 (`478e9fb`). Merged into `mc26.1.2` on 2026-12-30, not released. Delete this file once the untested list below is done.
+Branch `backport-1.21.1`, from `mc1.21.1` (1.0.0-beta.3). It brings over what `mc26.1.2` got since then, up to and including sawing and the missing-mods work. Not merged, not released. Delete this file once the untested list is done.
 
-## What changed
-- **Crash without NeoVitae or Thaumaturge:** `metal/Hammers.java`. A method that returns `new SentientHammer(..)` as a `HammerItem` makes Java load that class, and NeoVitae with it, as soon as `Hammers` loads. Those two now sit in nested classes. Mind this for any class that extends another mod's: an `available()` check around the call isn't enough.
-- **Hidden stand-ins:** `Resting.java` registers a plain item or block, last of all, for each id in its lists that nothing else registered. `TagLoaderMixin` keeps those out of tags. **A new item that needs another mod has to be added to the lists there.** Fluids, their blocks and `lantern_glow` have no stand-ins.
-- **Creative tab:** moved from `Alloys` to `Tab.java`, so it exists without Hephaestus.
-- **Sawing:** `tree/Tree.java` works out what falls, `tree/Saw.java` takes it down. Switches `SAW_ENCHANTMENT` and `SAW_AXES`, the first ones that are off by default. The enchantment is always registered, or axes that have it would be lost; `Resting.leaveOut` and `Saw` hide it while it's off.
+## Left out
+- Blood Arbor, ritual gears and the Lineshaft recipes: their mods, or the parts they need, aren't on 1.21.1.
+- The tag for throwable spears: Creative Engineering for 1.21.1 doesn't use it.
+
+## Different from 26.1.2
+- **Spears, umbrellas and the Wrenchbrella need Vanilla Backport**, as 1.21.1 has no spears. No code or art of that mod is in here, and none may be: it's All Rights Reserved. Anything that extends its `SpearItem` stays out of classes that load without it (`AlloyGear.WithBackport`, `Umbrella`, `Wrenchbrella`).
+- **Umbrella recipes** use our own type `bloodforge:remake`, a shapeless recipe that keeps the first ingredient's enchantments and wear. Create's machines ignore it by tag, because they would drop them.
+- **Models:** 1.21.1 can't turn boxes freely, so held spears and umbrellas are OBJ models in `models/item/held`. After `gen_gear.py` or `gen_hammers.py`, run `tools/port.py`: it turns their output into what 1.21.1 reads.
+- **Hammers:** Just Hammers makes the item properties itself here, so warp, Spiritus and fire resistance are added in `Hammers.equip`.
+- **Wrenchbrella in Create:** one mixin on Registrate's `isIn` replaces the list of 26.1.2, plus three places that compare items directly.
+- The Hephaestus Forge step takes `souls` where 26.1.2 has `ectoplasm`.
 
 ## Tested
-- 92 of 92 game tests with every linked mod, 9 of them new (`SawTests`). They ran against Cog & Cultivar 0.2.30, with the two calls below adapted in a throwaway copy.
-- A server started with 13 mixes of mods, from Bloodforge alone to all of them, and with each of Hephaestus, NeoVitae, Thaumaturge and Create left out. Every time all 164 item ids were there, and no stand-in was in a creative tab, a tag or a recipe.
-- Trees grown by the game, cut on a server with and without Profet's Timber: 40 single mangroves, and oak, birch, dark oak, acacia, cherry, large spruce, large jungle and crimson. All logs and roots went, and as many logs dropped as had stood. A few mangrove leaves are left to decay as usual. With two mangroves grown together, part of the wood and roots stayed for the other one. A cut takes 1 to 6 ms, the first one after a start up to 20.
-- A server stopped halfway through a fall leaves no half tree.
+- 92 of 92 game tests with every linked mod.
+- A server started with 17 mixes of mods, from Bloodforge alone to all of them. Every time all 163 item ids were there, and nothing unobtainable was in a creative tab, tag or recipe.
+- 19 trees grown by the game, cut with the saw, with Profet's Timber, and with both. With the saw all logs and mangrove roots went, and the neighbouring tree stayed.
+- A client with every mod, photographed: items, armour, hammers, spears, umbrellas (closed, open, on the belt, drifting), the dig outline, JEI, config and advancements. Clients with only one or two of the mods start and open the creative inventory.
 
 ## Not tested
-- A real client: how the fall looks and sounds, JEI, and the creative tab on screen. The tabs were built on the server.
-- A real player, and the whole modpack.
-- Taking a mod out of an existing world.
-- Claims: each log asks the break event first, but no claim mod was there.
-- Hephaestus axes, and modded trees.
+- A person playing, multiplayer, and the whole modpack.
+- How the falling tree looks and sounds.
+- Worlds made with beta.3, and taking a mod out of an existing world.
+- Claim mods, Hephaestus axes, and modded trees.
 
 ## To build and test
-- All jars in `libs/README.txt` have to be in `libs/`, or it doesn't compile. The game itself doesn't need them.
-- Two test files call `FieldPlanting.plant` as Cog & Cultivar 0.2.40 has it. With 0.2.30 `compileGametestJava` fails; use the newer jar.
-- Where Minecraft's asset server is blocked: `./gradlew runGameTestServer -x downloadAssets`, with a made-up `build/moddev/minecraft_assets.properties` (`asset_index=30`, `assets_root=` any folder).
-
-## Left to do
-- Look at it in a client.
-- Kragnoth may still want a sound for the fall. Don't take Timber's: its licence reserves all rights.
-- Fungi drop their caps with the stem, but nothing tells a grown cap from a placed one.
+- The jars in `libs/README.txt` have to be in `libs/`. The game itself doesn't need them.
+- For a client, JEI needs mezz_config, and Hephaestus needs athena and Player Animation Library, in `run/client/mods`.
+- `./gradlew runClientShots -Pshots=start -Ppack=<name>` only checks that a client starts with the mods in `run/<name>/mods`. It works with any mix. The other parts of `ClientShots` need all of them.
+- Where Minecraft's asset server is blocked, add `-x downloadAssets` and make up `build/moddev/minecraft_assets.properties` (`asset_index=17`, `assets_root=` a folder with `indexes/17.json` holding `{"objects":{}}`).

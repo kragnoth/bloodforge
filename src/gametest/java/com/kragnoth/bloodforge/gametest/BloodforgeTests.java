@@ -54,6 +54,7 @@ public final class BloodforgeTests {
         if (Feature.SOULBOUND.available()) SoulboundTests.add(TESTS);
         if (ModList.get().isLoaded("thaumaturge") && ModList.get().isLoaded("hephaestus_tools")) LoopTests.add(TESTS);
         SawTests.add(TESTS);
+        if (Feature.HEPHAESTUS_FORGE.available()) ForgeTests.add(TESTS);
     }
 
     @GameTestGenerator

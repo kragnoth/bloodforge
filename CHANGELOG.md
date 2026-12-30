@@ -1,24 +1,21 @@
 # Changelog
 
 ## Unreleased
-- Fixed: the game didn't start with Just Hammers but without NeoVitae or Thaumaturge.
+Everything since beta.3 comes from the 26.1.2 line. Missing here, because the mods it needs aren't on 1.21.1: the Blood Arbor, the ritual gears and the Lineshaft recipes.
 - Items whose mods are missing keep their ids, as plain stand-ins that no creative tab, recipe or tag shows. Blocks of the alloys and the loams drop themselves or dirt even then. Before, taking a mod out deleted them from the world.
-- Bloodforge's creative tab is there without the alloys too. Umbrella spears had no tab before.
+- Bloodforge's creative tab is there without the alloys too.
 - With the alloys switched off, their rounds and hammers leave the creative tabs as well.
 - Sawing: axes that take whole trees down, mangrove roots too. As an enchantment in loot (`saw_enchantment`) or for every axe (`saw_axes`). Both are off by default.
-
-## 1.0.0-beta.4
 - Endless resources closed:
   - Mobs in a Hephaestus smeltery melt into as much as the health they lose. Each hit paid in full before, so an armoured villager gave 20 times as much and one with Resistance V never ran out.
   - Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch.
-  - Creative Engineering's steel gear melts back into the one ingot it costs in Lineshaft's Casting Vat, not four.
   - Thaumaturge's crucible asks more for iron nuggets (4 metallum), gold nuggets (3 metallum, 3 desiderium) and ink (5 aqua, 5 bestia), so dissolving the result no longer pays for the next.
 - Forbidden & Arcanus's soulbound items come back once after a death, not again on leaving the End, and are no longer lost when the Last Lantern or a charm prevents the death.
 - With Just Hammers and Hephaestus: both mods' hammers dig by the same rules, and no longer widen FTB Ultimine's shapes.
-- Spears of the five alloys. They keep their alloy's strike when thrown.
-- Umbrella spears of wood, copper, iron, gold, diamond, netherite and the five alloys: a spear and three wool. Each fights like its material's spear and keeps its enchantments.
+- With Vanilla Backport: spears of the five alloys.
+- With Vanilla Backport: umbrella spears of wood, copper, iron, gold, diamond, netherite and the five alloys: a spear and three wool. Each fights like its material's spear and keeps its enchantments.
 - Umbrellas open: hold use to block like a shield, instead of a spear's charge. With Curios they fit the belt and open by themselves after two blocks of falling, for a soft landing. Holding one open does the same. Sneak to drop.
-- The Wrenchbrella: an iron umbrella spear and Create's wrench. Sneak and use it in the air to turn it around, point out to fight or hook out to wrench. Create takes the hook for its own wrench everywhere, except where a funnel only looks for that very item.
+- The Wrenchbrella: an iron umbrella spear and Create's wrench. Sneak and use it in the air to turn it around, point out to fight or hook out to wrench. Create takes the hook for its own wrench everywhere.
 - Swords, pickaxes, axes, shovels and armour of the five alloys, made at a crafting table. Weapons, tools and hammers carry their alloy's strike, and each piece of armour gives the bonus its plate gives a suit.
 - Blood Steel, Sanguine Thaumium and Auric Thaumium are easier to make than netherite, so their Hephaestus parts now mine what diamond mines (was netherite), and their platings have 2 toughness and no knockback resistance (was 3 and 0.1). Voidforged and Primordial keep theirs.
 - With Just Hammers: hammers of copper, blister steel, thaumium, void metal, sentient metal and the five alloys, in all five sizes. Void ones mend themselves, and Spiritus strengthens sentient ones.

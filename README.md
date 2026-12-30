@@ -41,7 +41,7 @@ The tests need those mods, and what they depend on, in `run/tests/mods`.
 Usable alone or inside `create:sequenced_assembly`, on a belt or depot. JEI shows all three.
 
 - `bloodforge:chalk_circle`: a chalk circle drawn on the belt. `"price": {"neovitae:blood": 1000}`, paid by the network of whoever drew it. The circle stays.
-- `bloodforge:hephaestus_forge`: a Forbidden & Arcanus Hephaestus Forge two blocks above. No floor needed. `"price": {"forbidden_arcanus:aureal": 500}` with `aureal`, `ectoplasm`, `blood` and `experience` from the forge, and `"tier": 3` for the lowest forge that will do.
+- `bloodforge:hephaestus_forge`: a Forbidden & Arcanus Hephaestus Forge two blocks above. No floor needed. `"price": {"forbidden_arcanus:aureal": 500}` with `aureal`, `souls`, `blood` and `experience` from the forge, and `"tier": 3` for the lowest forge that will do.
 - `bloodforge:hellfire_gate`: a Hellfire Forge two blocks above. `"price": {"neovitae:raw": 20}`, or `ruina`, `nihilum`, `invictus`, `vindicta`, from the gem in the forge.
 - `bloodforge:pedestal`: an arcane pedestal beside the belt. `"price": {"thaumaturge:lux": 8}`, any aspects, from jars within 12 blocks.
 
@@ -99,7 +99,7 @@ At a smithing table, a plate cast and an alloy plate strengthen a piece of any o
 The alloys also have aspects and a Thaumonomicon page each, under Alchemy.
 
 ## Alloy gear
-Each alloy also makes a plain sword, spear, pickaxe, axe, shovel and suit of armour at a crafting table. Voidforged and Primordial take more work than netherite and match it, in mining and in armour. The other three mine what diamond mines, and their armour sits between diamond and netherite. Their Hephaestus parts follow the same split. What each does to whatever it hits, hammers included:
+Each alloy also makes a plain sword, pickaxe, axe, shovel and suit of armour at a crafting table. Voidforged and Primordial take more work than netherite and match it, in mining and in armour. The other three mine what diamond mines, and their armour sits between diamond and netherite. Their Hephaestus parts follow the same split. What each does to whatever it hits, hammers included:
 - **Blood Steel:** up to 35% more damage the more you're hurt.
 - **Sanguine Thaumium:** pays blood into your Anima.
 - **Auric Thaumium:** 30% more damage to tainted and eldritch creatures.
@@ -109,7 +109,7 @@ Each alloy also makes a plain sword, spear, pickaxe, axe, shovel and suit of arm
 Each worn piece gives the bonus its plate gives a suit (see Suit plating).
 
 ## Spears and umbrellas
-The alloys also make spears, as fast as a diamond spear, or a netherite one for Voidforged and Primordial. Any spear but stone turns into an umbrella spear with three wool, enchantments and all. It opens and blocks like a shield where a spear would charge. Held open, or worn on the belt with Curios, it also carries you down gently; sneak to drop. With Create, an iron umbrella spear and a wrench make a Wrenchbrella: sneak and use it in the air to swap between spear and wrench.
+Minecraft 1.21.1 has no spears of its own, so all of this needs the mod Vanilla Backport. The alloys also make spears, as fast as a diamond spear, or a netherite one for Voidforged and Primordial. Any spear but stone turns into an umbrella spear with three wool, enchantments and all. It opens and blocks like a shield where a spear would charge. Held open, or worn on the belt with Curios, it also carries you down gently; sneak to drop. With Create, an iron umbrella spear and a wrench make a Wrenchbrella: sneak and use it in the air to swap between spear and wrench.
 
 ## Hammers
 With Just Hammers, its five sizes also come in copper, blister steel (Creative Engineering), thaumium and void metal (Thaumaturge), sentient metal (NeoVitae) and the five alloys. Each has the numbers of its own mod's tools. Void hammers mend themselves and carry warp. Sentient hammers are made from iron ones in a Hellfire Forge, each size with a bigger Spiritus gem, and Spiritus strengthens them like the sentient pickaxe.
@@ -137,7 +137,7 @@ The block tag `justhammers:hammer_no_smashy` holds for all of them. The switch i
 - Mobs in a Hephaestus smeltery melt into as much as the health they lose, whatever they wear (switch `melt_by_harm`).
 - Hephaestus's Motherlode mastery gives no bonus ore to a tool with Silk Touch (switch `vein_bonus`).
 - Forbidden & Arcanus's soulbound items come back once, and stay with you if the death is prevented (switch `soulbound`).
-- Steel gears melt into one ingot in Lineshaft's Casting Vat, and three crucible recipes of Thaumaturge cost more. Both are plain data files, so a datapack can change them back.
+- Three crucible recipes of Thaumaturge cost more. They are plain data files, so a datapack can change them back.
 
 ## Alloy rounds
 Pistol, magnum, rifle and heavy rounds for Creative Engineering's guns, pressed in a basin from plain rounds and an alloy nugget. A loaded gun takes no other tip until it's empty. Blood Steel hits up to 35% harder the more you're hurt, Sanguine Thaumium pays blood into your Anima, Auric Thaumium does 30% more to tainted and eldritch creatures, and Voidforged kills leave Spiritus.

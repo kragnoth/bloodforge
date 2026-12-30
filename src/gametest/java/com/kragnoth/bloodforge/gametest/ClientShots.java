@@ -29,29 +29,17 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.io.File;
 import java.util.ArrayDeque;
@@ -59,36 +47,21 @@ import java.util.Deque;
 import java.util.List;
 
 /** A client that photographs Bloodforge's items, recipe pages, blocks and rooms into its shots folder, then quits. */
-@EventBusSubscriber(modid = Bloodforge.MOD_ID, value = Dist.CLIENT)
 final class ClientShots {
     private record Step(int pause, Runnable run) {}
 
     static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final Deque<Step> STEPS = new ArrayDeque<>();
-    private static final boolean ON = Boolean.getBoolean("bloodforge.shots");
     private static final String ONLY = System.getProperty("bloodforge.shots.only", "");
     private static final int GROUND = -61;
-    private static boolean started;
-    private static int wait = 20;
+    private static int wait = 60;
 
     private ClientShots() {}
 
-    @SubscribeEvent
-    static void tick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (ON) mc.getToasts().clear();
-        if (!ON || wait-- > 0) return;
-        if (!started) {
-            if (mc.getOverlay() != null || mc.screen == null) return;
-            started = true;
-            new File("shots").mkdirs();
-            mc.createWorldOpenFlows().createFreshLevel("shots-" + System.currentTimeMillis(),
-                    new LevelSettings("shots", GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
-                    new WorldOptions(1, false, false), registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).createWorldDimensions(), mc.screen);
-            wait = 60;
-            return;
-        }
-        if (mc.player == null || mc.level == null) return;
+    static void tick(Minecraft mc) {
+        mc.getToasts().clear();
+        if (wait-- > 0) return;
+        new File("shots").mkdirs();
         if (STEPS.isEmpty()) plan(mc);
         Step step = STEPS.poll();
         try {

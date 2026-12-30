@@ -72,6 +72,7 @@ final class UmbrellaTests {
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) tests.put("umbrella_drifts", UmbrellaTests::drifts);
         if (Feature.WRENCHBRELLA.available()) {
             tests.put("wrenchbrella_turns", UmbrellaTests::turns);
+            tests.put("umbrella_by_hand", UmbrellaTests::byHand);
             tests.put("wrenchbrella_wrenches", UmbrellaTests::wrenches);
         }
     }
@@ -273,6 +274,13 @@ final class UmbrellaTests {
         h.setBlock(new BlockPos(5, 0, 5), net.minecraft.world.level.block.Blocks.STONE);
         player.gameMode.useItem(player, h.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
         check(h, player.getMainHandItem().is(point.getItem()), "turned at a block");
+        h.succeed();
+    }
+
+    /** Create's mixer would leave the enchantments out. */
+    private static void byHand(GameTestHelper h) {
+        var recipe = h.getLevel().getRecipeManager().byKey(com.kragnoth.bloodforge.Bloodforge.id("gear/iron_umbrella")).orElseThrow();
+        check(h, com.simibubi.create.AllRecipeTypes.shouldIgnoreInAutomation(recipe), "a mixer makes umbrellas");
         h.succeed();
     }
 
