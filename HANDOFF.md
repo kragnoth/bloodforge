@@ -1,6 +1,6 @@
-# Handover: branch `saw-and-missing-mods`
+# Handover: sawing and missing mods
 
-Branched from 1.0.0-beta.4 (`478e9fb`). Not merged. Merge into `mc26.1.2` only when Kragnoth says so, and delete this file then.
+Branched from 1.0.0-beta.4 (`478e9fb`). Merged into `mc26.1.2` on 2026-12-30, not released. Delete this file once the untested list below is done.
 
 ## What changed
 - **Crash without NeoVitae or Thaumaturge:** `metal/Hammers.java`. A method that returns `new SentientHammer(..)` as a `HammerItem` makes Java load that class, and NeoVitae with it, as soon as `Hammers` loads. Those two now sit in nested classes. Mind this for any class that extends another mod's: an `available()` check around the call isn't enough.
